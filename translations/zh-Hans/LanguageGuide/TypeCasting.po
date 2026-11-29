@@ -1,0 +1,310 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/TypeCasting.md:1
+msgid "# Type Casting"
+msgstr "# 类型转换"
+
+#: LanguageGuide/TypeCasting.md:3
+msgid "Determine a value's runtime type and give it more specific type information."
+msgstr "确定一个值的运行时类型，并为其提供更具体的类型信息。"
+
+#: LanguageGuide/TypeCasting.md:5
+msgid ""
+"*Type casting* is a way to check the type of an instance,\n"
+"or to treat that instance as a different\n"
+"superclass or subclass from somewhere else in its own class hierarchy."
+msgstr "*类型转换*是一种检查实例类型，或将该实例视为其类层次结构中不同父类或子类的方法。"
+
+#: LanguageGuide/TypeCasting.md:9
+msgid ""
+"Type casting in Swift is implemented with the `is` and `as` operators.\n"
+"These two operators provide a simple and expressive way\n"
+"to check the type of a value or cast a value to a different type."
+msgstr "Swift 中的类型转换是通过 `is` 和 `as` 操作符实现的。这两个操作符为值的类型检查或类型转换提供了一种简单而富有表现力的方法。"
+
+#: LanguageGuide/TypeCasting.md:13
+msgid ""
+"You can also use type casting to check whether a type conforms to a protocol,\n"
+"as described in <doc:Protocols#Checking-for-Protocol-Conformance>."
+msgstr ""
+"你还可以使用类型转换来检查类型是否遵循协议，\n"
+"如 <doc:Protocols#检查是否遵循协议> 中所述。"
+
+#: LanguageGuide/TypeCasting.md:16
+msgid "## Defining a Class Hierarchy for Type Casting"
+msgstr "## 为类型转换定义类层次结构"
+
+#: LanguageGuide/TypeCasting.md:18
+msgid ""
+"You can use type casting with a hierarchy of classes and subclasses\n"
+"to check the type of a particular class instance\n"
+"and to cast that instance to another class within the same hierarchy.\n"
+"The three code snippets below define a hierarchy of classes\n"
+"and an array containing instances of those classes,\n"
+"for use in an example of type casting."
+msgstr "你可以使用类型转换在类和子类的层次结构中检查某个类实例的类型，并将该实例转换为同一层次结构中的另一个类。下面的三个代码片段定义了一个类层次结构和一个包含这些类的实例的数组，作为类型转换示例。"
+
+#: LanguageGuide/TypeCasting.md:25
+msgid ""
+"The first snippet defines a new base class called `MediaItem`.\n"
+"This class provides basic functionality for any kind of item that appears\n"
+"in a digital media library.\n"
+"Specifically, it declares a `name` property of type `String`,\n"
+"and an `init(name:)` initializer.\n"
+"(It's assumed that all media items, including all movies and songs, will have a name.)"
+msgstr "第一个代码片段定义了一个新的名为 `MediaItem` 的基类。该类为数字媒体库中出现的任何类型项目提供基本功能。具体来说，它声明了一个 `String` 类型的 `name` 属性和一个 `init(name:)` 初始化器。（假设所有媒体项目，包括所有电影和歌曲，都有一个名称。）"
+
+#: LanguageGuide/TypeCasting.md:54
+msgid ""
+"The next snippet defines two subclasses of `MediaItem`.\n"
+"The first subclass, `Movie`, encapsulates additional information about a movie or film.\n"
+"It adds a `director` property on top of the base `MediaItem` class,\n"
+"with a corresponding initializer.\n"
+"The second subclass, `Song`, adds an `artist` property and initializer\n"
+"on top of the base class:"
+msgstr "下一个代码段定义了 `MediaItem` 的两个子类。第一个子类 `Movie` 封装了电影的附加信息。它在基础 `MediaItem` 类的基础上添加了一个 `director` 属性和一个相应的初始化器。第二个子类 `Song` 在基类的基础上添加了 `artist` 属性和初始化器："
+
+#: LanguageGuide/TypeCasting.md:101
+msgid ""
+"The final snippet creates a constant array called `library`,\n"
+"which contains two `Movie` instances and three `Song` instances.\n"
+"The type of the `library` array is inferred\n"
+"by initializing it with the contents of an array literal.\n"
+"Swift's type checker is able to deduce that `Movie` and `Song` have\n"
+"a common superclass of `MediaItem`,\n"
+"and so it infers a type of `[MediaItem]` for the `library` array:"
+msgstr "最后一个代码段创建了一个名为 `library` 的常量数组，其中包含两个 `Movie` 实例和三个 `Song` 实例。`library` 数组的类型是通过使用数组字面值初始化来推断的。Swift 的类型检查程序能够推断出 `Movie` 和 `Song` 有一个共同的父类 `MediaItem`，从而推断出 library 数组的类型为 `[MediaItem]`："
+
+#: LanguageGuide/TypeCasting.md:137
+msgid ""
+"The items stored in `library` are still `Movie` and `Song` instances behind the scenes.\n"
+"However, if you iterate over the contents of this array,\n"
+"the items you receive back are typed as `MediaItem`,\n"
+"and not as `Movie` or `Song`.\n"
+"In order to work with them as their native type,\n"
+"you need to *check* their type,\n"
+"or *downcast* them to a different type,\n"
+"as described below."
+msgstr "`library` 中存储的项目实际上仍然是 `Movie` 和 `Song` 实例。但是，如果遍历该数组的内容，返回的项目类型是 `MediaItem`，而不是 `Movie` 或 `Song`。为了以原始类型处理它们，你需要*检查*它们的类型，或将它们*向下转型*为不同的类型，如下文所述。"
+
+#: LanguageGuide/TypeCasting.md:146
+msgid "## Checking Type"
+msgstr "## 检查类型"
+
+#: LanguageGuide/TypeCasting.md:148
+msgid ""
+"Use the *type check operator* (`is`) to check\n"
+"whether an instance is of a certain subclass type.\n"
+"The type check operator returns `true` if the instance is of that subclass type\n"
+"and `false` if it's not."
+msgstr "使用*类型检查操作符* (`is`) 来检查实例是否属于某个子类类型。如果实例属于该子类类型，则类型检查操作符返回 `true`；反之则返回 `false`。"
+
+#: LanguageGuide/TypeCasting.md:153
+msgid ""
+"The example below defines two variables, `movieCount` and `songCount`,\n"
+"which count the number of `Movie` and `Song` instances in the `library` array:"
+msgstr "下面的示例定义了两个变量：`movieCount` 和 `songCount`，用于计算 `library` 数组中 `Movie` 和 `Song` 实例的数量："
+
+#: LanguageGuide/TypeCasting.md:192
+msgid ""
+"This example iterates through all items in the `library` array.\n"
+"On each pass, the `for`-`in` loop sets the `item` constant\n"
+"to the next `MediaItem` in the array."
+msgstr "此示例遍历 `library` 数组中的所有项目。每次遍历时，`for`-`in` 循环都会将 `item` 常量设置为数组中的下一个 `MediaItem`。"
+
+#: LanguageGuide/TypeCasting.md:196
+msgid ""
+"`item is Movie` returns `true` if the current `MediaItem`\n"
+"is a `Movie` instance and `false` if it's not.\n"
+"Similarly, `item is Song` checks whether the item is a `Song` instance.\n"
+"At the end of the `for`-`in` loop, the values of `movieCount` and `songCount`\n"
+"contain a count of how many `MediaItem` instances were found of each type."
+msgstr "如果当前的 `MediaItem` 是 `Movie` 实例，`item is Movie` 返回 `true`；反之则返回 `false`。同理，`item is Song` 会检查项目是否为 `Song` 实例。当 `for`-`in` 循环结束时，`movieCount` 和 `songCount` 的值包含了找到的每种类型的 `MediaItem` 实例的数量。"
+
+#: LanguageGuide/TypeCasting.md:202
+msgid "## Downcasting"
+msgstr "## 向下转型"
+
+#: LanguageGuide/TypeCasting.md:204
+msgid ""
+"A constant or variable of a certain class type may actually refer to\n"
+"an instance of a subclass behind the scenes.\n"
+"Where you believe this is the case,\n"
+"you can try to *downcast* to the subclass type\n"
+"with a *type cast operator* (`as?` or `as!`)."
+msgstr "某个类常量或变量可能实际上指向子类的实例。如果你认为情况确实如此，可以尝试使用*类型转换操作符*（`as?` 或 `as!`）来*向下转型*为子类类型。"
+
+#: LanguageGuide/TypeCasting.md:210
+msgid ""
+"Because downcasting can fail,\n"
+"the type cast operator comes in two different forms.\n"
+"The conditional form, `as?`, returns an optional value of the type you are trying to downcast to.\n"
+"The forced form, `as!`, attempts the downcast and force-unwraps the result\n"
+"as a single compound action."
+msgstr "由于向下转型可能失败，类型转换操作符有两种不同的形式。条件形式，即 `as?`，会返回一个与你尝试向下转型的类型相同的可选值。强制形式，即 `as!`，会执行尝试向下转型并将结果强制解包的复合操作。"
+
+#: LanguageGuide/TypeCasting.md:216
+msgid ""
+"Use the conditional form of the type cast operator (`as?`)\n"
+"when you aren't sure if the downcast will succeed.\n"
+"This form of the operator will always return an optional value,\n"
+"and the value will be `nil` if the downcast was not possible.\n"
+"This enables you to check for a successful downcast."
+msgstr "如果不确定向下转型能否成功，请使用类型转换操作符的条件形式（`as?`）。这种形式的操作符将始终返回一个可选值，如果向下转型不成功，该值将为 `nil`。这样，你就可以检查是否成功进行了向下转型。"
+
+#: LanguageGuide/TypeCasting.md:222
+msgid ""
+"Use the forced form of the type cast operator (`as!`)\n"
+"only when you are sure that the downcast will always succeed.\n"
+"This form of the operator will trigger a runtime error\n"
+"if you try to downcast to an incorrect class type."
+msgstr "只有在确定向下转型一定会成功时，才使用类型转换操作符的强制形式（`as!`）。如果尝试向下转型到一个不正确的类类型，这种形式的操作符会触发运行时错误。"
+
+#: LanguageGuide/TypeCasting.md:227
+msgid ""
+"The example below iterates over each `MediaItem` in `library`,\n"
+"and prints an appropriate description for each item.\n"
+"To do this, it needs to access each item as a true `Movie` or `Song`,\n"
+"and not just as a `MediaItem`.\n"
+"This is necessary in order for it to be able to access\n"
+"the `director` or `artist` property of a `Movie` or `Song`\n"
+"for use in the description."
+msgstr "下面的示例遍历 `library` 中的每个 `MediaItem`，并为每个项目打印适当的描述。为此，它需要将每个项目作为真正的 `Movie` 或 `Song`来访问，而不仅仅是作为一个 `MediaItem`。因为只有这样才能访问 `Movie` 的 `director` 或 `Song` 的 `artist` 属性，并在描述中使用。"
+
+#: LanguageGuide/TypeCasting.md:235
+msgid ""
+"In this example, each item in the array might be a `Movie`,\n"
+"or it might be a `Song`.\n"
+"You don't know in advance which actual class to use for each item,\n"
+"and so it's appropriate to use the conditional form of the type cast operator (`as?`)\n"
+"to check the downcast each time through the loop:"
+msgstr "在本例中，数组中的每个项目可能是一部 `Movie`，也可能是一首 `Song`。我们事先并不知道哪个项目是什么类型，因此这里较为恰当的做法，是使用类型转换操作符的条件形式（`as?`）在循环中进行向下转型。"
+
+#: LanguageGuide/TypeCasting.md:277
+msgid ""
+"The example starts by trying to downcast the current `item` as a `Movie`.\n"
+"Because `item` is a `MediaItem` instance, it's possible that it *might* be a `Movie`;\n"
+"equally, it's also possible that it might be a `Song`,\n"
+"or even just a base `MediaItem`.\n"
+"Because of this uncertainty, the `as?` form of the type cast operator returns an *optional* value\n"
+"when attempting to downcast to a subclass type.\n"
+"The result of `item as? Movie` is of type `Movie?`, or “optional `Movie`”."
+msgstr "该示例首先尝试将当前 `item` 向下转型为 `Movie`。由于 `item` 是一个 `MediaItem` 实例，它有*可能*是一部 `Movie`；同样，它也有可能是一首 `Song`，或者只是一个基本的 `MediaItem`。由于这种不确定性，当尝试向下转型到子类类型时，类型转换运算符的 `as?` 形式会返回一个*可选*值。`item as? Movie` 的结果是 `Movie?`（“可选 `Movie`”）类型。"
+
+#: LanguageGuide/TypeCasting.md:285
+msgid ""
+"Downcasting to `Movie` fails when applied to\n"
+"the `Song` instances in the library array.\n"
+"To cope with this, the example above uses optional binding\n"
+"to check whether the optional `Movie` actually contains a value\n"
+"(that is, to find out whether the downcast succeeded.)\n"
+"This optional binding is written “`if let movie = item as? Movie`”,\n"
+"which can be read as:"
+msgstr "当应用到库数组中的 `Song` 实例时，向下转型为 `Movie` 会失败。为了解决这个问题，上面的示例使用了可选绑定来检查可选 `Movie` 是否实际包含一个值（即，检查向下转型是否成功。）这里的可选绑定写作“`if let movie = item as? Movie`”，可以理解为："
+
+#: LanguageGuide/TypeCasting.md:293
+msgid ""
+"“Try to access `item` as a `Movie`.\n"
+"If this is successful,\n"
+"set a new temporary constant called `movie` to\n"
+"the value stored in the returned optional `Movie`.”"
+msgstr "“尝试将 `item` 作为 `Movie` 访问。如果成功，则将名为 `movie` 的新临时常量设置为存储在返回的可选 `Movie` 中的值。”"
+
+#: LanguageGuide/TypeCasting.md:298
+msgid ""
+"If the downcasting succeeds, the properties of `movie` are then used\n"
+"to print a description for that `Movie` instance, including the name of its `director`.\n"
+"A similar principle is used to check for `Song` instances,\n"
+"and to print an appropriate description (including `artist` name)\n"
+"whenever a `Song` is found in the library."
+msgstr "如果向下转型成功，就会使用 `movie` 的属性来打印该 `Movie` 实例的描述，包括其 `director` 的名字。类似的原理也用于检查 `Song` 实例，每当在资源库中找到一个 `Song` 时，就打印相应的描述（包括 `artist` 的名字）。"
+
+#: LanguageGuide/TypeCasting.md:304
+msgid ""
+"> Note: Casting doesn't actually modify the instance or change its values.\n"
+"> The underlying instance remains the same; it's simply treated and accessed\n"
+"> as an instance of the type to which it has been cast."
+msgstr "> 注意: 类型转换并不修改实例或更改其值。底层的实例保持不变，它们只是被当作转换后的类型实例来处理和访问。"
+
+#: LanguageGuide/TypeCasting.md:320
+msgid "## Type Casting for Any and AnyObject"
+msgstr "## Any 和 AnyObject 的类型转换"
+
+#: LanguageGuide/TypeCasting.md:322
+msgid "Swift provides two special types for working with nonspecific types:"
+msgstr "Swift 为处理非特定类型提供了两种通用类型："
+
+#: LanguageGuide/TypeCasting.md:324
+msgid ""
+"- `Any` can represent an instance of any type at all, including function types.\n"
+"- `AnyObject` can represent an instance of any class type."
+msgstr ""
+"- `Any` 可以表示任何类型的实例，包括函数类型。\n"
+"- `AnyObject` 可以表示任何类类型的实例。"
+
+#: LanguageGuide/TypeCasting.md:327
+msgid ""
+"Use `Any` and `AnyObject` only when you explicitly need\n"
+"the behavior and capabilities they provide.\n"
+"It's always better to be specific about the types you expect to work with in your code."
+msgstr "只有在明确需要它们提供的行为和功能时，才使用 `Any` 和 `AnyObject`。在代码中最好明确指定你希望使用的类型。"
+
+#: LanguageGuide/TypeCasting.md:331
+msgid ""
+"Here's an example of using `Any` to work with a mix of different types,\n"
+"including function types and nonclass types.\n"
+"The example creates an array called `things`, which can store values of type `Any`:"
+msgstr "下面是一个使用 `Any` 处理不同类型（包括函数类型和非类类型）的示例。该示例创建了一个名为 `things` 的数组，可以存储 `Any` 类型的值："
+
+#: LanguageGuide/TypeCasting.md:365
+msgid ""
+"The `things` array contains\n"
+"two `Int` values, two `Double` values, a `String` value,\n"
+"a tuple of type `(Double, Double)`,\n"
+"the movie “Ghostbusters”,\n"
+"and a closure expression that takes a `String` value\n"
+"and returns another `String` value."
+msgstr "`things` 数组包含两个 `Int` 值、两个 `Double` 值、一个 `String` 值、一个类型为 `(Double, Double)` 的元组、电影 “捉鬼敢死队”，以及一个接收 `String` 值并返回另一个 `String` 值的闭包表达式。"
+
+#: LanguageGuide/TypeCasting.md:372
+msgid ""
+"To discover the specific type of a constant or variable\n"
+"that's known only to be of type `Any` or `AnyObject`,\n"
+"you can use an `is` or `as` pattern in a `switch` statement's cases.\n"
+"The example below iterates over the items in the `things` array\n"
+"and queries the type of each item with a `switch` statement.\n"
+"Several of the `switch` statement's cases bind their matched value to\n"
+"a constant of the specified type to enable its value to be printed:"
+msgstr "如果常量或变量的已知类型是 `Any` 或 `AnyObject`，要确定其具体类型，可以在 `switch` 语句的 case 下使用 `is` 或 `as` 模式。下面的示例遍历了 `things` 数组中的项目，并使用 `switch` 语句查询了每个项目的类型。该 `switch` 语句的一些 case 将其匹配值与指定类型的常量绑定，以便打印其值："
+
+#: LanguageGuide/TypeCasting.md:456
+msgid ""
+"> Note: The `Any` type represents values of any type, including optional types.\n"
+"> Swift gives you a warning if you use an optional value\n"
+"> where a value of type `Any` is expected.\n"
+"> If you really do need to use an optional value as an `Any` value,\n"
+"> you can use the `as` operator to explicitly cast the optional to `Any`,\n"
+"> as shown below.\n"
+">\n"
+"> ```swift\n"
+"> let optionalNumber: Int? = 3\n"
+"> things.append(optionalNumber)        // Warning\n"
+"> things.append(optionalNumber as Any) // No warning\n"
+"> ```"
+msgstr ""
+"> 注意: `Any` 类型代表任何类型的值，包括可选类型。如果你在需要 `Any` 类型值的地方使用了可选值，Swift 会发出警告。如果你确实需要将可选值用作 `Any` 值，可以使用 `as` 运算符将可选值显式转换为 `Any`，如下所示。\n"
+">\n"
+"> ```swift\n"
+"> let optionalNumber: Int? = 3\n"
+"> things.append(optionalNumber)        // Warning\n"
+"> things.append(optionalNumber as Any) // No warning\n"
+"> ```"

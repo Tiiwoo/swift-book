@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: GuidedTour/AboutSwift.md:1
+msgid "# About Swift"
+msgstr "# 关于 Swift"
+
+#: GuidedTour/AboutSwift.md:3
+msgid "Understand the high-level goals of the language."
+msgstr "理解这门语言的高阶目标。"
+
+#: GuidedTour/AboutSwift.md:5
+msgid ""
+"Swift is a fantastic way to write software\n"
+"for phones, tablets, desktops, servers,\n"
+"or anything else that runs code.\n"
+"It's a safe and fast programming language\n"
+"that combines the best in modern language thinking\n"
+"with wisdom from a diverse open source community."
+msgstr "Swift 是为手机、平板电脑、台式机、服务器或任何其他运行代码的设备编写软件的绝佳方式。它是一种安全且快速的编程语言，结合了现代语言思想的精华，并汲取了来自多元化的开源社区的智慧。"
+
+#: GuidedTour/AboutSwift.md:12
+msgid ""
+"Swift is friendly to new programmers,\n"
+"without sacrificing the power and flexibility\n"
+"that experienced programmers need.\n"
+"It's an industrial-quality programming language\n"
+"that's as expressive and enjoyable as a scripting language.\n"
+"The compiler is optimized for performance\n"
+"and the language is optimized for development,\n"
+"without compromising on either."
+msgstr "Swift 对于初学者来说很友好，同时也没有牺牲经验丰富的程序员所需要的强大和灵活性。它是一种企业级的编程语言，但又有着脚本语言般的表达力和可玩性。编译器经过精心优化，可以提供卓越的性能表现。同时语言本身也经过精心设计，以便于开发使用。两者都没有做出任何妥协，鱼与熊掌兼得。"
+
+#: GuidedTour/AboutSwift.md:21
+msgid ""
+"Swift defines away large classes of common programming errors\n"
+"by adopting modern programming patterns:"
+msgstr "Swift 通过采用现代编程模式来避免大量常见编程错误："
+
+#: GuidedTour/AboutSwift.md:24
+msgid ""
+"- Variables are always initialized before use.\n"
+"- Array indices are checked for out-of-bounds errors.\n"
+"- Integers are checked for overflow.\n"
+"- Optionals ensure that `nil` values are handled explicitly.\n"
+"- Memory is managed automatically.\n"
+"- Error handling allows controlled recovery from unexpected failures."
+msgstr ""
+"- 变量始终在使用前被初始化。\n"
+"- 数组索引会进行越界检查。\n"
+"- 整数运算会进行溢出检查。\n"
+"- 可选类型确保 `nil` 值能够得到明确处理。\n"
+"- 内存被自动管理。\n"
+"- 错误处理机制使程序能够以可控方式从意外异常中恢复。"
+
+#: GuidedTour/AboutSwift.md:31
+msgid ""
+"Swift code is compiled and optimized to get the most out of modern hardware.\n"
+"The syntax and standard library have been designed\n"
+"based on the guiding principle that\n"
+"the obvious way to write your code should also perform the best.\n"
+"Its combination of safety and speed make Swift an excellent choice for\n"
+"everything from \"Hello, world!\" to an entire operating system."
+msgstr "Swift 代码经过编译和优化，以充分发挥现代硬件的性能。其语法和标准库的设计遵循这样的指导思想：代码的最直观写法也应该具有最佳性能。Swift 兼具安全性和速度，使其成为从编写 \"Hello, world!\" 到开发整个操作系统的绝佳选择。"
+
+#: GuidedTour/AboutSwift.md:38
+msgid ""
+"Swift combines a modern, lightweight syntax\n"
+"that's familiar for developers coming from other popular languages\n"
+"with powerful features like type inference and pattern matching,\n"
+"allowing complex ideas to be expressed in a clear and concise manner.\n"
+"As a result, code is easier to read, write, and maintain."
+msgstr "Swift 采用了现代化、轻量级的语法，这些语法对来自其他流行语言的开发者来说很熟悉。它还具有类型推断和模式匹配等强大功能，能够以清晰简洁的方式表达复杂的概念。这使得代码更易于阅读、编写和维护。"
+
+#: GuidedTour/AboutSwift.md:44
+msgid ""
+"Swift continues to evolve with thoughtful new features and powerful capabilities.\n"
+"The goals for Swift are ambitious.\n"
+"We can’t wait to see what you create with it."
+msgstr "Swift 仍在不断发展，不断推出经过深思熟虑的新特性和强大的功能。Swift 的目标非常远大。我们非常期待看到你使用它创造出的作品。"

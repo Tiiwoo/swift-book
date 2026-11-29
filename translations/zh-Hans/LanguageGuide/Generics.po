@@ -1,0 +1,1266 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/Generics.md:1
+msgid "# Generics"
+msgstr "# 泛型"
+
+#: LanguageGuide/Generics.md:3
+msgid "Write code that works for multiple types and specify requirements for those types."
+msgstr "编写适用于多种类型的代码，并指定对这些类型的要求。"
+
+#: LanguageGuide/Generics.md:5
+msgid ""
+"*Generic code* enables you to write flexible, reusable functions and types\n"
+"that can work with any type, subject to requirements that you define.\n"
+"You can write code that avoids duplication\n"
+"and expresses its intent in a clear, abstracted manner."
+msgstr "泛型代码让你能根据自定义的需求，编写出适用于任意类型的、灵活可复用的函数及类型。你可避免编写重复的代码，而是用一种清晰抽象的方式来表达代码的意图。"
+
+#: LanguageGuide/Generics.md:10
+msgid ""
+"Generics are one of the most powerful features of Swift,\n"
+"and much of the Swift standard library is built with generic code.\n"
+"In fact, you've been using generics throughout the *Language Guide*,\n"
+"even if you didn't realize it.\n"
+"For example, Swift's `Array` and `Dictionary` types\n"
+"are both generic collections.\n"
+"You can create an array that holds `Int` values,\n"
+"or an array that holds `String` values,\n"
+"or indeed an array for any other type that can be created in Swift.\n"
+"Similarly, you can create a dictionary to store values of any specified type,\n"
+"and there are no limitations on what that type can be."
+msgstr "泛型是 Swift 最强大的特性之一，很多 Swift 标准库是基于泛型代码构建的。实际上，即使你没有意识到，在 *语言指南* 中也是一直使用泛型。例如，Swift 的 `Array` 和 `Dictionary` 都是泛型集合。你可以创建一个 `Int` 类型数组，也可创建一个 `String` 类型数组，甚至可以是任意其他 Swift 类型的数组。同样，你也可以创建一个存储任意指定类型的字典，并对该类型没有限制。"
+
+#: LanguageGuide/Generics.md:22
+msgid "## The Problem that Generics Solve"
+msgstr "## 泛型解决的问题"
+
+#: LanguageGuide/Generics.md:24
+msgid ""
+"Here's a standard, nongeneric function called `swapTwoInts(_:_:)`,\n"
+"which swaps two `Int` values:"
+msgstr "下面是一个标准的非泛型函数 `swapTwoInts(_:_:)`，它用于交换两个 `Int` 类型的值："
+
+#: LanguageGuide/Generics.md:47
+msgid ""
+"This function makes use of in-out parameters to swap the values of `a` and `b`,\n"
+"as described in <doc:Functions#In-Out-Parameters>."
+msgstr "这个函数使用输入输出参数（inout）来交换 `a` 和 `b` 的值，具体请参考 <doc:Functions#In-Out-参数>."
+
+#: LanguageGuide/Generics.md:50
+msgid ""
+"The `swapTwoInts(_:_:)` function swaps the original value of `b` into `a`,\n"
+"and the original value of `a` into `b`.\n"
+"You can call this function to swap the values in two `Int` variables:"
+msgstr "`swapTwoInts(_:_:)` 函数将 `b` 的原始值换给了 `a`，将 `a` 的原始值换给了 `b`，你可以调用这个函数来交换两个 `Int` 类型变量："
+
+#: LanguageGuide/Generics.md:74
+msgid ""
+"The `swapTwoInts(_:_:)` function is useful, but it can only be used with `Int` values.\n"
+"If you want to swap two `String` values,\n"
+"or two `Double` values,\n"
+"you have to write more functions,\n"
+"such as the `swapTwoStrings(_:_:)` and `swapTwoDoubles(_:_:)` functions shown below:"
+msgstr "`swapTwoInts(_:_:)` 函数很实用，但它只能作用于 `Int` 类型。如果你想交换两个 `String` 类型值，或者 `Double` 类型值，你必须编写对应的函数，类似下面 `swapTwoStrings(_:_:)` 和 `swapTwoDoubles(_:_:)` 函数："
+
+#: LanguageGuide/Generics.md:112
+msgid ""
+"You may have noticed that the bodies of\n"
+"the `swapTwoInts(_:_:)`, `swapTwoStrings(_:_:)`, and `swapTwoDoubles(_:_:)` functions are identical.\n"
+"The only difference is the type of the values that they accept\n"
+"(`Int`, `String`, and `Double`)."
+msgstr "你可能注意到了，`swapTwoInts(_:_:)`、`swapTwoStrings(_:_:)` 和 `swapTwoDoubles(_:_:)` 函数体是一样的，唯一的区别是它们接受的参数类型（`Int`、`String` 和 `Double`）。"
+
+#: LanguageGuide/Generics.md:117
+msgid ""
+"It's more useful, and considerably more flexible,\n"
+"to write a single function that swaps two values of *any* type.\n"
+"Generic code enables you to write such a function.\n"
+"(A generic version of these functions is defined below.)"
+msgstr "在实际应用中，通常需要一个更实用更灵活的函数来交换两个*任意*类型的值，幸运的是，泛型代码帮你解决了这种问题。（这些函数的泛型版本已经在下面定义好了。）"
+
+#: LanguageGuide/Generics.md:122
+msgid ""
+"> Note: In all three functions,\n"
+"> the types of `a` and `b` must be the same.\n"
+"> If `a` and `b` aren't of the same type,\n"
+"> it isn't possible to swap their values.\n"
+"> Swift is a type-safe language,\n"
+"> and doesn't allow (for example) a variable of type `String`\n"
+"> and a variable of type `Double`\n"
+"> to swap values with each other.\n"
+"> Attempting to do so results in a compile-time error."
+msgstr ""
+"> 注意: 在上面三个函数中,\n"
+"> `a` 和 `b` 类型必须相同。如果 `a` 和 `b` 类型不同，那它们俩就不能互换值。Swift 是类型安全的语言，所以它不允许一个 `String` 类型的变量和一个 `Double` 类型的变量互换值。试图这样做将导致编译错误。"
+
+#: LanguageGuide/Generics.md:132
+msgid "## Generic Functions"
+msgstr "## 泛型函数"
+
+#: LanguageGuide/Generics.md:134
+msgid ""
+"*Generic functions* can work with any type.\n"
+"Here's a generic version of the `swapTwoInts(_:_:)` function from above,\n"
+"called `swapTwoValues(_:_:)`:"
+msgstr "*泛型函数*可适用于任意类型，下面是函数 `swapTwoInts(_:_:)` 的泛型版本，命名为 `swapTwoValues(_:_:)`："
+
+#: LanguageGuide/Generics.md:165
+msgid ""
+"The body of the `swapTwoValues(_:_:)` function\n"
+"is identical to the body of the `swapTwoInts(_:_:)` function.\n"
+"However, the first line of `swapTwoValues(_:_:)`\n"
+"is slightly different from `swapTwoInts(_:_:)`.\n"
+"Here's how the first lines compare:"
+msgstr "`swapTwoValues(_:_:)` 和 `swapTwoInts(_:_:)` 函数体内容相同，它们只在第一行稍有不同，如下所示："
+
+#: LanguageGuide/Generics.md:195
+msgid ""
+"The generic version of the function\n"
+"uses a *placeholder* type name (called `T`, in this case)\n"
+"instead of an *actual* type name (such as `Int`, `String`, or `Double`).\n"
+"The placeholder type name doesn't say anything about what `T` must be,\n"
+"but it *does* say that both `a` and `b` must be of the same type `T`,\n"
+"whatever `T` represents.\n"
+"The actual type to use in place of `T`\n"
+"is determined each time the `swapTwoValues(_:_:)` function is called."
+msgstr "泛型版本的函数使用了一个*占位符*类型名称（这里叫做 `T`），而不是一个*实际*的类型名称（例如 `Int`、`String` 或 `Double`）。占位符类型名称并不关心 `T` 必须是什么类型，但它要求 `a` 和 `b` 必须是相同类型的 `T`，无论 `T` 代表什么。每次调用 `swapTwoValues(_:_:)` 函数时，都会确定 `T` 的实际类型。"
+
+#: LanguageGuide/Generics.md:204
+msgid ""
+"The other difference between a generic function and a nongeneric function\n"
+"is that the generic function's name (`swapTwoValues(_:_:)`)\n"
+"is followed by the placeholder type name (`T`) inside angle brackets (`<T>`).\n"
+"The brackets tell Swift that `T` is a placeholder type name\n"
+"within the `swapTwoValues(_:_:)` function definition.\n"
+"Because `T` is a placeholder, Swift doesn't look for an actual type called `T`."
+msgstr "泛型函数和非泛型函数的另外一个不同之处在于这个泛型函数名`swapTwoValues(_:_:)`后面跟着占位类型名（`T`），并用尖括号括起来（`<T>`）。这个尖括号告诉 Swift 那个 `T` 是 `swapTwoValues(_:_:)` 函数定义内的一个占位类型名，因此 Swift 不会去查找名为 `T` 的实际类型。"
+
+#: LanguageGuide/Generics.md:211
+msgid ""
+"The `swapTwoValues(_:_:)` function can now be called in the same way as `swapTwoInts`,\n"
+"except that it can be passed two values of *any* type,\n"
+"as long as both of those values are of the same type as each other.\n"
+"Each time `swapTwoValues(_:_:)` is called,\n"
+"the type to use for `T` is inferred from the types of values passed to the function."
+msgstr "`swapTwoValues(_:_:)` 函数现在可以像 `swapTwoInts` 那样调用，不同的是它能接受两个*任意*类型的值，条件是这两个值有着相同的类型。每次调用 `swapTwoValues(_:_:)` 时，`T` 所代表的类型都会由传入的值的类型推断出来。"
+
+#: LanguageGuide/Generics.md:217
+msgid "In the two examples below, `T` is inferred to be `Int` and `String` respectively:"
+msgstr "在下面的两个例子中，`T` 分别代表 `Int` 和 `String`："
+
+#: LanguageGuide/Generics.md:249
+msgid ""
+"> Note: The `swapTwoValues(_:_:)` function defined above is inspired by\n"
+"> a generic function called `swap`, which is part of the Swift standard library,\n"
+"> and is automatically made available for you to use in your apps.\n"
+"> If you need the behavior of the `swapTwoValues(_:_:)` function in your own code,\n"
+"> you can use Swift's existing `swap(_:_:)` function rather than providing your own implementation."
+msgstr "> 注意: 上面定义的 `swapTwoValues(_:_:)` 函数是受一个名为 `swap` 的泛型函数启发而实现的。后者是 Swift 标准库的一部分，你可以直接在你的应用程序中使用它。如果你在代码中需要 `swapTwoValues(_:_:)` 函数的功能，你可以使用 Swift 已有的 `swap(_:_:)` 函数，而不必自己实现。"
+
+#: LanguageGuide/Generics.md:255
+msgid "## Type Parameters"
+msgstr "## 类型参数"
+
+#: LanguageGuide/Generics.md:257
+msgid ""
+"In the `swapTwoValues(_:_:)` example above,\n"
+"the placeholder type `T` is an example of a *type parameter*.\n"
+"Type parameters specify and name a placeholder type,\n"
+"and are written immediately after the function's name,\n"
+"between a pair of matching angle brackets (such as `<T>`)."
+msgstr "上面 `swapTwoValues(_:_:)` 例子中，占位类型 `T` 是一个*类型参数*的例子，类型参数指定并命名一个占位类型，并且紧随在函数名后面，使用一对尖括号括起来（例如 `<T>`）。"
+
+#: LanguageGuide/Generics.md:263
+msgid ""
+"Once you specify a type parameter,\n"
+"you can use it to define the type of a function's parameters\n"
+"(such as the `a` and `b` parameters of the `swapTwoValues(_:_:)` function),\n"
+"or as the function's return type,\n"
+"or as a type annotation within the body of the function.\n"
+"In each case, the type parameter\n"
+"is replaced with an *actual* type whenever the function is called.\n"
+"(In the `swapTwoValues(_:_:)` example above,\n"
+"`T` was replaced with `Int` the first time the function was called,\n"
+"and was replaced with `String` the second time it was called.)"
+msgstr "一旦一个类型参数被指定，你可以用它来定义一个函数的参数类型（例如 `swapTwoValues(_:_:)` 函数中的参数 `a` 和 `b`），或者作为函数的返回类型，还可以用作函数主体中的类型注解。在这些情况下，类型参数会在函数调用时被实际类型所替换。（在上面的 `swapTwoValues(_:_:)` 例子中，当函数第一次被调用时，`T` 被 `Int` 替换，第二次调用时，被 `String` 替换。）"
+
+#: LanguageGuide/Generics.md:274
+msgid ""
+"You can provide more than one type parameter\n"
+"by writing multiple type parameter names within the angle brackets,\n"
+"separated by commas."
+msgstr "你可以通过在尖括号内写多个类型参数名称，并用逗号分隔，来提供多个类型参数。"
+
+#: LanguageGuide/Generics.md:278
+msgid "## Naming Type Parameters"
+msgstr "## 命名类型参数"
+
+#: LanguageGuide/Generics.md:280
+msgid ""
+"In most cases, type parameters have descriptive names,\n"
+"such as `Key` and `Value` in `Dictionary<Key, Value>`\n"
+"and `Element` in `Array<Element>`,\n"
+"which tells the reader about the relationship between the type parameter\n"
+"and the generic type or function it's used in.\n"
+"However, when there isn't a meaningful relationship between them,\n"
+"it's traditional to name them using single letters such as `T`, `U`, and `V`,\n"
+"such as `T` in the `swapTwoValues(_:_:)` function above."
+msgstr "大多情况下，类型参数具有描述性的名称，例如字典 `Dictionary<Key, Value>` 中的 `Key` 和 `Value` 及数组 `Array<Element>` 中的 `Element`，这能告诉阅读代码的人这些类型参数与泛型类型或函数之间的关系。然而，当它们之间没有有意义的关系时，通常使用单个字符来表示，例如 `T`、`U`、`V`，例如上面演示函数 `swapTwoValues(_:_:)` 中的 `T`。"
+
+#: LanguageGuide/Generics.md:289
+msgid ""
+"Use upper camel case names for type parameters,\n"
+"like `T` and `MyTypeParameter`,\n"
+"to indicate that they're a placeholder for a *type*, not a value."
+msgstr "请使用大写字母开头的驼峰命名法来为类型参数命名，例如 `T` 和 `MyTypeParameter`，以表明它们是占位*类型*，而不是一个值。"
+
+#: LanguageGuide/Generics.md:293
+msgid ""
+"> Note:\n"
+"> If you don't need to name a type parameter\n"
+"> and its generic type constraints are simple,\n"
+"> there's an alternate, lightweight syntax you can use instead,\n"
+"> as described in <doc:OpaqueTypes#Opaque-Parameter-Types>."
+msgstr ""
+"> 注意:\n"
+"> 如果你不需要为类型参数命名，并且其泛型约束很简单，\n"
+"> 那么你可以使用另一种轻量级语法替代，\n"
+"> 正如 <doc:OpaqueTypes#不透明参数类型> 中所述。"
+
+#: LanguageGuide/Generics.md:305
+msgid "## Generic Types"
+msgstr "## 泛型类型"
+
+#: LanguageGuide/Generics.md:307
+msgid ""
+"In addition to generic functions,\n"
+"Swift enables you to define your own *generic types*.\n"
+"These are custom classes, structures, and enumerations\n"
+"that can work with *any* type, in a similar way to `Array` and `Dictionary`."
+msgstr "除了泛型函数，Swift 还允许自定义*泛型类型*。这些自定义类、结构体和枚举可以适用于*任意*类型，类似于 `Array` 和 `Dictionary`。"
+
+#: LanguageGuide/Generics.md:312
+msgid ""
+"This section shows you how to write a generic collection type called `Stack`.\n"
+"A stack is an ordered set of values, similar to an array,\n"
+"but with a more restricted set of operations than Swift's `Array` type.\n"
+"An array allows new items to be inserted and removed at any location in the array.\n"
+"A stack, however, allows new items to be appended only to the end of the collection\n"
+"(known as *pushing* a new value on to the stack).\n"
+"Similarly, a stack allows items to be removed only from the end of the collection\n"
+"(known as *popping* a value off the stack)."
+msgstr "本节将向你展示如何编写一个名为 `Stack`（栈）的泛型集合类型。栈是值的有序集合，和数组类似，但比 Swift 的 `Array` 类型有更严格的操作限制。数组允许在其中任意位置插入或是删除元素。而栈只允许在集合的末端添加新的元素（称之为*入栈*）。类似的，栈也只能从末端移除元素（称之为*出栈*）。"
+
+#: LanguageGuide/Generics.md:321
+msgid ""
+"> Note: The concept of a stack is used by the `UINavigationController` class\n"
+"> to model the view controllers in its navigation hierarchy.\n"
+"> You call the `UINavigationController` class\n"
+"> `pushViewController(_:animated:)` method to add (or push)\n"
+"> a view controller on to the navigation stack,\n"
+"> and its `popViewControllerAnimated(_:)` method to remove (or pop)\n"
+"> a view controller from the navigation stack.\n"
+"> A stack is a useful collection model whenever you need a strict\n"
+"> “last in, first out” approach to managing a collection."
+msgstr "> 注意: 栈的概念已被 `UINavigationController` 类用来构造视图控制器的导航结构。你通过调用 `UINavigationController` 的 `pushViewController(_:animated:)` 方法来添加新的视图控制器到导航栈，通过 `popViewControllerAnimated(_:)` 方法来从导航栈中移除视图控制器。每当你需要一个严格的\"后进先出\"方式来管理集合，栈都是最实用的模型。"
+
+#: LanguageGuide/Generics.md:331
+msgid "The illustration below shows the push and pop behavior for a stack:"
+msgstr "下图展示了入栈（push）和出栈（pop）的行为："
+
+#: LanguageGuide/Generics.md:335
+msgid ""
+"1. There are currently three values on the stack.\n"
+"2. A fourth value is pushed onto the top of the stack.\n"
+"3. The stack now holds four values, with the most recent one at the top.\n"
+"4. The top item in the stack is popped.\n"
+"5. After popping a value, the stack once again holds three values."
+msgstr ""
+"1. 现在有三个值在栈中。\n"
+"2. 第四个值被压入到栈的顶部。\n"
+"3. 现在栈中有四个值，最近入栈的那个值在顶部。\n"
+"4. 栈中最顶部的那个值被移除出栈。\n"
+"5. 一个值移除出栈后，现在栈又只有三个值了。"
+
+#: LanguageGuide/Generics.md:341
+msgid ""
+"Here's how to write a nongeneric version of a stack,\n"
+"in this case for a stack of `Int` values:"
+msgstr "下面展示如何编写一个非泛型版本的栈，以 `Int` 型的栈为例："
+
+#: LanguageGuide/Generics.md:379
+msgid ""
+"This structure uses an `Array` property called `items` to store the values in the stack.\n"
+"`Stack` provides two methods, `push` and `pop`,\n"
+"to push and pop values on and off the stack.\n"
+"These methods are marked as `mutating`,\n"
+"because they need to modify (or *mutate*) the structure's `items` array."
+msgstr "这个结构体使用一个名为 `items` 的 `Array` 属性来存储栈中的值。`Stack` 提供了两个方法：`push` 和 `pop`，用来向栈中压入值以及从栈中弹出值。这些方法被标记为 `mutating`，因为它们需要修改（或者说*改变*）结构体的 `items` 数组。"
+
+#: LanguageGuide/Generics.md:385
+msgid ""
+"The `IntStack` type shown above can only be used with `Int` values, however.\n"
+"It would be much more useful to define a *generic* `Stack` structure,\n"
+"that can manage a stack of *any* type of value."
+msgstr "上面的 `IntStack` 结构体只能用于 `Int` 类型。可以定义一个泛型 `Stack` 结构体，从而能够处理任意类型的值。"
+
+#: LanguageGuide/Generics.md:389
+msgid "Here's a generic version of the same code:"
+msgstr "下面是 `Stack` 的泛型版本："
+
+#: LanguageGuide/Generics.md:419
+msgid ""
+"Note how the generic version of `Stack`\n"
+"is essentially the same as the nongeneric version,\n"
+"but with a type parameter called `Element`\n"
+"instead of an actual type of `Int`.\n"
+"This type parameter is written within a pair of angle brackets (`<Element>`)\n"
+"immediately after the structure's name."
+msgstr "注意，泛型版本的 `Stack` 和非泛型版本基本相同，只是用一个名为 `Element` 的类型形参代替了实际的 `Int` 类型。这个类型形参写在一对尖括号（`<Element>`）内，紧跟在结构体名称之后。"
+
+#: LanguageGuide/Generics.md:426
+msgid ""
+"`Element` defines a placeholder name for\n"
+"a type to be provided later.\n"
+"This future type can be referred to as `Element`\n"
+"anywhere within the structure's definition.\n"
+"In this case, `Element` is used as a placeholder in three places:"
+msgstr "`Element` 为待提供的类型定义了一个占位名。这种待提供的类型可以在结构体的定义中通过 `Element` 来引用。在这个例子中，`Element` 在如下三个地方被用作占位符："
+
+#: LanguageGuide/Generics.md:432
+msgid ""
+"- To create a property called `items`,\n"
+"  which is initialized with an empty array of values of type `Element`\n"
+"- To specify that the `push(_:)` method has a single parameter called `item`,\n"
+"  which must be of type `Element`\n"
+"- To specify that the value returned by the `pop()` method\n"
+"  will be a value of type `Element`"
+msgstr ""
+"- 创建 `items` 属性，使用 `Element` 类型的空数组对其进行初始化。\n"
+"- 指定 `push(_:)` 方法的唯一参数 `item` 的类型必须是 `Element` 类型。\n"
+"- 指定 `pop()` 方法的返回值类型必须是 `Element` 类型。"
+
+#: LanguageGuide/Generics.md:439
+msgid ""
+"Because it's a generic type,\n"
+"`Stack` can be used to create a stack of *any* valid type in Swift,\n"
+"in a similar manner to `Array` and `Dictionary`."
+msgstr "由于 `Stack` 是泛型类型，因此可以用来创建适用于 Swift 中*任意*有效类型的栈，就像 `Array` 和 `Dictionary` 那样。"
+
+#: LanguageGuide/Generics.md:443
+msgid ""
+"You create a new `Stack` instance by writing\n"
+"the type to be stored in the stack within angle brackets.\n"
+"For example, to create a new stack of strings,\n"
+"you write `Stack<String>()`:"
+msgstr "你可以通过在尖括号中写出栈中需要存储的数据类型来创建并初始化一个 `Stack` 实例。例如，要创建一个 `String` 类型的栈，可以写成 `Stack<String>()`："
+
+#: LanguageGuide/Generics.md:471
+msgid "Here's how `stackOfStrings` looks after pushing these four values on to the stack:"
+msgstr "下图展示了 `stackOfStrings` 如何将这四个值压栈："
+
+#: LanguageGuide/Generics.md:475
+msgid "Popping a value from the stack removes and returns the top value, `\"cuatro\"`:"
+msgstr "从栈中移除并返回栈顶部的值，例如 `\"cuatro\"`："
+
+#: LanguageGuide/Generics.md:492
+msgid "Here's how the stack looks after popping its top value:"
+msgstr "下图展示了栈顶部的 `\"cuatro\"` 出栈的过程："
+
+#: LanguageGuide/Generics.md:496
+msgid "## Extending a Generic Type"
+msgstr "## 泛型扩展"
+
+#: LanguageGuide/Generics.md:498
+msgid ""
+"When you extend a generic type,\n"
+"you don't provide a type parameter list as part of the extension's definition.\n"
+"Instead, the type parameter list from the *original* type definition\n"
+"is available within the body of the extension,\n"
+"and the original type parameter names are used to refer to\n"
+"the type parameters from the original definition."
+msgstr ""
+"当对泛型类型进行扩展时，你并不需要提供类型参数列表作为定义的一部分。\n"
+"相反，可以在扩展中直接使用*原始*类型定义中的类型参数列表，并且这些来自原始类型中的参数名称会被用作原始定义中类型参数的引用。"
+
+#: LanguageGuide/Generics.md:505
+msgid ""
+"The following example extends the generic `Stack` type to add\n"
+"a read-only computed property called `topItem`,\n"
+"which returns the top item on the stack without popping it from the stack:"
+msgstr "下面的例子扩展了泛型类型 `Stack`，为其添加了一个名为 `topItem` 的只读计算属性，它将会返回当前栈顶元素且不会将其从栈中移除："
+
+#: LanguageGuide/Generics.md:529
+msgid ""
+"The `topItem` property returns an optional value of type `Element`.\n"
+"If the stack is empty, `topItem` returns `nil`;\n"
+"if the stack isn't empty, `topItem` returns the final item in the `items` array."
+msgstr ""
+"`topItem` 属性会返回 `Element` 类型的可选值。\n"
+"- 当栈为空的时候，`topItem` 会返回 `nil`；\n"
+"- 当栈不为空的时候，`topItem` 会返回 `items` 数组中的最后一个元素。"
+
+#: LanguageGuide/Generics.md:533
+msgid ""
+"Note that this extension doesn't define a type parameter list.\n"
+"Instead, the `Stack` type's existing type parameter name, `Element`,\n"
+"is used within the extension to indicate the optional type of\n"
+"the `topItem` computed property."
+msgstr "注意，这个扩展并没有定义类型形参列表。相反，扩展中直接使用了 `Stack` 类型已有的类型形参名称 `Element`，来表示计算属性 `topItem` 的可选类型。"
+
+#: LanguageGuide/Generics.md:538
+msgid ""
+"The `topItem` computed property can now be used with any `Stack` instance\n"
+"to access and query its top item without removing it."
+msgstr "计算属性 `topItem` 现在可以直接用来访问和查询 `Stack` 的顶部元素，而不会将这个顶部元素移除。"
+
+#: LanguageGuide/Generics.md:559
+msgid ""
+"Extensions of a generic type can also include requirements\n"
+"that instances of the extended type must satisfy\n"
+"in order to gain the new functionality,\n"
+"as discussed in <doc:Generics#Extensions-with-a-Generic-Where-Clause> below."
+msgstr "泛型类型的扩展也可以包括对扩展类型实例的要求，以便这些实例可以获得新的功能，这一部分将在 <doc:Generics#具有泛型-Where-子句的扩展> 中进行讨论."
+
+#: LanguageGuide/Generics.md:564
+msgid "## Type Constraints"
+msgstr "## 类型约束"
+
+#: LanguageGuide/Generics.md:566
+msgid ""
+"The `swapTwoValues(_:_:)` function and the `Stack` type can work with any type.\n"
+"However, it's sometimes useful to enforce\n"
+"certain *type constraints* on the types that can be used with\n"
+"generic functions and generic types.\n"
+"Type constraints specify that a type parameter must\n"
+"inherit from a specific class,\n"
+"or conform to a particular protocol or protocol composition."
+msgstr ""
+"`swapTwoValues(_:_:)` 函数和 `Stack` 类可以与任何类型一起使用。\n"
+"然而，有时对可以与泛型函数和泛型类型一起使用的类型强制执行某些*类型约束*是有用的。\n"
+"类型约束指定类型参数必须继承自特定的类，或者遵循特定协议或协议组合。"
+
+#: LanguageGuide/Generics.md:574
+msgid ""
+"For example,\n"
+"Swift's `Dictionary` type places a limitation on\n"
+"the types that can be used as keys for a dictionary.\n"
+"As described in <doc:CollectionTypes#Dictionaries>,\n"
+"the type of a dictionary's keys must be *hashable*.\n"
+"That is, it must provide a way to make itself uniquely representable.\n"
+"`Dictionary` needs its keys to be hashable so that it can\n"
+"check whether it already contains a value for a particular key.\n"
+"Without this requirement, `Dictionary` couldn't tell\n"
+"whether it should insert or replace a value for a particular key,\n"
+"nor would it be able to find a value for a given key that's already in the dictionary."
+msgstr "例如, Swift 的 `Dictionary` 类型对字典的键的类型做了些限制。在 <doc:CollectionTypes#字典> 中，字典键的类型必须是*可哈希的（hashable）*。也就是说，必须有一种方法能够唯一地表示它。字典键之所以要是可哈希的，是为了便于检查字典中是否已经包含某个特定键的值。若没有这个要求，字典将无法判断是否可以插入或替换某个指定键的值，也不能查找到已经存储在字典中的指定键的值。"
+
+#: LanguageGuide/Generics.md:586
+msgid ""
+"This requirement is enforced by a type constraint on the key type for `Dictionary`,\n"
+"which specifies that the key type must conform to the `Hashable` protocol,\n"
+"a special protocol defined in the Swift standard library.\n"
+"All of Swift's basic types (such as `String`, `Int`, `Double`, and `Bool`)\n"
+"are hashable by default.\n"
+"For information about\n"
+"making your own custom types conform to the `Hashable` protocol,\n"
+"see [Conforming to the Hashable Protocol](https://developer.apple.com/documentation/swift/hashable#Conforming-to-the-Hashable-Protocol)."
+msgstr "这个要求通过对 `Dictionary` 键类型的类型约束来强制执行，该约束指定键类型必须遵循 `Hashable` 协议，这是 Swift 标准库中定义的一个特殊协议。Swift 的所有基本类型（如 `String`、`Int`、`Double` 和 `Bool`）默认都是可哈希的。如何让自定义类型遵循 `Hashable` 协议，可以查看文档 [Conforming to the Hashable Protocol](https://developer.apple.com/documentation/swift/hashable#Conforming-to-the-Hashable-Protocol)。"
+
+#: LanguageGuide/Generics.md:595
+msgid ""
+"You can define your own type constraints when creating custom generic types,\n"
+"and these constraints provide much of the power of generic programming.\n"
+"Abstract concepts like `Hashable`\n"
+"characterize types in terms of their conceptual characteristics,\n"
+"rather than their concrete type."
+msgstr "你可以在创建自定义泛型类型时定义自己的类型约束，这些约束为泛型编程提供了强大的功能。像 `Hashable` 这样的抽象概念根据类型的概念特征而不是其具体类型来描述类型。"
+
+#: LanguageGuide/Generics.md:601
+msgid "### Type Constraint Syntax"
+msgstr "### 类型约束语法"
+
+#: LanguageGuide/Generics.md:603
+msgid ""
+"You write type constraints by placing a single class or protocol constraint\n"
+"after a type parameter's name, separated by a colon,\n"
+"as part of the type parameter list.\n"
+"The basic syntax for type constraints on a generic function is shown below\n"
+"(although the syntax is the same for generic types):"
+msgstr "你可以通过在类型参数的名称后添加一个类或协议约束，并用冒号分隔，来编写类型约束。下面将展示泛型函数中类型约束的基本语法（与泛型类型的语法相同）："
+
+#: LanguageGuide/Generics.md:627
+msgid ""
+"The hypothetical function above has two type parameters.\n"
+"The first type parameter, `T`, has a type constraint\n"
+"that requires `T` to be a subclass of `SomeClass`.\n"
+"The second type parameter, `U`, has a type constraint\n"
+"that requires `U` to conform to the protocol `SomeProtocol`."
+msgstr "上面这个函数有两个类型参数。第一个类型参数 `T` 必须是 `SomeClass` 子类；第二个类型参数 `U` 必须遵循 `SomeProtocol` 协议。"
+
+#: LanguageGuide/Generics.md:633
+msgid "### Type Constraints in Action"
+msgstr "### 类型约束实践"
+
+#: LanguageGuide/Generics.md:635
+msgid ""
+"Here's a nongeneric function called `findIndex(ofString:in:)`,\n"
+"which is given a `String` value to find\n"
+"and an array of `String` values within which to find it.\n"
+"The `findIndex(ofString:in:)` function returns an optional `Int` value,\n"
+"which will be the index of the first matching string in the array if it's found,\n"
+"or `nil` if the string can't be found:"
+msgstr "这是一个名为 `findIndex(ofString:in:)` 的非泛型函数，它接收一个要查找的 `String` 值，以及一个在其中查找的 `String` 数组。`findIndex(ofString:in:)` 函数返回一个可选的 `Int` 值：若找到匹配的字符串，则为数组中第一个匹配字符串的索引，否则返回 `nil`："
+
+#: LanguageGuide/Generics.md:668
+msgid "The `findIndex(ofString:in:)` function can be used to find a string value in an array of strings:"
+msgstr "`findIndex(ofString:in:)` 函数可以用于查找字符串数组中的某个字符串的第一个索引值："
+
+#: LanguageGuide/Generics.md:690
+msgid ""
+"The principle of finding the index of a value in an array isn't useful only for strings, however.\n"
+"You can write the same functionality as a generic function\n"
+"by replacing any mention of strings with values of some type `T` instead."
+msgstr "如果只能查找字符串在数组中的索引，用处不是很大。不过，你可以用占位类型 `T` 替换 `String` 类型来写出具有相同功能的泛型函数 `findIndex(_:_:)`。"
+
+#: LanguageGuide/Generics.md:694
+msgid ""
+"Here's how you might expect a generic version of `findIndex(ofString:in:)`,\n"
+"called `findIndex(of:in:)`, to be written.\n"
+"Note that the return type of this function is still `Int?`,\n"
+"because the function returns an optional index number,\n"
+"not an optional value from the array.\n"
+"Be warned, though --- this function doesn't compile,\n"
+"for reasons explained after the example:"
+msgstr "下面展示了 `findIndex(ofString:in:)` 函数的泛型版本 `findIndex(of:in:)`。请注意这个函数返回值的类型仍然是 `Int?`，这是因为函数返回的是一个可选的索引值，而不是从数组中得到的一个可选值。需要提醒的是，这个函数无法通过编译，原因将在函数后说明："
+
+#: LanguageGuide/Generics.md:731
+msgid ""
+"This function doesn't compile as written above.\n"
+"The problem lies with the equality check, “`if value == valueToFind`”.\n"
+"Not every type in Swift can be compared with the equal to operator (`==`).\n"
+"If you create your own class or structure to represent a complex data model, for example,\n"
+"then the meaning of “equal to” for that class or structure\n"
+"isn't something that Swift can guess for you.\n"
+"Because of this, it isn't possible to guarantee that this code will work\n"
+"for *every* possible type `T`,\n"
+"and an appropriate error is reported when you try to compile the code."
+msgstr "上面所写的函数无法通过编译。问题出在相等性判定上，即 \"`if value == valueToFind`\"。不是所有的 Swift 类型都可以用等式符（`==`）进行比较。例如，如果你自定义类或结构体来描述复杂的数据模型，对于这个类或结构体而言，Swift 无法明确知道\"相等\"意味着什么。正因如此，无法保证这段代码适用于*每一个*可能的类型 `T`，当你试图编译这部分代码时就会出现相应的错误。"
+
+#: LanguageGuide/Generics.md:741
+msgid ""
+"All is not lost, however.\n"
+"The Swift standard library defines a protocol called `Equatable`,\n"
+"which requires any conforming type to implement\n"
+"the equal to operator (`==`) and the not equal to operator (`!=`)\n"
+"to compare any two values of that type.\n"
+"All of Swift's standard types automatically support the `Equatable` protocol."
+msgstr "不过，Swift 并不会让我们对所有这类问题无从下手。Swift 标准库中定义了一个 `Equatable` 协议，该协议要求任何遵循该协议的类型必须实现等式符（`==`）及不等符（`!=`），从而能对该类型的任意两个值进行比较。所有的 Swift 标准类型自动支持 `Equatable` 协议。"
+
+#: LanguageGuide/Generics.md:756
+msgid ""
+"Any type that's `Equatable` can be used safely with the `findIndex(of:in:)` function,\n"
+"because it's guaranteed to support the equal to operator.\n"
+"To express this fact, you write a type constraint of `Equatable`\n"
+"as part of the type parameter's definition when you define the function:"
+msgstr "任何遵循 `Equatable` 的类型都可以安全地与 `findIndex(of:in:)` 函数一起使用，因为它们保证支持等于操作符。为了表明这一点，你需要在定义函数时将 `Equatable` 作为类型参数的约束来写入："
+
+#: LanguageGuide/Generics.md:787
+msgid ""
+"The single type parameter for `findIndex(of:in:)` is written as `T: Equatable`,\n"
+"which means “any type `T` that conforms to the `Equatable` protocol.”"
+msgstr "`findIndex(of:in:)` 类型参数写做 `T: Equatable`，表示\"任何遵循 `Equatable` 协议的类型 `T`\"。"
+
+#: LanguageGuide/Generics.md:790
+msgid ""
+"The `findIndex(of:in:)` function now compiles successfully\n"
+"and can be used with any type that's `Equatable`, such as `Double` or `String`:"
+msgstr "`findIndex(of:in:)` 函数现在可以成功编译了，并且适用于任何遵循 `Equatable` 的类型，如 `Double` 或 `String`："
+
+#: LanguageGuide/Generics.md:821
+msgid "## Associated Types"
+msgstr "## 关联类型"
+
+#: LanguageGuide/Generics.md:823
+msgid ""
+"When defining a protocol,\n"
+"it's sometimes useful to declare one or more associated types\n"
+"as part of the protocol's definition.\n"
+"An *associated type* gives a placeholder name\n"
+"to a type that's used as part of the protocol.\n"
+"The actual type to use for that associated type\n"
+"isn't specified until the protocol is adopted.\n"
+"Associated types are specified with the `associatedtype` keyword."
+msgstr "定义一个协议时，声明一个或多个关联类型作为协议定义的一部分将会非常有用。*关联类型*为协议中的某个类型提供了一个占位符名称，其代表的实际类型在协议被遵循时才会被指定。关联类型通过 `associatedtype` 关键字来指定。"
+
+#: LanguageGuide/Generics.md:832
+msgid "### Associated Types in Action"
+msgstr "### 关联类型实践"
+
+#: LanguageGuide/Generics.md:834
+msgid ""
+"Here's an example of a protocol called `Container`,\n"
+"which declares an associated type called `Item`:"
+msgstr "下面例子定义了一个 `Container` 协议，该协议定义了一个关联类型 `Item`："
+
+#: LanguageGuide/Generics.md:859
+msgid ""
+"The `Container` protocol defines three required capabilities\n"
+"that any container must provide:"
+msgstr "`Container` 协议定义了三个任何遵循该协议的类型（即容器）必须提供的功能:"
+
+#: LanguageGuide/Generics.md:862
+msgid ""
+"- It must be possible to add a new item to the container with an `append(_:)` method.\n"
+"- It must be possible to access a count of the items in the container\n"
+"  through a `count` property that returns an `Int` value.\n"
+"- It must be possible to retrieve each item in the container with a subscript\n"
+"  that takes an `Int` index value."
+msgstr ""
+"- 必须可以通过 `append(_:)` 方法添加一个新元素到容器里。\n"
+"- 必须可以通过 `count` 属性获取容器中元素的数量，并返回一个 `Int` 值。\n"
+"- 必须可以通过索引值类型为 `Int` 的下标检索到容器中的每一个元素。"
+
+#: LanguageGuide/Generics.md:868
+msgid ""
+"This protocol doesn't specify how the items in the container should be stored\n"
+"or what type they're allowed to be.\n"
+"The protocol only specifies the three bits of functionality\n"
+"that any type must provide in order to be considered a `Container`.\n"
+"A conforming type can provide additional functionality,\n"
+"as long as it satisfies these three requirements."
+msgstr "该协议没有指定容器中的元素的类型以及如何存储。该协议只指定了任何遵循 `Container` 协议的类型必现提供上述三个功能。在遵循该协议的前提下，容器也可以提供其他额外的功能。"
+
+#: LanguageGuide/Generics.md:875
+msgid ""
+"Any type that conforms to the `Container` protocol must be able to specify\n"
+"the type of values it stores.\n"
+"Specifically, it must ensure that only items of the right type\n"
+"are added to the container,\n"
+"and it must be clear about the type of the items returned by its subscript."
+msgstr "任何遵循 `Container` 协议的类型必须能够指定它存储的值的类型。具体来说，它必须确保添加到容器内的元素以及下标返回的元素类型都是正确的。"
+
+#: LanguageGuide/Generics.md:881
+msgid ""
+"To define these requirements,\n"
+"the `Container` protocol needs a way to refer to\n"
+"the type of the elements that a container will hold,\n"
+"without knowing what that type is for a specific container.\n"
+"The `Container` protocol needs to specify that\n"
+"any value passed to the `append(_:)` method\n"
+"must have the same type as the container's element type,\n"
+"and that the value returned by the container's subscript\n"
+"will be of the same type as the container's element type."
+msgstr "为了定义这些条件，`Container` 协议需要在不知道容器中元素的具体类型的情况下引用这种类型。`Container` 协议需要指定任何通过 `append(_:)` 方法添加到容器中的元素和容器内的元素是相同类型，并且通过容器下标返回的元素的类型也是这种类型。"
+
+#: LanguageGuide/Generics.md:891
+msgid ""
+"To achieve this,\n"
+"the `Container` protocol declares an associated type called `Item`,\n"
+"written as  `associatedtype Item`.\n"
+"The protocol doesn't define what `Item` is ---\n"
+"that information is left for any conforming type to provide.\n"
+"Nonetheless, the `Item` alias provides a way to refer to\n"
+"the type of the items in a `Container`,\n"
+"and to define a type for use with the `append(_:)` method and subscript,\n"
+"to ensure that the expected behavior of any `Container` is enforced."
+msgstr "为此，`Container` 协议声明了一个关联类型 `Item`，写作 `associatedtype Item`。协议没有定义 `Item` 是什么，这个信息留给遵循协议的类型来提供。尽管如此，`Item` 别名提供了一种方式来引用 `Container` 中元素的类型，并将之用于 `append(_:)` 方法和下标，从而保证任何 `Container` 的行为都能如预期。"
+
+#: LanguageGuide/Generics.md:901
+msgid ""
+"Here's a version of the nongeneric `IntStack` type\n"
+"from <doc:Generics#Generic-Types> above,\n"
+"adapted to conform to the `Container` protocol:"
+msgstr "以下是上文 <doc:Generics#Generic-Types> 中非泛型的 `IntStack` 类型，经过修改以遵循 `Container` 协议后的版本："
+
+#: LanguageGuide/Generics.md:957
+msgid ""
+"The `IntStack` type implements all three of the `Container` protocol's requirements,\n"
+"and in each case wraps part of the `IntStack` type's existing functionality\n"
+"to satisfy these requirements."
+msgstr "`IntStack` 类型实现了 `Container` 协议的三项要求，，并且在每种情况下都封装了 `IntStack` 类型的现有功能的一部分，以满足这些要求。"
+
+#: LanguageGuide/Generics.md:961
+msgid ""
+"Moreover, `IntStack` specifies that for this implementation of `Container`,\n"
+"the appropriate `Item` to use is a type of `Int`.\n"
+"The definition of `typealias Item = Int` turns the abstract type of `Item`\n"
+"into a concrete type of `Int` for this implementation of the `Container` protocol."
+msgstr "此外，`IntStack` 在实现 `Container` 协议的要求时，指定 `Item` 为 `Int` 类型，即 `typealias Item = Int`，从而将 `Container` 协议中抽象的 `Item` 类型转换为具体的 `Int` 类型。"
+
+#: LanguageGuide/Generics.md:966
+msgid ""
+"Thanks to Swift's type inference,\n"
+"you don't actually need to declare a concrete `Item` of `Int`\n"
+"as part of the definition of `IntStack`.\n"
+"Because `IntStack` conforms to all of the requirements of the `Container` protocol,\n"
+"Swift can infer the appropriate `Item` to use,\n"
+"simply by looking at the type of the `append(_:)` method's `item` parameter\n"
+"and the return type of the subscript.\n"
+"Indeed, if you delete the `typealias Item = Int` line from the code above,\n"
+"everything still works, because it's clear what type should be used for `Item`."
+msgstr ""
+"得益于 Swift 的类型推断机制，\n"
+"实际上在 `IntStack` 的定义中不需要声明 `Item` 为 `Int`。因为 `IntStack` 遵循 `Container` 协议的所有要求，`Swift` 只需通过 `append(_:)` 方法的 `item` 参数类型和下标返回值的类型，就可以推断出 `Item` 的具体类型。事实上，如果你在上面的代码中删除了 `typealias Item = Int` 这一行，一切也可正常工作，因为 Swift 清楚地知道 `Item` 应该是哪种类型。"
+
+#: LanguageGuide/Generics.md:976
+msgid "You can also make the generic `Stack` type conform to the `Container` protocol:"
+msgstr "你也可以让泛型 `Stack` 结构体遵循 `Container` 协议:"
+
+#: LanguageGuide/Generics.md:1028
+msgid ""
+"This time, the type parameter `Element` is used as\n"
+"the type of the `append(_:)` method's `item` parameter\n"
+"and the return type of the subscript.\n"
+"Swift can therefore infer that `Element` is the appropriate type to use\n"
+"as the `Item` for this particular container."
+msgstr "这一次，类型形参 `Element` 被用作 `append(_:)` 方法的 `item` 形参的类型和下标的返回类型。因此，Swift 可以推断出 `Element` 就是这个容器适合使用的 `Item` 类型。"
+
+#: LanguageGuide/Generics.md:1034
+msgid "### Extending an Existing Type to Specify an Associated Type"
+msgstr "### 扩展现有类型来指定关联类型"
+
+#: LanguageGuide/Generics.md:1036
+msgid ""
+"You can extend an existing type to add conformance to a protocol,\n"
+"as described in <doc:Protocols#Adding-Protocol-Conformance-with-an-Extension>.\n"
+"This includes a protocol with an associated type."
+msgstr "在<doc:Protocols#在扩展里添加协议遵循>中描述了如何利用扩展让一个已存在的类型遵循一个协议，这包括使用了关联类型协议"
+
+#: LanguageGuide/Generics.md:1040
+msgid ""
+"Swift's `Array` type already provides an `append(_:)` method,\n"
+"a `count` property, and a subscript with an `Int` index to retrieve its elements.\n"
+"These three capabilities match the requirements of the `Container` protocol.\n"
+"This means that you can extend `Array` to conform to the `Container` protocol\n"
+"simply by declaring that `Array` adopts the protocol.\n"
+"You do this with an empty extension,\n"
+"as described in <doc:Protocols#Declaring-Protocol-Adoption-with-an-Extension>:"
+msgstr "Swift 的 `Array` 类型已经提供 `append(_:)` 方法，`count` 属性，以及带有 `Int` 索引的下标来检索其元素。这三个功能都遵循 `Container` 协议的要求，也就意味着你只需声明 `Array` 遵循 `Container` 协议，就可以扩展 `Array`，使其遵循 `Container` 协议。你可以通过一个空扩展来实现这点，正如<doc:Protocols#使用合成实现来遵循协议>中的描述"
+
+#: LanguageGuide/Generics.md:1060
+msgid ""
+"Array's existing `append(_:)` method and subscript enable Swift to infer\n"
+"the appropriate type to use for `Item`,\n"
+"just as for the generic `Stack` type above.\n"
+"After defining this extension, you can use any `Array` as a `Container`."
+msgstr "`Array` 已有的 `append(_:)` 方法和下标使 Swift 能够推断出 `Item` 的具体类型，就像上面提到的泛型 `Stack` 类型一样。在定义此扩展后，你可以将任何 Array 作为 `Container` 使用。"
+
+#: LanguageGuide/Generics.md:1065
+msgid "### Adding Constraints to an Associated Type"
+msgstr "### 给关联类型添加约束"
+
+#: LanguageGuide/Generics.md:1067
+msgid ""
+"You can add type constraints to an associated type in a protocol\n"
+"to require that conforming types satisfy those constraints.\n"
+"For example,\n"
+"the following code defines a version of `Container`\n"
+"that requires the items in the container to be equatable."
+msgstr "你可以在协议中为关联类型添加类型约束，以要求遵循该协议的类型满足这些约束。。例如，下面的代码定义了 `Container` 协议， 其要求关联类型 `Item` 必须遵循 `Equatable` 协议："
+
+#: LanguageGuide/Generics.md:1095
+msgid ""
+"To conform to this version of `Container`,\n"
+"the container's `Item` type has to conform to the `Equatable` protocol."
+msgstr "为了遵守 `Container` 协议，`Item` 类型也必须遵守 `Equatable` 协议。"
+
+#: LanguageGuide/Generics.md:1098
+msgid "### Using a Protocol in Its Associated Type's Constraints"
+msgstr "### 在关联类型约束里使用协议"
+
+#: LanguageGuide/Generics.md:1100
+msgid ""
+"A protocol can appear as part of its own requirements.\n"
+"For example,\n"
+"here's a protocol that refines the `Container` protocol,\n"
+"adding the requirement of a `suffix(_:)` method.\n"
+"The `suffix(_:)` method\n"
+"returns a given number of elements from the end of the container,\n"
+"storing them in an instance of the `Suffix` type."
+msgstr "协议可以作为它自身的要求出现。例如，有一个协议细化了 `Container` 协议，添加了一个 `suffix(_:)` 方法。`suffix(_:)` 方法返回容器中从后往前给定数量的元素，并把它们存储在一个 `Suffix` 类型的实例里。"
+
+#: LanguageGuide/Generics.md:1126
+msgid ""
+"In this protocol,\n"
+"`Suffix` is an associated type,\n"
+"like the `Item` type in the `Container` example above.\n"
+"`Suffix` has two constraints:\n"
+"It must conform to the `SuffixableContainer` protocol\n"
+"(the protocol currently being defined),\n"
+"and its `Item` type must be the same\n"
+"as the container's `Item` type.\n"
+"The constraint on `Item` is a generic `where` clause,\n"
+"which is discussed in <doc:Generics#Associated-Types-with-a-Generic-Where-Clause> below."
+msgstr "在这个协议里，`Suffix` 是一个关联类型，就像上边例子中 `Container` 的 `Item` 类型一样。`Suffix` 拥有两个约束：它必须遵循 `SuffixableContainer` 协议（就是当前定义的协议），以及它的 `Item` 类型必须是和容器里的 `Item` 类型相同。`Item` 的约束是一个 `where` 分句，它在下面 <doc:Generics#具有泛型-Where-子句的扩展> 中有讨论。"
+
+#: LanguageGuide/Generics.md:1137
+msgid ""
+"Here's an extension of the `Stack` type\n"
+"from <doc:Generics#Generic-Types> above\n"
+"that adds conformance to the `SuffixableContainer` protocol:"
+msgstr "这是上面 <doc:Generics#泛型类型> 中 `Stack` 类型的拓展，它遵循了 `SuffixableContainer` 协议："
+
+#: LanguageGuide/Generics.md:1185
+msgid ""
+"In the example above,\n"
+"the `Suffix` associated type for `Stack` is also `Stack`,\n"
+"so the suffix operation on `Stack` returns another `Stack`.\n"
+"Alternatively,\n"
+"a type that conforms to `SuffixableContainer`\n"
+"can have a `Suffix` type that's different from itself ---\n"
+"meaning the suffix operation can return a different type.\n"
+"For example,\n"
+"here's an extension to the nongeneric `IntStack` type\n"
+"that adds `SuffixableContainer` conformance,\n"
+"using `Stack<Int>` as its suffix type instead of `IntStack`:"
+msgstr "在上面的例子中，`Suffix` 是 `Stack` 的关联类型，也是 `Stack` ，所以 `Stack` 的后缀运算返回另一个 `Stack` 。另外，遵循 `SuffixableContainer` 的类型可以拥有一个与它自己不同的 `Suffix` 类型——也就是说后缀运算可以返回不同的类型。比如说，这里有一个非泛型 `IntStack` 类型的扩展，它遵循了 `SuffixableContainer` 协议，使用 `Stack<Int>` 作为它的后缀类型而不是 `IntStack`："
+
+#: LanguageGuide/Generics.md:1233
+msgid "## Generic Where Clauses"
+msgstr "## 泛型 Where 语句"
+
+#: LanguageGuide/Generics.md:1235
+msgid ""
+"Type constraints, as described in <doc:Generics#Type-Constraints>,\n"
+"enable you to define requirements on the type parameters associated with\n"
+"a generic function, subscript, or type."
+msgstr "<doc:Generics#类型约束>让你能够为泛型函数、下标、类型的类型参数定义一些强制要求。"
+
+#: LanguageGuide/Generics.md:1239
+msgid ""
+"It can also be useful to define requirements for associated types.\n"
+"You do this by defining a *generic where clause*.\n"
+"A generic `where` clause enables you to require that\n"
+"an associated type must conform to a certain protocol,\n"
+"or that certain type parameters and associated types must be the same.\n"
+"A generic `where` clause starts with the `where` keyword,\n"
+"followed by constraints for associated types\n"
+"or equality relationships between types and associated types.\n"
+"You write a generic `where` clause right before the opening curly brace\n"
+"of a type or function's body."
+msgstr "对关联类型添加约束通常是非常有用的。你可以通过定义一个泛型 `where` 子句来实现。通过泛型 `where` 子句让关联类型遵循某个特定的协议，以及某个特定的类型参数和关联类型必须类型相同。你可以通过将 `where` 关键字紧跟在类型参数列表后面来定义 `where` 子句，`where` 子句后跟一个或者多个针对关联类型的约束，以及一个或多个类型参数和关联类型间的相等关系。你可以在函数体或者类型的大括号之前添加 `where` 子句。"
+
+#: LanguageGuide/Generics.md:1250
+msgid ""
+"The example below defines a generic function called `allItemsMatch`,\n"
+"which checks to see if two `Container` instances contain\n"
+"the same items in the same order.\n"
+"The function returns a Boolean value of `true` if all items match\n"
+"and a value of `false` if they don't."
+msgstr "下面的例子定义了一个名为 `allItemsMatch` 的泛型函数，用来检查两个 `Container` 实例是否包含相同顺序的相同元素。如果所有的元素能够匹配，那么返回 `true`，否则返回 `false`。"
+
+#: LanguageGuide/Generics.md:1256
+msgid ""
+"The two containers to be checked don't have to be\n"
+"the same type of container (although they can be),\n"
+"but they do have to hold the same type of items.\n"
+"This requirement is expressed through a combination of type constraints\n"
+"and a generic `where` clause:"
+msgstr "被检查的两个 `Container` 可以不是相同类型的容器（虽然它们可以相同），但它们必须拥有相同类型的元素。这个要求通过一个类型约束以及一个 `where` 子句来表示："
+
+#: LanguageGuide/Generics.md:1310
+msgid ""
+"This function takes two arguments called\n"
+"`someContainer` and `anotherContainer`.\n"
+"The `someContainer` argument is of type `C1`,\n"
+"and the `anotherContainer` argument is of type `C2`.\n"
+"Both `C1` and `C2` are type parameters\n"
+"for two container types to be determined when the function is called."
+msgstr "这个函数接受 `someContainer` 和 `anotherContainer` 两个参数。参数 `someContainer` 的类型为 `C1`，参数 `anotherContainer` 的类型为 `C2`。`C1` 和 `C2` 是容器的两个占位类型参数，函数被调用时才能确定它们的具体类型。"
+
+#: LanguageGuide/Generics.md:1317
+msgid "The following requirements are placed on the function's two type parameters:"
+msgstr "这个函数的类型参数列表还定义了对两个类型参数的要求："
+
+#: LanguageGuide/Generics.md:1319
+msgid ""
+"- `C1` must conform to the `Container` protocol (written as `C1: Container`).\n"
+"- `C2` must also conform to the `Container` protocol (written as `C2: Container`).\n"
+"- The `Item` for `C1` must be the same as the `Item` for `C2`\n"
+"  (written as `C1.Item == C2.Item`).\n"
+"- The `Item` for `C1` must conform to the `Equatable` protocol\n"
+"  (written as `C1.Item: Equatable`)."
+msgstr ""
+"- `C1` 必须遵循 `Container` 协议（写作 `C1: Container`）。\n"
+"- `C2` 必须遵循 `Container` 协议（写作 `C2: Container`）。\n"
+"- `C1` 的 `Item` 必须和 `C2` 的 `Item` 类型相同（写作 `C1.Item == C2.Item`）。\n"
+"- `C1` 的 `Item` 必须遵循 `Equatable` 协议（写作 `C1.Item: Equatable`）。"
+
+#: LanguageGuide/Generics.md:1326
+msgid ""
+"The first and second requirements are defined in the function's type parameter list,\n"
+"and the third and fourth requirements are defined in the function's generic `where` clause."
+msgstr "前两个要求定义在函数的类型形参列表里，后两个要求定义在函数的泛型 `where` 子句中。"
+
+#: LanguageGuide/Generics.md:1329
+msgid "These requirements mean:"
+msgstr "这些要求意味着："
+
+#: LanguageGuide/Generics.md:1331
+msgid ""
+"- `someContainer` is a container of type `C1`.\n"
+"- `anotherContainer` is a container of type `C2`.\n"
+"- `someContainer` and `anotherContainer` contain the same type of items.\n"
+"- The items in `someContainer` can be checked with the not equal operator (`!=`)\n"
+"  to see if they're different from each other."
+msgstr ""
+"- `someContainer` 是一个 `C1` 类型的容器。\n"
+"- `anotherContainer` 是一个 `C2` 类型的容器。\n"
+"- `someContainer` 和 `anotherContainer` 包含相同类型的元素。\n"
+"- `someContainer` 中的元素可以通过不等于操作符（!=）来检查它们是否相同。"
+
+#: LanguageGuide/Generics.md:1337
+msgid ""
+"The third and fourth requirements combine to mean that\n"
+"the items in `anotherContainer` can *also* be checked with the `!=` operator,\n"
+"because they're exactly the same type as the items in `someContainer`."
+msgstr "第三个和第四个要求结合起来意味着 `anotherContainer` 中的项也可以使用 `!=` 操作符进行检查，因为它们与 `someContainer` 中的项类型完全相同。"
+
+#: LanguageGuide/Generics.md:1341
+msgid ""
+"These requirements enable the `allItemsMatch(_:_:)` function to compare the two containers,\n"
+"even if they're of a different container type."
+msgstr "这些要求使得 `allItemsMatch(_:_:)` 函数能够比较两个容器，即使它们是不同类型的容器。"
+
+#: LanguageGuide/Generics.md:1344
+msgid ""
+"The `allItemsMatch(_:_:)` function starts by checking that\n"
+"both containers contain the same number of items.\n"
+"If they contain a different number of items, there's no way that they can match,\n"
+"and the function returns `false`."
+msgstr "`allItemsMatch(_:_:)` 函数首先检查两个容器是否包含相同数量的项。如果它们元素个数不同，则不可能匹配，函数会返回 `false`。"
+
+#: LanguageGuide/Generics.md:1349
+msgid ""
+"After making this check, the function iterates over all of the items in `someContainer`\n"
+"with a `for`-`in` loop and the half-open range operator (`..<`).\n"
+"For each item, the function checks whether the item from `someContainer` isn't equal to\n"
+"the corresponding item in `anotherContainer`.\n"
+"If the two items aren't equal, then the two containers don't match,\n"
+"and the function returns `false`."
+msgstr "在进行此检查之后，函数使用 `for`-`in` 循环和半开区间操作符 (`..<`) 遍历 `someContainer` 中的所有项。对于每一项，函数检查 `someContainer` 中的元素是否不等于 `anotherContainer` 中的对应元素。如果两项不相等，则两个容器不匹配，函数返回 `false`。"
+
+#: LanguageGuide/Generics.md:1356
+msgid ""
+"If the loop finishes without finding a mismatch,\n"
+"the two containers match, and the function returns `true`."
+msgstr "如果循环结束时没有发现不匹配的情况，则两个容器匹配，函数返回 `true`。"
+
+#: LanguageGuide/Generics.md:1359
+msgid "Here's how the `allItemsMatch(_:_:)` function looks in action:"
+msgstr "以下是 `allItemsMatch(_:_:)` 函数的示例："
+
+#: LanguageGuide/Generics.md:1397
+msgid ""
+"The example above creates a `Stack` instance to store `String` values,\n"
+"and pushes three strings onto the stack.\n"
+"The example also creates an `Array` instance initialized with\n"
+"an array literal containing the same three strings as the stack.\n"
+"Even though the stack and the array are of a different type,\n"
+"they both conform to the `Container` protocol,\n"
+"and both contain the same type of values.\n"
+"You can therefore call the `allItemsMatch(_:_:)` function\n"
+"with these two containers as its arguments.\n"
+"In the example above, the `allItemsMatch(_:_:)` function correctly reports that\n"
+"all of the items in the two containers match."
+msgstr "上述示例创建了一个 `Stack` 实例来存储 `String` 值，并将三个字符串压入栈中。该示例还使用包含与栈中相同的三个字符串的数组字面量创建了一个 `Array` 实例。即使栈和数组类型不同，但它们都遵循 `Container` 协议，并且都包含相同类型的值。因此，你可以将这两个容器作为参数来调用 `allItemsMatch(_:_:)` 函数。在上述示例中，`allItemsMatch(_:_:)` 函数正确地报告了两个容器中的所有元素都是相互匹配的。"
+
+#: LanguageGuide/Generics.md:1409
+msgid "## Extensions with a Generic Where Clause"
+msgstr "## 具有泛型 Where 子句的扩展"
+
+#: LanguageGuide/Generics.md:1411
+msgid ""
+"You can also use a generic `where` clause as part of an extension.\n"
+"The example below\n"
+"extends the generic `Stack` structure from the previous examples\n"
+"to add an `isTop(_:)` method."
+msgstr "你也可以使用泛型 `where` 子句作为扩展的一部分。下面的示例扩展了前面的例子中的泛型 `Stack` 结构，添加了一个 `isTop(_:)` 方法。"
+
+#: LanguageGuide/Generics.md:1442
+msgid ""
+"This new `isTop(_:)` method\n"
+"first checks that the stack isn't empty,\n"
+"and then compares the given item\n"
+"against the stack's topmost item.\n"
+"If you tried to do this without a generic `where` clause,\n"
+"you would have a problem:\n"
+"The implementation of `isTop(_:)` uses the `==` operator,\n"
+"but the definition of `Stack` doesn't require\n"
+"its items to be equatable,\n"
+"so using the `==` operator results in a compile-time error.\n"
+"Using a generic `where` clause\n"
+"lets you add a new requirement to the extension,\n"
+"so that the extension adds the `isTop(_:)` method\n"
+"only when the items in the stack are equatable."
+msgstr "这个新的 `isTop(_:)` 方法首先检查栈是否为空，然后将给定的元素与栈顶的元素进行比较。如果你尝试在没有泛型 `where` 子句的情况下这样做，你会遇到一个问题：`isTop(_:)` 的实现使用了 `==` 操作符，但 `Stack` 的定义并不要求其元素遵循 `Equatable` 协议的，因此使用 `==` 操作符会导致编译时错误。使用泛型 `where` 子句可以为扩展添加新的条件，这样扩展只在栈中的元素遵循 `Equatable` 协议时才添加 `isTop(_:)` 方法。"
+
+#: LanguageGuide/Generics.md:1457
+msgid "Here's how the `isTop(_:)` method looks in action:"
+msgstr "以下是 `isTop(_:)` 方法的实际运行方式："
+
+#: LanguageGuide/Generics.md:1481
+msgid ""
+"If you try to call the `isTop(_:)` method\n"
+"on a stack whose elements aren't equatable,\n"
+"you'll get a compile-time error."
+msgstr "如果尝试在其元素不遵循 `Equatable` 协议的栈上调用 `isTop(_:)` 方法，则会收到编译时错误。"
+
+#: LanguageGuide/Generics.md:1508
+msgid ""
+"You can use a generic `where` clause with extensions to a protocol.\n"
+"The example below extends the `Container` protocol from the previous examples\n"
+"to add a `startsWith(_:)` method."
+msgstr "你可以使用泛型 `where` 子句去扩展一个协议。基于以前的示例，下面的示例扩展了 `Container` 协议，添加一个 `startsWith(_:)` 方法。"
+
+#: LanguageGuide/Generics.md:1538
+msgid ""
+"The `startsWith(_:)` method\n"
+"first makes sure that the container has at least one item,\n"
+"and then it checks\n"
+"whether the first item in the container matches the given item.\n"
+"This new `startsWith(_:)` method\n"
+"can be used with any type that conforms to the `Container` protocol,\n"
+"including the stacks and arrays used above,\n"
+"as long as the container's items are equatable."
+msgstr "`startsWith(_:)` 方法首先确保容器中至少有一个元素，然后检查容器中的第一个元素是否与给定的元素相匹配。这个新的 `startsWith(_:)` 方法可以用于任何遵循 `Container` 协议的类型，包括上面使用的栈和数组，只要容器中的元素是遵循 `Equatable` 的。"
+
+#: LanguageGuide/Generics.md:1569
+msgid ""
+"The generic `where` clause in the example above\n"
+"requires `Item` to conform to a protocol,\n"
+"but you can also write a generic `where` clauses that require `Item`\n"
+"to be a specific type.\n"
+"For example:"
+msgstr "泛型 `where` 子句在上面的例子中要求 `Item` 遵循一个协议，但你也可以编写一个泛型 `where` 子句去要求 `Item` 为特定类型。例如："
+
+#: LanguageGuide/Generics.md:1607
+msgid ""
+"This example adds an `average()` method\n"
+"to containers whose `Item` type is `Double`.\n"
+"It iterates over the items in the container to add them up,\n"
+"and divides by the container's count to compute the average.\n"
+"It explicitly converts the count from `Int` to `Double`\n"
+"to be able to do floating-point division."
+msgstr "此示例为 `Item` 类型是 `Double` 的容器中添加了一个 `average()` 方法。它遍历容器中的所有元素，将它们相加，然后除以容器的元素数量来计算平均值。为了进行浮点数除法，它将元素数量从 `Int` 类型显式转换为 `Double` 类型。"
+
+#: LanguageGuide/Generics.md:1614
+msgid ""
+"You can include multiple requirements in a generic `where` clause\n"
+"that's part of an extension,\n"
+"just like you can for a generic `where` clause that you write elsewhere.\n"
+"Separate each requirement in the list with a comma."
+msgstr "你可以在扩展中使用泛型 `where` 子句包含多个条件，就像在其他地方编写泛型 `where` 子句一样。用逗号分隔列表中的每个条件。"
+
+#: LanguageGuide/Generics.md:1625
+msgid "## Contextual Where Clauses"
+msgstr "## 包含上下文关系的 where 子句"
+
+#: LanguageGuide/Generics.md:1627
+msgid ""
+"You can write a generic `where` clause\n"
+"as part of a declaration that doesn't have its own generic type constraints,\n"
+"when you're already working in the context of generic types.\n"
+"For example,\n"
+"you can write a generic `where` clause\n"
+"on a subscript of a generic type\n"
+"or on a method in an extension to a generic type.\n"
+"The `Container` structure is generic,\n"
+"and the `where` clauses in the example below\n"
+"specify what type constraints have to be satisfied\n"
+"to make these new  methods available on a container."
+msgstr "  当你使用泛型时，可以为没有独立类型约束的声明添加 `where` 子句。例如，你可以在泛型类型的下标或泛型类型扩展中的方法上编写泛型 `where` 子句。`Container` 结构是泛型的，下面示例通过 `where` 子句让新的方法声明其调用所需要满足的类型约束。"
+
+#: LanguageGuide/Generics.md:1683
+msgid ""
+"This example\n"
+"adds an `average()` method to `Container` when the items are integers,\n"
+"and it adds an `endsWith(_:)` method when the items are equatable.\n"
+"Both functions include a generic `where` clause\n"
+"that adds type constraints to the generic `Item` type parameter\n"
+"from the original declaration of `Container`."
+msgstr "这个示例在 `Container` 中添加了一个当元素是整数时可使用的 `average()` 方法；还添加了一个当元素遵循 `equatable` 协议时使用 `endsWith(_:)` 方法。这两个函数都包含一个泛型 `where` 子句，该子句为 `Container` 原始声明中的泛型 `Item` 类型参数添加了类型约束。"
+
+#: LanguageGuide/Generics.md:1690
+msgid ""
+"If you want to write this code without using contextual `where` clauses,\n"
+"you write two extensions,\n"
+"one for each generic `where` clause.\n"
+"The example above and the example below have the same behavior."
+msgstr "如果你想在不使用上下文 `where` 子句的情况下编写这段代码，你需要为每个泛型 `where` 子句编写两个扩展。上面的示例和下面的示例具有相同的行为。"
+
+#: LanguageGuide/Generics.md:1733
+msgid ""
+"In the version of this example that uses contextual `where` clauses,\n"
+"the implementation of `average()` and `endsWith(_:)`\n"
+"are both in the same extension\n"
+"because each method's generic `where` clause\n"
+"states the requirements that need to be satisfied\n"
+"to make that method available.\n"
+"Moving those requirements to the extensions' generic `where` clauses\n"
+"makes the methods available in the same situations,\n"
+"but requires one extension per requirement."
+msgstr "在使用上下文 `where` 子句的示例中，由于每个方法的泛型 `where` 子句都声明了需要满足的要求，因此`average()` 和 `endsWith(_:)` 的实现都可以放在在同一个扩展中。将这些要求移动到扩展的泛型 `where` 子句进行声明也能起到同样的效果，但每一个扩展只能有一个必备条件。"
+
+#: LanguageGuide/Generics.md:1743
+msgid "## Associated Types with a Generic Where Clause"
+msgstr "## 具有泛型 Where 子句的关联类型"
+
+#: LanguageGuide/Generics.md:1745
+msgid ""
+"You can include a generic `where` clause on an associated type.\n"
+"For example, suppose you want to make a version of `Container`\n"
+"that includes an iterator,\n"
+"like what the `Sequence` protocol uses in the Swift standard library.\n"
+"Here's how you write that:"
+msgstr "你可以在关联类型上后面加上一个泛型 `where` 子句。例如，假设你想创建一个包含迭代器（`Iterator`）的 `Container`，类似于 Swift 标准库中的 `Sequence` 协议。你可以这样编写："
+
+#: LanguageGuide/Generics.md:1784
+msgid ""
+"The generic `where` clause on `Iterator` requires that\n"
+"the iterator must traverse over elements\n"
+"of the same item type as the container's items,\n"
+"regardless of the iterator's type.\n"
+"The `makeIterator()` function provides access to a container's iterator."
+msgstr "在 `Iterator` 上的泛型 `where` 子句要求无论迭代器的元素类型如何，迭代器中的元素类型必须和容器的元素类型保持一致。`makeIterator()` 函数提供对容器迭代器的访问。"
+
+#: LanguageGuide/Generics.md:1820
+msgid ""
+"For a protocol that inherits from another protocol,\n"
+"you add a constraint to an inherited associated type\n"
+"by including the generic `where` clause in the protocol declaration.\n"
+"For example, the following code\n"
+"declares a `ComparableContainer` protocol\n"
+"that requires `Item` to conform to `Comparable`:"
+msgstr "对于继承自另一个协议的协议，你可以通过在协议声明中添加泛型 `where` 子句来为继承的关联类型添加约束。例如，以下代码声明了一个 `ComparableContainer` 协议，该协议要求 `Item` 遵循 `Comparable`协议："
+
+#: LanguageGuide/Generics.md:1868
+msgid "## Generic Subscripts"
+msgstr "## 泛型下标"
+
+#: LanguageGuide/Generics.md:1870
+msgid ""
+"Subscripts can be generic,\n"
+"and they can include generic `where` clauses.\n"
+"You write the placeholder type name inside angle brackets after `subscript`,\n"
+"and you write a generic `where` clause right before the opening curly brace\n"
+"of the subscript's body.\n"
+"For example:"
+msgstr "下标可以是泛型，并且可以添加泛型 `where` 子句。你可以在 `subscript` 之后的尖括号内写入占位符类型，并在下标主体的开括号（`{`）之前写入泛型 `where` 子句。例如："
+
+#: LanguageGuide/Generics.md:1950
+msgid ""
+"This extension to the `Container` protocol\n"
+"adds a subscript that takes a sequence of indices\n"
+"and returns an array containing the items at each given index.\n"
+"This generic subscript is constrained as follows:"
+msgstr "这个对 `Container` 协议的扩展添加了一个下标，该下标接受一个索引序列并返回一个包含每个给定索引所在的值的数组。这个泛型下标的约束如下："
+
+#: LanguageGuide/Generics.md:1955
+msgid ""
+"- The generic parameter `Indices` in angle brackets\n"
+"  has to be a type that conforms to the `Sequence` protocol\n"
+"  from the Swift standard library.\n"
+"- The subscript takes a single parameter, `indices`,\n"
+"  which is an instance of that `Indices` type.\n"
+"- The generic `where` clause requires\n"
+"  that the iterator for the sequence\n"
+"  must traverse over elements of type `Int`.\n"
+"  This ensures that the indices in the sequence\n"
+"  are the same type as the indices used for a container."
+msgstr ""
+"- 尖括号中的泛型参数 `Indices` 必须是遵循 Swift 标准库中 `Sequence` 协议的类型。\n"
+"- 下标接受一个单一参数 `indices`，它是该 `Indices` 类型的一个实例。\n"
+"- 泛型 `where` 子句要求序列的迭代器必须遍历 `Int` 类型的元素。这确保了序列中的索引与用于容器的索引类型相同。"
+
+#: LanguageGuide/Generics.md:1966
+msgid ""
+"Taken together, these constraints mean that\n"
+"the value passed for the `indices` parameter\n"
+"is a sequence of integers."
+msgstr "综合起来，这些约束意味着传入给 `indices` 参数的值是一个整型序列。"
+
+#: LanguageGuide/Generics.md:1970
+msgid "## Implicit Constraints"
+msgstr "## 隐式约束"
+
+#: LanguageGuide/Generics.md:1972
+msgid ""
+"In addition to constraints you write explicitly,\n"
+"many places in your generic code also implicitly require\n"
+"conformance to some very common protocols like [`Copyable`][]."
+msgstr "除了你显式编写的约束外，泛型代码中的许多地方也隐式地要求遵循一些非常常见的协议，如 [`Copyable`][]。"
+
+#: LanguageGuide/Generics.md:1976
+msgid ""
+"These generic constraints that you don't have to write\n"
+"are known as *implicit constraints*.\n"
+"For example, both of the following function declarations\n"
+"require `MyType` to be copyable:"
+msgstr "这些不需要你显式编写的泛型约束被称为*隐式约束*。例如，以下两个函数声明都要求 `MyType` 是可复制的："
+
+#: LanguageGuide/Generics.md:1988
+msgid ""
+"In the code above,\n"
+"the first declaration has an implicit constraint,\n"
+"and the second version lists the conformance explicitly.\n"
+"In most code,\n"
+"types also implicitly conform to these common protocols.\n"
+"For more information,\n"
+"see <doc:Protocols#Implicit-Conformance-to-a-Protocol>."
+msgstr "在上面的代码中，第一个声明具有隐式约束，第二个版本显式列出了该遵循关系。在大多数代码中，类型也隐式地遵循这些常见协议。有关更多信息，请参阅 <doc:Protocols#Implicit-Conformance-to-a-Protocol>。"
+
+#: LanguageGuide/Generics.md:1996
+msgid ""
+"Because most types in Swift conform to these protocols,\n"
+"writing them almost everywhere would be repetitive.\n"
+"Instead, by marking only the exceptions,\n"
+"you call out the places that omit a common constraint.\n"
+"To suppress an implicit constraint,\n"
+"write the protocol name with a tilde (`~`) in front of it.\n"
+"You can read `~Copyable` as \"maybe copyable\" ---\n"
+"this suppressed constraint allows\n"
+"both copyable and noncopyable types in this position.\n"
+"Note that `~Copyable` doesn't *require* the type to be noncopyable.\n"
+"For example:"
+msgstr "由于 Swift 中的大多数类型都遵循这些协议，在几乎所有地方都编写它们将会很重复。相反，通过仅标记例外情况，你可以突出显示省略常见约束的地方。要抑制隐式约束，请在协议名称前加上波浪号（`~`）。你可以将 `~Copyable` 理解为\"可能是可复制的\"——这个被抑制的约束允许在此位置使用可复制和不可复制的类型。请注意，`~Copyable` 并不*要求*类型是不可复制的。例如："
+
+#: LanguageGuide/Generics.md:2020
+msgid ""
+"In the code above,\n"
+"the function `f()` implicitly requires `MyType` to be copyable.\n"
+"Within the function body,\n"
+"the value of `x` is copied to `x1` and `x2` in the assignment.\n"
+"In contrast, `g()` suppresses the implicit constraint on `AnotherType`,\n"
+"which allows you to pass either a copyable or noncopyable value.\n"
+"Within the function body,\n"
+"you can't copy the value of `y`\n"
+"because `AnotherType` might be noncopyable.\n"
+"Assignment consumes the value of `y`\n"
+"and it's an error to consume that value more than once.\n"
+"Noncopyable values like `y`\n"
+"must be passed as in-out, borrowing, or consuming parameters ---\n"
+"for more information,\n"
+"see <doc:Declarations#Borrowing-and-Consuming-Parameters>."
+msgstr "在上面的代码中，函数 `f()` 隐式地要求 `MyType` 是可复制的。在函数体内，`x` 的值在赋值时被复制到 `x1` 和 `x2`。相反，`g()` 抑制了对 `AnotherType` 的隐式约束，这允许你传递可复制或不可复制的值。在函数体内，你不能复制 `y` 的值，因为 `AnotherType` 可能是不可复制的。赋值会消费 `y` 的值，多次消费该值是一个错误。像 `y` 这样的不可复制值必须作为输入输出、借用或消费参数传递——有关更多信息，请参阅 <doc:Declarations#Borrowing-and-Consuming-Parameters>。"
+
+#: LanguageGuide/Generics.md:2036
+msgid ""
+"For details about when generic code\n"
+"includes an implicit constraint to a given protocol,\n"
+"see the reference for that protocol."
+msgstr "有关泛型代码何时包含对给定协议的隐式约束的详细信息，请参阅该协议的参考文档。"
+
+#~ msgid "[`Copyable`]: https://developer.apple.com/documentation/swift/copyable"
+#~ msgstr "[`Copyable`]: https://developer.apple.com/documentation/swift/copyable"

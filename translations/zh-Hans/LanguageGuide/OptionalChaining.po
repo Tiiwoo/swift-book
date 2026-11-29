@@ -1,0 +1,552 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/OptionalChaining.md:1
+msgid "# Optional Chaining"
+msgstr "# 可选链式调用（Optional Chaining）"
+
+#: LanguageGuide/OptionalChaining.md:3
+msgid "Access members of an optional value without unwrapping."
+msgstr "在不解包的情况下访问可选值的成员。"
+
+#: LanguageGuide/OptionalChaining.md:5
+msgid ""
+"*Optional chaining* is a process for querying and calling\n"
+"properties, methods, and subscripts on an optional that might currently be `nil`.\n"
+"If the optional contains a value,\n"
+"the property, method, or subscript call succeeds;\n"
+"if the optional is `nil`, the property, method, or subscript call returns `nil`.\n"
+"Multiple queries can be chained together,\n"
+"and the entire chain fails gracefully if any link in the chain is `nil`."
+msgstr "可选链式调用（Optional Chaining）是一种可以在当前值可能为 `nil` 的可选值上请求和调用属性、方法及下标的方法。如果可选值有值，那么调用就会成功；如果可选值是 `nil`，那么调用将返回 `nil`。多个调用可以连接在一起形成一个调用链，如果其中任何一个节点为 `nil`，整个调用链都会失败，即返回 `nil`。"
+
+#: LanguageGuide/OptionalChaining.md:13
+msgid ""
+"> Note: Optional chaining in Swift is similar to messaging `nil` in Objective-C,\n"
+"> but in a way that works for any type, and that can be checked for success or failure."
+msgstr ""
+"> 注意: 注意  \n"
+"> Swift 的可选链式调用和 Objective-C 中向 `nil` 发送消息有些相像，但是 Swift 的可选链式调用可以应用于任意类型，并且能检查调用是否成功。"
+
+#: LanguageGuide/OptionalChaining.md:16
+msgid "## Optional Chaining as an Alternative to Forced Unwrapping"
+msgstr "## 使用可选链式调用代替强制展开"
+
+#: LanguageGuide/OptionalChaining.md:18
+msgid ""
+"You specify optional chaining by placing a question mark (`?`)\n"
+"after the optional value on which you wish to call a property, method or subscript\n"
+"if the optional is non-`nil`.\n"
+"This is very similar to placing an exclamation point (`!`)\n"
+"after an optional value to force the unwrapping of its value.\n"
+"The main difference is that optional chaining fails gracefully when the optional is `nil`,\n"
+"whereas forced unwrapping triggers a runtime error when the optional is `nil`."
+msgstr "如果你想在可选值不为 `nil` 时调用它的属性、方法或下标，可以在该可选值后面放一个问号（`?`）来指定可选链。这一点很像在可选值后面放一个感叹号（`!`）来强制解包它的值。它们的主要区别在于，当可选值为 `nil` 时，可选链只会优雅地失败，而强制解包则会触发运行时错误。"
+
+#: LanguageGuide/OptionalChaining.md:26
+msgid ""
+"To reflect the fact that optional chaining can be called on a `nil` value,\n"
+"the result of an optional chaining call is always an optional value,\n"
+"even if the property, method, or subscript you are querying returns a non-optional value.\n"
+"You can use this optional return value to check whether\n"
+"the optional chaining call was successful\n"
+"(the returned optional contains a value),\n"
+"or didn't succeed due to a `nil` value in the chain\n"
+"(the returned optional value is `nil`)."
+msgstr "为了反映可选链式调用可以在空值（`nil`）上调用的事实，不论这个调用的属性、方法及下标返回的值是不是可选值，它的返回结果都是一个可选值。你可以利用这个返回值来判断你的可选链式调用是否调用成功，如果调用有返回值则说明调用成功，返回 `nil` 则说明调用失败。"
+
+#: LanguageGuide/OptionalChaining.md:35
+msgid ""
+"Specifically, the result of an optional chaining call\n"
+"is of the same type as the expected return value, but wrapped in an optional.\n"
+"A property that normally returns an `Int` will return an `Int?`\n"
+"when accessed through optional chaining."
+msgstr "具体来说，可选链调用的结果，除了被包装成了一个可选值外，类型与预期的返回值类型是相同的。例如，正常情况下返回 `Int` 的属性，在通过可选链访问时，返回的是 `Int?`。"
+
+#: LanguageGuide/OptionalChaining.md:40
+msgid ""
+"The next several code snippets demonstrate\n"
+"how optional chaining differs from forced unwrapping\n"
+"and enables you to check for success."
+msgstr "下面几段代码将演示可选链式调用和强制展开的不同，以及如何判断可选链是否调用成功。"
+
+#: LanguageGuide/OptionalChaining.md:44
+msgid "First, two classes called `Person` and `Residence` are defined:"
+msgstr "首先定义两个类 `Person` 和 `Residence`："
+
+#: LanguageGuide/OptionalChaining.md:70
+msgid ""
+"`Residence` instances have a single `Int` property called `numberOfRooms`,\n"
+"with a default value of `1`.\n"
+"`Person` instances have an optional `residence` property of type `Residence?`."
+msgstr "`Residence` 有一个 `Int` 类型的属性 `numberOfRooms`，其默认值为 `1`。`Person` 具有一个可选的 `residence` 属性，其类型为 `Residence?`。  "
+
+#: LanguageGuide/OptionalChaining.md:74
+msgid ""
+"If you create a new `Person` instance,\n"
+"its `residence` property is default initialized to `nil`,\n"
+"by virtue of being optional.\n"
+"In the code below, `john` has a `residence` property value of `nil`:"
+msgstr "假如你创建了一个新的 `Person` 实例，由于 `residence` 属性是可选型，所以初始值是 `nil`。就像下面的代码中，`john` 有一个值为 `nil` 的 `residence` 属性："
+
+#: LanguageGuide/OptionalChaining.md:91
+msgid ""
+"If you try to access the `numberOfRooms` property of this person's `residence`,\n"
+"by placing an exclamation point after `residence` to force the unwrapping of its value,\n"
+"you trigger a runtime error,\n"
+"because there's no `residence` value to unwrap:"
+msgstr "如果使用叹号（`!`）对 `john` 的 `residence` 属性中的 `numberOfRooms` 值强制解包，会触发运行时错误，因为这时 `residence` 没有可以解包的值："
+
+#: LanguageGuide/OptionalChaining.md:111
+msgid ""
+"The code above succeeds when `john.residence` has a non-`nil` value\n"
+"and will set `roomCount` to an `Int` value containing the appropriate number of rooms.\n"
+"However, this code always triggers a runtime error when `residence` is `nil`,\n"
+"as illustrated above."
+msgstr "`john.residence` 为非 `nil` 值的时候，上面的调用会成功，并且把 `roomCount` 设置为 `Int` 类型的房间数量。正如上面提到的，当 `residence` 为 `nil` 的时候上面这段代码会触发运行时错误。"
+
+#: LanguageGuide/OptionalChaining.md:116
+msgid ""
+"Optional chaining provides an alternative way to access the value of `numberOfRooms`.\n"
+"To use optional chaining, use a question mark in place of the exclamation point:"
+msgstr "可选链式调用提供了另一种访问 `numberOfRooms` 的方式，使用问号（`?`）来替代原来的叹号（`!`）："
+
+#: LanguageGuide/OptionalChaining.md:141
+msgid ""
+"This tells Swift to “chain” on the optional `residence` property\n"
+"and to retrieve the value of `numberOfRooms` if `residence` exists."
+msgstr "在 `residence` 后面添加问号之后，Swift 就会在 `residence` 不为 `nil` 的情况下访问 `numberOfRooms`。"
+
+#: LanguageGuide/OptionalChaining.md:144
+msgid ""
+"Because the attempt to access `numberOfRooms` has the potential to fail,\n"
+"the optional chaining attempt returns a value of type `Int?`, or “optional `Int`”.\n"
+"When `residence` is `nil`, as in the example above,\n"
+"this optional `Int` will also be `nil`,\n"
+"to reflect the fact that it was not possible to access `numberOfRooms`.\n"
+"The optional `Int` is accessed through optional binding\n"
+"to unwrap the integer and assign the non-optional value\n"
+"to the `roomCount` constant."
+msgstr "因为访问 `numberOfRooms` 有可能失败，可选链式调用会返回 `Int?` 类型，或称为“可选的 `Int`”。如上例所示，当 `residence` 为 `nil` 的时候，可选的 `Int` 将会为 `nil`，表明无法访问 `numberOfRooms`。访问成功时，可选的 `Int` 值会通过可选绑定展开，并赋值给非可选类型的 `roomCount` 常量。"
+
+#: LanguageGuide/OptionalChaining.md:153
+msgid ""
+"Note that this is true even though `numberOfRooms` is a non-optional `Int`.\n"
+"The fact that it's queried through an optional chain\n"
+"means that the call to `numberOfRooms`\n"
+"will always return an `Int?` instead of an `Int`."
+msgstr "要注意的是，即使 `numberOfRooms` 是非可选的 `Int` 时，这一点也成立。只要使用可选链式调用就意味着 `numberOfRooms` 会返回一个 `Int?` 而不是 `Int`。"
+
+#: LanguageGuide/OptionalChaining.md:158
+msgid ""
+"You can assign a `Residence` instance to `john.residence`,\n"
+"so that it no longer has a `nil` value:"
+msgstr "可以将一个 `Residence` 的实例赋给 `john.residence`，这样它就不再是 `nil` 了："
+
+#: LanguageGuide/OptionalChaining.md:173
+msgid ""
+"`john.residence` now contains an actual `Residence` instance, rather than `nil`.\n"
+"If you try to access `numberOfRooms` with the same optional chaining as before,\n"
+"it will now return an `Int?` that contains\n"
+"the default `numberOfRooms` value of `1`:"
+msgstr "`john.residence` 现在包含一个实际的 `Residence` 实例，而不再是 `nil`。如果你试图使用先前的可选链式调用访问 `numberOfRooms`，它现在将返回值为 `1` 的 `Int?` 类型的值："
+
+#: LanguageGuide/OptionalChaining.md:200
+msgid "## Defining Model Classes for Optional Chaining"
+msgstr "## 为可选链式调用定义模型类"
+
+#: LanguageGuide/OptionalChaining.md:202
+msgid ""
+"You can use optional chaining with calls to properties, methods, and subscripts\n"
+"that are more than one level deep.\n"
+"This enables you to drill down into subproperties\n"
+"within complex models of interrelated types,\n"
+"and to check whether it's possible to access\n"
+"properties, methods, and subscripts on those subproperties."
+msgstr "通过使用可选链式调用可以调用多层属性、方法和下标。这样可以在复杂的模型中向下访问各种子属性，并且判断能否访问子属性的属性、方法或下标。"
+
+#: LanguageGuide/OptionalChaining.md:209
+msgid ""
+"The code snippets below define four model classes\n"
+"for use in several subsequent examples,\n"
+"including examples of multilevel optional chaining.\n"
+"These classes expand upon the `Person` and `Residence` model from above\n"
+"by adding a `Room` and `Address` class,\n"
+"with associated properties, methods, and subscripts."
+msgstr "下面这段代码定义了四个模型类，这些例子包括多层可选链式调用。为了方便说明，在 `Person` 和 `Residence` 的基础上增加了 `Room` 类和 `Address` 类，以及相关的属性、方法以及下标。"
+
+#: LanguageGuide/OptionalChaining.md:216
+msgid "The `Person` class is defined in the same way as before:"
+msgstr "`Person` 类的定义基本保持不变："
+
+#: LanguageGuide/OptionalChaining.md:234
+msgid ""
+"The `Residence` class is more complex than before.\n"
+"This time, the `Residence` class defines a variable property called `rooms`,\n"
+"which is initialized with an empty array of type `[Room]`:"
+msgstr "`Residence` 类比之前复杂些，增加了一个名为 `rooms` 的变量属性，该属性被初始化为 `[Room]` 类型的空数组："
+
+#: LanguageGuide/OptionalChaining.md:284
+msgid ""
+"Because this version of `Residence` stores an array of `Room` instances,\n"
+"its `numberOfRooms` property is implemented as a computed property,\n"
+"not a stored property.\n"
+"The computed `numberOfRooms` property simply returns\n"
+"the value of the `count` property from the `rooms` array."
+msgstr "现在 `Residence` 有了一个存储 `Room` 实例的数组，`numberOfRooms` 属性被实现为计算型属性，而不是存储型属性。`numberOfRooms` 属性简单地返回 `rooms` 数组的 `count`属 性的值。"
+
+#: LanguageGuide/OptionalChaining.md:290
+msgid ""
+"As a shortcut to accessing its `rooms` array,\n"
+"this version of `Residence` provides a read-write subscript that provides access to\n"
+"the room at the requested index in the `rooms` array."
+msgstr "`Residence` 还提供了访问 `rooms` 数组的快捷方式，即提供可读写的下标来访问 `rooms` 数组中指定位置的元素。"
+
+#: LanguageGuide/OptionalChaining.md:294
+msgid ""
+"This version of `Residence` also provides a method called `printNumberOfRooms`,\n"
+"which simply prints the number of rooms in the residence."
+msgstr "这个版本的 `Residence` 还提供了一个名为 `printNumberOfRooms` 的方法，它只是简单地打印住所中房间的数量。"
+
+#: LanguageGuide/OptionalChaining.md:297
+msgid ""
+"Finally, `Residence` defines an optional property called `address`,\n"
+"with a type of `Address?`.\n"
+"The `Address` class type for this property is defined below."
+msgstr "最后，`Residence` 还定义了一个可选属性 `address`，其类型为 `Address?`。`Address` 类的定义在下面会说明。"
+
+#: LanguageGuide/OptionalChaining.md:301
+msgid ""
+"The `Room` class used for the `rooms` array is\n"
+"a simple class with one property called `name`,\n"
+"and an initializer to set that property to a suitable room name:"
+msgstr "`Room` 类是一个简单类，其实例被存储在 `rooms` 数组中。该类只包含一个属性 `name`，以及一个用于将该属性设置为适当的房间名的初始化函数："
+
+#: LanguageGuide/OptionalChaining.md:323
+msgid ""
+"The final class in this model is called `Address`.\n"
+"This class has three optional properties of type `String?`.\n"
+"The first two properties, `buildingName` and `buildingNumber`,\n"
+"are alternative ways to identify a particular building as part of an address.\n"
+"The third property, `street`, is used to name the street for that address:"
+msgstr "最后一个类是 `Address`，这个类有三个 `String?` 类型的可选属性。`buildingName` 以及 `buildingNumber` 属性分别表示某个大厦的名称和号码，第三个属性 `street` 表示大厦所在街道的名称："
+
+#: LanguageGuide/OptionalChaining.md:367
+msgid ""
+"The `Address` class also provides a method called `buildingIdentifier()`,\n"
+"which has a return type of `String?`.\n"
+"This method checks the properties of the address\n"
+"and returns `buildingName` if it has a value,\n"
+"or `buildingNumber` concatenated with `street` if both have values,\n"
+"or `nil` otherwise."
+msgstr "`Address` 类提供了 `buildingIdentifier()` 方法，返回值为 `String?`。 如果 `buildingName` 有值则返回 `buildingName`。或者，如果 `buildingNumber` 和 `street` 均有值则返回 `buildingNumber`。否则，返回 `nil`。"
+
+#: LanguageGuide/OptionalChaining.md:374
+msgid "## Accessing Properties Through Optional Chaining"
+msgstr "## 通过可选链式调用访问属性"
+
+#: LanguageGuide/OptionalChaining.md:376
+msgid ""
+"As demonstrated in <doc:OptionalChaining#Optional-Chaining-as-an-Alternative-to-Forced-Unwrapping>,\n"
+"you can use optional chaining to access a property on an optional value,\n"
+"and to check if that property access is successful."
+msgstr "正如[使用可选链式调用代替强制展开](#optional_chaining_as_an_alternative_to_forced_unwrapping)中所述，可以通过可选链式调用在一个可选值上访问它的属性，并判断访问是否成功。"
+
+#: LanguageGuide/OptionalChaining.md:380
+msgid ""
+"Use the classes defined above to create a new `Person` instance,\n"
+"and try to access its `numberOfRooms` property as before:"
+msgstr "下面的代码创建了一个 `Person` 实例，然后像之前一样，尝试访问 `numberOfRooms` 属性："
+
+#: LanguageGuide/OptionalChaining.md:407
+msgid ""
+"Because `john.residence` is `nil`,\n"
+"this optional chaining call fails in the same way as before."
+msgstr "因为 `john.residence` 为 `nil`，所以这个可选链式调用依旧会像先前一样失败。"
+
+#: LanguageGuide/OptionalChaining.md:410
+msgid "You can also attempt to set a property's value through optional chaining:"
+msgstr "还可以通过可选链式调用来设置属性值："
+
+#: LanguageGuide/OptionalChaining.md:430
+msgid ""
+"In this example,\n"
+"the attempt to set the `address` property of `john.residence` will fail,\n"
+"because `john.residence` is currently `nil`."
+msgstr "在这个例子中，通过 `john.residence` 来设定 `address` 属性也会失败，因为 `john.residence` 当前为 `nil`。"
+
+#: LanguageGuide/OptionalChaining.md:434
+msgid ""
+"The assignment is part of the optional chaining,\n"
+"which means none of the code on the right-hand side of the `=` operator\n"
+"is evaluated.\n"
+"In the previous example,\n"
+"it's not easy to see that `someAddress` is never evaluated,\n"
+"because accessing a constant doesn't have any side effects.\n"
+"The listing below does the same assignment,\n"
+"but it uses a function to create the address.\n"
+"The function prints \"Function was called\" before returning a value,\n"
+"which lets you see\n"
+"whether the right-hand side of the `=` operator was evaluated."
+msgstr "这个赋值是可选链的一部分，这意味着 `=` 运算符右侧的代码都不会被求值。在前面的例子中，很难看出 `someAddress` 从未被求值，因为访问一个常量没有任何副作用。下面的代码完成了同样的赋值，但它使用一个函数来创建地址。该函数会在返回值之前打印“Function was called”，这使你能看出 `=` 运算符右侧的代码是否被求值。"
+
+#: LanguageGuide/OptionalChaining.md:478
+msgid ""
+"You can tell that the `createAddress()` function isn't called,\n"
+"because nothing is printed."
+msgstr "没有任何打印消息，可以看出 `createAddress()` 函数并未被执行。"
+
+#: LanguageGuide/OptionalChaining.md:481
+msgid "## Calling Methods Through Optional Chaining"
+msgstr "## 通过可选链式调用调用方法"
+
+#: LanguageGuide/OptionalChaining.md:483
+msgid ""
+"You can use optional chaining to call a method on an optional value,\n"
+"and to check whether that method call is successful.\n"
+"You can do this even if that method doesn't define a return value."
+msgstr "可以通过可选链式调用来调用方法，并判断是否调用成功，即使这个方法没有返回值。"
+
+#: LanguageGuide/OptionalChaining.md:487
+msgid ""
+"The `printNumberOfRooms()` method on the `Residence` class\n"
+"prints the current value of `numberOfRooms`.\n"
+"Here's how the method looks:"
+msgstr "`Residence` 类中的 `printNumberOfRooms()` 方法打印当前的 `numberOfRooms` 值，如下所示："
+
+#: LanguageGuide/OptionalChaining.md:508
+msgid ""
+"This method doesn't specify a return type.\n"
+"However, functions and methods with no return type have an implicit return type of `Void`,\n"
+"as described in <doc:Functions#Functions-Without-Return-Values>.\n"
+"This means that they return a value of `()`, or an empty tuple."
+msgstr "这个方法没有返回值。然而，没有返回值的方法具有隐式的返回类型 `Void`，如[无返回值函数](./06_Functions.html#functions_without_return_values)中所述。这意味着没有返回值的方法也会返回 `()`，或者说空的元组。"
+
+#: LanguageGuide/OptionalChaining.md:513
+msgid ""
+"If you call this method on an optional value with optional chaining,\n"
+"the method's return type will be `Void?`, not `Void`,\n"
+"because return values are always of an optional type when called through optional chaining.\n"
+"This enables you to use an `if` statement\n"
+"to check whether it was possible to call the `printNumberOfRooms()` method,\n"
+"even though the method doesn't itself define a return value.\n"
+"Compare the return value from the `printNumberOfRooms` call against `nil`\n"
+"to see if the method call was successful:"
+msgstr "如果在可选值上通过可选链来调用这个方法，该方法的返回类型会是 `Void?`，而不是 `Void`，因为通过可选链调用得到的返回值都是可选类型的。这样你就可以使用 `if` 语句来判断能否成功调用 `printNumberOfRooms()` 方法，即使方法本身没有定义返回值。将 `printNumberOfRooms` 调用的返回值与 `nil` 比较，就可以判断方法调用是否成功："
+
+#: LanguageGuide/OptionalChaining.md:544
+msgid ""
+"The same is true if you attempt to set a property through optional chaining.\n"
+"The example above in <doc:OptionalChaining#Accessing-Properties-Through-Optional-Chaining>\n"
+"attempts to set an `address` value for `john.residence`,\n"
+"even though the `residence` property is `nil`.\n"
+"Any attempt to set a property through optional chaining returns a value of type `Void?`,\n"
+"which enables you to compare against `nil` to see if the property was set successfully:"
+msgstr "通过可选链为属性赋值时也是如此。在上面 <doc:OptionalChaining#Accessing-Properties-Through-Optional-Chaining> 的例子中，我们尝试给 `john.residence` 设置 `address` 值，即使 `residence` 属性为 `nil`。任何通过可选链给属性赋值的尝试都会返回 `Void?` 类型的值，通过将它与 `nil` 比较就可以知道属性是否赋值成功："
+
+#: LanguageGuide/OptionalChaining.md:573
+msgid "## Accessing Subscripts Through Optional Chaining"
+msgstr "## 通过可选链式调用访问下标"
+
+#: LanguageGuide/OptionalChaining.md:575
+msgid ""
+"You can use optional chaining to try to retrieve and set\n"
+"a value from a subscript on an optional value,\n"
+"and to check whether that subscript call is successful."
+msgstr "通过可选链式调用，我们可以在一个可选值上访问下标，并且判断下标调用是否成功。"
+
+#: LanguageGuide/OptionalChaining.md:579
+msgid ""
+"> Note: When you access a subscript on an optional value through optional chaining,\n"
+"> you place the question mark *before* the subscript's brackets, not after.\n"
+"> The optional chaining question mark always follows immediately after\n"
+"> the part of the expression that's optional."
+msgstr ""
+"> 注意: 注意  \n"
+"> 通过可选链式调用访问可选值的下标时，应该将问号放在下标方括号的前面而不是后面。可选链式调用的问号一般直接跟在可选表达式的后面。"
+
+#: LanguageGuide/OptionalChaining.md:584
+msgid ""
+"The example below tries to retrieve the name of\n"
+"the first room in the `rooms` array of the `john.residence` property\n"
+"using the subscript defined on the `Residence` class.\n"
+"Because `john.residence` is currently `nil`,\n"
+"the subscript call fails:"
+msgstr "下面这个例子用下标访问 `john.residence` 属性存储的 `Residence` 实例的 `rooms` 数组中的第一个房间的名称，因为 `john.residence` 为 `nil`，所以下标调用失败了："
+
+#: LanguageGuide/OptionalChaining.md:612
+msgid ""
+"The optional chaining question mark in this subscript call\n"
+"is placed immediately after `john.residence`, before the subscript brackets,\n"
+"because `john.residence` is the optional value\n"
+"on which optional chaining is being attempted."
+msgstr "在这个例子中，问号直接放在 `john.residence` 的后面，并且在方括号的前面，因为 `john.residence` 是可选值。"
+
+#: LanguageGuide/OptionalChaining.md:617
+msgid "Similarly, you can try to set a new value through a subscript with optional chaining:"
+msgstr "类似的，可以通过下标，用可选链式调用来赋值："
+
+#: LanguageGuide/OptionalChaining.md:631
+msgid "This subscript setting attempt also fails, because `residence` is currently `nil`."
+msgstr "这次赋值同样会失败，因为 `residence` 目前是 `nil`。"
+
+#: LanguageGuide/OptionalChaining.md:633
+msgid ""
+"If you create and assign an actual `Residence` instance to `john.residence`,\n"
+"with one or more `Room` instances in its `rooms` array,\n"
+"you can use the `Residence` subscript to access\n"
+"the actual items in the `rooms` array through optional chaining:"
+msgstr "如果你创建一个 `Residence` 实例，并为其 `rooms` 数组添加一些 `Room` 实例，然后将 `Residence` 实例赋值给 `john.residence`，那就可以通过可选链和下标来访问数组中的元素："
+
+#: LanguageGuide/OptionalChaining.md:670
+msgid "### Accessing Subscripts of Optional Type"
+msgstr "### 访问可选类型的下标"
+
+#: LanguageGuide/OptionalChaining.md:672
+msgid ""
+"If a subscript returns a value of optional type ---\n"
+"such as the key subscript of Swift's `Dictionary` type ---\n"
+"place a question mark *after* the subscript's closing bracket\n"
+"to chain on its optional return value:"
+msgstr "如果下标返回可选类型值，比如 Swift 中 `Dictionary` 类型的键的下标，可以在下标的结尾括号后面放一个问号来在其可选返回值上进行可选链式调用："
+
+#: LanguageGuide/OptionalChaining.md:700
+msgid ""
+"The example above defines a dictionary called `testScores`,\n"
+"which contains two key-value pairs that map a `String` key to an array of `Int` values.\n"
+"The example uses optional chaining to set the first item in the `\"Dave\"` array to `91`;\n"
+"to increment the first item in the `\"Bev\"` array by `1`;\n"
+"and to try to set the first item in an array for a key of `\"Brian\"`.\n"
+"The first two calls succeed, because the `testScores` dictionary\n"
+"contains keys for `\"Dave\"` and `\"Bev\"`.\n"
+"The third call fails, because the `testScores` dictionary\n"
+"doesn't contain a key for `\"Brian\"`."
+msgstr "上面的例子中定义了一个 `testScores` 数组，包含了两个键值对，把 `String` 类型的键映射到一个 `Int` 值的数组。这个例子用可选链式调用把 `\"Dave\"`数组中第一个元素设为 `91`，把 `\"Bev\"` 数组的第一个元素 `+1`，然后尝试把 `\"Brian\"` 数组中的第一个元素设为 `72`。前两个调用成功，因为 `testScores` 字典中包含 `\"Dave\"` 和 `\"Bev\"` 这两个键。但是 `testScores` 字典中没有 `\"Brian\"` 这个键，所以第三个调用失败。"
+
+#: LanguageGuide/OptionalChaining.md:710
+msgid "## Linking Multiple Levels of Chaining"
+msgstr "## 连接多层可选链式调用"
+
+#: LanguageGuide/OptionalChaining.md:712
+msgid ""
+"You can link together multiple levels of optional chaining\n"
+"to drill down to properties, methods, and subscripts deeper within a model.\n"
+"However, multiple levels of optional chaining\n"
+"don't add more levels of optionality to the returned value."
+msgstr "可以通过连接多个可选链式调用在更深的模型层级中访问属性、方法以及下标。然而，多层可选链式调用不会增加返回值的可选层级。"
+
+#: LanguageGuide/OptionalChaining.md:717
+msgid "To put it another way:"
+msgstr "也就是说："
+
+#: LanguageGuide/OptionalChaining.md:719
+msgid ""
+"- If the type you are trying to retrieve isn't optional,\n"
+"  it will become optional because of the optional chaining.\n"
+"- If the type you are trying to retrieve is *already* optional,\n"
+"  it will not become *more* optional because of the chaining."
+msgstr ""
+"+ 如果你访问的值不是可选的，可选链式调用将会返回可选值。\n"
+"+ 如果你访问的值就是可选的，可选链式调用不会让可选返回值变得“更可选”。"
+
+#: LanguageGuide/OptionalChaining.md:724
+msgid "Therefore:"
+msgstr "因此："
+
+#: LanguageGuide/OptionalChaining.md:726
+msgid ""
+"- If you try to retrieve an `Int` value through optional chaining,\n"
+"  an `Int?` is always returned,\n"
+"  no matter how many levels of chaining are used.\n"
+"- Similarly, if you try to retrieve an `Int?` value through optional chaining,\n"
+"  an `Int?` is always returned,\n"
+"  no matter how many levels of chaining are used."
+msgstr ""
+"+ 通过可选链式调用访问一个 `Int` 值，将会返回 `Int?`，无论使用了多少层可选链式调用。\n"
+"+ 类似的，通过可选链式调用访问 `Int?` 值，依旧会返回 `Int?` 值，并不会返回 `Int??`。"
+
+#: LanguageGuide/OptionalChaining.md:733
+msgid ""
+"The example below tries to access the `street` property of the `address` property\n"
+"of the `residence` property of `john`.\n"
+"There are *two* levels of optional chaining in use here,\n"
+"to chain through the `residence` and `address` properties,\n"
+"both of which are of optional type:"
+msgstr "下面的例子尝试访问 `john` 中的 `residence` 属性中的 `address` 属性中的 `street` 属性。这里使用了两层可选链式调用，`residence` 以及 `address` 都是可选值："
+
+#: LanguageGuide/OptionalChaining.md:761
+msgid ""
+"The value of `john.residence` currently contains a valid `Residence` instance.\n"
+"However, the value of `john.residence.address` is currently `nil`.\n"
+"Because of this, the call to `john.residence?.address?.street` fails."
+msgstr "`john.residence` 现在包含一个有效的 `Residence` 实例。然而，`john.residence.address` 的值当前为 `nil`。因此，调用 `john.residence?.address?.street` 会失败。"
+
+#: LanguageGuide/OptionalChaining.md:765
+msgid ""
+"Note that in the example above,\n"
+"you are trying to retrieve the value of the `street` property.\n"
+"The type of this property is `String?`.\n"
+"The return value of `john.residence?.address?.street` is therefore also `String?`,\n"
+"even though two levels of optional chaining are applied in addition to\n"
+"the underlying optional type of the property."
+msgstr "需要注意的是，上面的例子中，`street` 的属性为 `String?`。`john.residence?.address?.street` 的返回值也依然是 `String?`，即使已经使用了两层可选链式调用。"
+
+#: LanguageGuide/OptionalChaining.md:772
+msgid ""
+"If you set an actual `Address` instance as the value for `john.residence.address`,\n"
+"and set an actual value for the address's `street` property,\n"
+"you can access the value of the `street` property through multilevel optional chaining:"
+msgstr "如果为 `john.residence.address` 赋值一个 `Address` 实例，并且为 `address` 中的 `street` 属性设置一个有效值，我们就能过通过可选链式调用来访问 `street` 属性："
+
+#: LanguageGuide/OptionalChaining.md:808
+msgid ""
+"In this example,\n"
+"the attempt to set the `address` property of `john.residence` will succeed,\n"
+"because the value of `john.residence`\n"
+"currently contains a valid `Residence` instance."
+msgstr "在上面的例子中，因为 `john.residence` 包含一个有效的 `Residence` 实例，所以对 `john.residence` 的 `address` 属性赋值将会成功。"
+
+#: LanguageGuide/OptionalChaining.md:813
+msgid "## Chaining on Methods with Optional Return Values"
+msgstr "## 在方法的可选返回值上进行可选链式调用"
+
+#: LanguageGuide/OptionalChaining.md:815
+msgid ""
+"The previous example shows how to retrieve the value of\n"
+"a property of optional type through optional chaining.\n"
+"You can also use optional chaining to call a method that returns a value of optional type,\n"
+"and to chain on that method's return value if needed."
+msgstr "上面的例子展示了如何在一个可选值上通过可选链式调用来获取它的属性值。我们还可以在一个可选值上通过可选链式调用来调用方法，并且可以根据需要继续在方法的可选返回值上进行可选链式调用。"
+
+#: LanguageGuide/OptionalChaining.md:820
+msgid ""
+"The example below calls the `Address` class's `buildingIdentifier()` method\n"
+"through optional chaining. This method returns a value of type `String?`.\n"
+"As described above, the ultimate return type of this method call after optional chaining\n"
+"is also `String?`:"
+msgstr "在下面的例子中，通过可选链式调用来调用 `Address` 的 `buildingIdentifier()` 方法。这个方法返回 `String?` 类型的值。如上所述，通过可选链式调用来调用该方法，最终的返回值依旧会是 `String?` 类型："
+
+#: LanguageGuide/OptionalChaining.md:843
+msgid ""
+"If you want to perform further optional chaining on this method's return value,\n"
+"place the optional chaining question mark *after* the method's parentheses:"
+msgstr "如果要在该方法的返回值上进行可选链式调用，在方法的圆括号后面加上问号即可："
+
+#: LanguageGuide/OptionalChaining.md:874
+msgid ""
+"> Note: In the example above,\n"
+"> you place the optional chaining question mark *after* the parentheses,\n"
+"> because the optional value you are chaining on is\n"
+"> the `buildingIdentifier()` method's return value,\n"
+"> and not the `buildingIdentifier()` method itself."
+msgstr ""
+"> 注意: 注意  \n"
+"> 在上面的例子中，在方法的圆括号后面加上问号是因为你要在 `buildingIdentifier()` 方法的可选返回值上进行可选链式调用，而不是方法本身。"

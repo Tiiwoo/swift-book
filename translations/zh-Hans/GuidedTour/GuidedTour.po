@@ -1,0 +1,858 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: GuidedTour/GuidedTour.md:1
+msgid "# A Swift Tour"
+msgstr "# Swift 导览"
+
+#: GuidedTour/GuidedTour.md:3
+msgid "Explore the features and syntax of Swift."
+msgstr "探索 Swift 的特性和语法。"
+
+#: GuidedTour/GuidedTour.md:5
+msgid ""
+"Tradition suggests that the first program in a new language\n"
+"should print the words “Hello, world!” on the screen.\n"
+"In Swift, this can be done in a single line:"
+msgstr "按照传统，编程语言教程的第一个程序应该是在屏幕上打印出“Hello, world!”。在 Swift 中，这可以用一行代码实现："
+
+#: GuidedTour/GuidedTour.md:28
+msgid ""
+"This syntax should look familiar if you know another language ---\n"
+"in Swift, this line of code is a complete program.\n"
+"You don't need to import a separate library for functionality like\n"
+"outputting text or handling strings.\n"
+"Code written at global scope is used\n"
+"as the entry point for the program,\n"
+"so you don't need a `main()` function.\n"
+"You also don't need to write semicolons\n"
+"at the end of every statement."
+msgstr "如果你了解其他编程语言，那么你应该很熟悉这种写法——在 Swift 中，这行代码就是一个完整的程序。你不需要为了输出文本或处理字符串而导入一个单独的库。全局作用域中的代码会被当做程序的入口点，因此你不需要 `main()` 函数。你也不需要在每条语句的末尾添加分号。"
+
+#: GuidedTour/GuidedTour.md:38
+msgid ""
+"This tour gives you enough information\n"
+"to start writing code in Swift\n"
+"by showing you how to accomplish a variety of programming tasks.\n"
+"Don’t worry if you don’t understand something ---\n"
+"everything introduced in this tour\n"
+"is explained in detail in the rest of this book."
+msgstr "本导览会通过一系列编程例子来提供给你足够的信息，让你能够开始使用 Swift 编程。如果你有什么不理解的地方也不要担心——本导览中介绍的所有内容都会在本书的后续章节中进行详细地讲解。"
+
+#: GuidedTour/GuidedTour.md:45
+msgid "## Simple Values"
+msgstr "## 简单值"
+
+#: GuidedTour/GuidedTour.md:47
+msgid ""
+"Use `let` to make a constant and `var` to make a variable.\n"
+"The value of a constant\n"
+"doesn't need to be known at compile time,\n"
+"but you must assign it a value exactly once.\n"
+"This means you can use constants to name a value\n"
+"that you determine once but use in many places."
+msgstr "使用 `let` 来声明常量，使用 `var` 来声明变量。常量的值不需要在编译时确定，但是你必须且只能为它赋值一次。这意味着你可以用常量来命名那些只需确定一次但要在多处使用的值。"
+
+#: GuidedTour/GuidedTour.md:70
+msgid ""
+"A constant or variable must have the same type\n"
+"as the value you want to assign to it.\n"
+"However, you don't always have to write the type explicitly.\n"
+"Providing a value when you create a constant or variable\n"
+"lets the compiler infer its type.\n"
+"In the example above,\n"
+"the compiler infers that `myVariable` is an integer\n"
+"because its initial value is an integer."
+msgstr "常量或变量的类型必须与要赋予它的值的类型一致。不过，你不必总是显式地写出类型。在声明常量或变量时提供一个值，编译器会自动推断出它的类型。在上面的例子中，因为初始值是整数，所以编译器推断出 `myVariable` 是整数类型。"
+
+#: GuidedTour/GuidedTour.md:79
+msgid ""
+"If the initial value doesn't provide enough information\n"
+"(or if there isn't an initial value),\n"
+"specify the type by writing it after the variable,\n"
+"separated by a colon."
+msgstr "如果初始值无法提供足够的信息（或者没有初始值），那你需要在变量后面声明类型，用冒号分隔。"
+
+#: GuidedTour/GuidedTour.md:100
+msgid ""
+"> Experiment: Create a constant with\n"
+"> an explicit type of `Float` and a value of `4`."
+msgstr "> 实验: 创建一个常量，显式指定类型为 `Float`，并指定值为 4。"
+
+#: GuidedTour/GuidedTour.md:103
+msgid ""
+"Values are never implicitly converted to another type.\n"
+"If you need to convert a value to a different type,\n"
+"explicitly make an instance of the desired type."
+msgstr "值不会被隐式转换为另一种类型。如果你需要把一个值转换成其他类型，需要显式地创建所需类型的实例。"
+
+#: GuidedTour/GuidedTour.md:125
+msgid ""
+"> Experiment: Try removing the conversion to `String` from the last line.\n"
+"> What error do you get?"
+msgstr "> 实验: 尝试移除最后一行中的 `String` 类型转换。会显示什么错误？"
+
+#: GuidedTour/GuidedTour.md:134
+msgid ""
+"There's an even simpler way to include values in strings:\n"
+"Write the value in parentheses,\n"
+"and write a backslash (`\\`) before the parentheses.\n"
+"For example:"
+msgstr "有一种更简单的方法可以在字符串中包含值：将值写在括号中，并在括号前加上反斜杠（`\\`）。例如："
+
+#: GuidedTour/GuidedTour.md:161
+msgid ""
+"> Experiment: Use `\\()` to\n"
+"> include a floating-point calculation in a string\n"
+"> and to include someone’s name in a greeting."
+msgstr "> 实验: 使用 `\\()` 将一个浮点计算包含在字符串中，并在一句问候语中包含某人的名字。"
+
+#: GuidedTour/GuidedTour.md:165
+msgid ""
+"Use three double quotation marks (`\"\"\"`) for strings\n"
+"that take up multiple lines.\n"
+"Indentation at the start of each quoted line is removed,\n"
+"as long as it matches the indentation of the closing quotation marks.\n"
+"For example:"
+msgstr "对于占用多行的字符串，使用三个双引号（`\"\"\"`）来表示。每行开头的缩进只要与结尾引号的缩进相匹配，都会被移除。例如："
+
+#: GuidedTour/GuidedTour.md:193
+msgid ""
+"Create arrays and dictionaries using brackets (`[]`),\n"
+"and access their elements by writing\n"
+"the index or key in brackets.\n"
+"A comma is allowed after the last element."
+msgstr "使用方括号（`[]`）来创建数组和字典，并通过在方括号内写上索引（index）或键（key）来访问它们的元素。最后一个元素后面允许有个逗号。"
+
+#: GuidedTour/GuidedTour.md:264
+msgid "Arrays automatically grow as you add elements."
+msgstr "数组在添加元素时会自动变大。"
+
+#: GuidedTour/GuidedTour.md:282
+msgid ""
+"You also use brackets to write an empty array or dictionary.\n"
+"For an array, write `[]`,\n"
+"and for a dictionary, write `[:]`."
+msgstr "你也可以使用方括号来表示空数组或空字典。对于数组，使用 `[]`；对于字典，使用 `[:]`。"
+
+#: GuidedTour/GuidedTour.md:300
+msgid ""
+"If you're assigning an empty array or dictionary to a new variable,\n"
+"or another place where there isn't any type information,\n"
+"you need to specify the type."
+msgstr "如果你要将一个空数组或空字典赋值给一个新变量，或者赋值到没有任何类型信息的地方，那么你需要显式指定类型。"
+
+#: GuidedTour/GuidedTour.md:321
+msgid "## Control Flow"
+msgstr "## 控制流"
+
+#: GuidedTour/GuidedTour.md:323
+msgid ""
+"Use `if` and `switch` to make conditionals,\n"
+"and use `for`-`in`, `while`, and `repeat`-`while`\n"
+"to make loops.\n"
+"Parentheses around the condition or loop variable are optional.\n"
+"Braces around the body are required."
+msgstr "使用 `if` 和 `switch` 来创建条件语句，使用 `for`-`in`、`while` 和 `repeat`-`while` 来创建循环。包裹条件或循环变量的圆括号是可选的，但包裹代码块的花括号是必须的。"
+
+#: GuidedTour/GuidedTour.md:374
+msgid ""
+"In an `if` statement,\n"
+"the conditional must be a Boolean expression ---\n"
+"this means that code such as `if score { ... }` is an error,\n"
+"not an implicit comparison to zero."
+msgstr "在 `if` 语句中，条件必须是一个布尔表达式——这意味着像 `if score { ... }` 这样的代码是错误的，这不是 `score` 与零进行隐式比较的方法。"
+
+#: GuidedTour/GuidedTour.md:379
+msgid ""
+"You can write `if` or `switch`\n"
+"after the equal sign (`=`) of an assignment\n"
+"or after `return`,\n"
+"to choose a value based on the condition."
+msgstr "你可以在赋值操作符（`=`）或 `return` 之后使用 `if` 或 `switch`，以根据条件选择一个值。"
+
+#: GuidedTour/GuidedTour.md:394
+msgid ""
+"You can use `if` and `let` together\n"
+"to work with values that might be missing.\n"
+"These values are represented as optionals.\n"
+"An optional value either contains a value\n"
+"or contains `nil` to indicate that a value is missing.\n"
+"Write a question mark (`?`) after the type of a value\n"
+"to mark the value as optional."
+msgstr "你可以将 `if` 和 `let` 结合使用，来处理值可能缺失的情况。这些值用可选值来表示。一个可选值要么包含一个值，要么包含 `nil` 来表示值缺失。在一个值的类型后面加一个问号（`?`）来标记该值是可选值。"
+
+#: GuidedTour/GuidedTour.md:442
+msgid ""
+"> Experiment: Change `optionalName` to `nil`.\n"
+"> What greeting do you get?\n"
+"> Add an `else` clause that sets a different greeting\n"
+"> if `optionalName` is `nil`."
+msgstr "> 实验: 将 `optionalName` 的值设置为 `nil`，`greeting` 会是什么？添加一个 `else` 分支，当 `optionalName` 是 `nil` 时，给 `greeting` 赋一个不同的值。"
+
+#: GuidedTour/GuidedTour.md:447
+msgid ""
+"If the optional value is `nil`,\n"
+"the conditional is `false` and the code in braces is skipped.\n"
+"Otherwise, the optional value is unwrapped and assigned\n"
+"to the constant after `let`,\n"
+"which makes the unwrapped value available\n"
+"inside the block of code."
+msgstr "如果可选值是 `nil`，条件会判断为 `false`，花括号中的代码将被跳过。如果不是 `nil`，会将值解包并赋给 `let` 后面的常量，这样代码块中就可以使用这个解包后的值了。"
+
+#: GuidedTour/GuidedTour.md:454
+msgid ""
+"Another way to handle optional values\n"
+"is to provide a default value using the `??` operator.\n"
+"If the optional value is missing,\n"
+"the default value is used instead."
+msgstr "另一种处理可选值的方法是使用 `??` 运算符提供一个默认值。如果可选值缺失的话，则使用默认值来代替。"
+
+#: GuidedTour/GuidedTour.md:477
+msgid ""
+"You can use a shorter spelling to unwrap a value,\n"
+"using the same name for that unwrapped value."
+msgstr "你可以使用更简洁的写法来解包一个值，解包后的值用同样的名字来表示。"
+
+#: GuidedTour/GuidedTour.md:497
+msgid ""
+"Switches support any kind of data\n"
+"and a wide variety of comparison operations ---\n"
+"they aren't limited to integers\n"
+"and tests for equality."
+msgstr "`switch` 语句支持任意类型的数据和多种比较操作——不仅限于整数和等值比较。"
+
+#: GuidedTour/GuidedTour.md:544
+msgid ""
+"> Experiment: Try removing the default case.\n"
+"> What error do you get?"
+msgstr "> 实验: 删除 `default` 分支，会显示什么错误？"
+
+#: GuidedTour/GuidedTour.md:547
+msgid ""
+"Notice how `let` can be used in a pattern\n"
+"to assign the value that matched the pattern\n"
+"to a constant."
+msgstr "注意 `let` 在上述例子的匹配模式中是如何使用的，它将匹配到的值赋给常量 `x`。"
+
+#: GuidedTour/GuidedTour.md:551
+msgid ""
+"After executing the code inside the switch case that matched,\n"
+"the program exits from the switch statement.\n"
+"Execution doesn't continue to the next case,\n"
+"so you don't need to explicitly break out of the switch\n"
+"at the end of each case’s code."
+msgstr "运行 `switch` 中匹配到的 `case` 语句之后，程序会退出 `switch` 语句，并不会继续向下运行，所以不需要在每个子句结尾写 `break`。"
+
+#: GuidedTour/GuidedTour.md:562
+msgid ""
+"You use `for`-`in` to iterate over items in a dictionary\n"
+"by providing a pair of names to use\n"
+"for each key-value pair.\n"
+"Dictionaries are an unordered collection,\n"
+"so their keys and values are iterated over\n"
+"in an arbitrary order."
+msgstr "你可以使用 `for`-`in` 来遍历字典，为每个键值对提供一对名字。字典是一个无序的集合，所以它们的键和值会以任意顺序被遍历。"
+
+#: GuidedTour/GuidedTour.md:617
+msgid ""
+"> Experiment: Replace the `_` with a variable name,\n"
+"> and keep track of which kind of number was the largest."
+msgstr "> 实验: 将 `_` 替换成变量名，以便记录最大的数字是属于哪一类的。"
+
+#: GuidedTour/GuidedTour.md:620
+msgid ""
+"Use `while` to repeat a block of code until a condition changes.\n"
+"The condition of a loop can be at the end instead,\n"
+"ensuring that the loop is run at least once."
+msgstr "使用 `while` 来重复运行一段代码，直到条件改变。循环条件也可以放在末尾，以确保至少循环一次。"
+
+#: GuidedTour/GuidedTour.md:667
+msgid ""
+"> Experiment:\n"
+"> Change the condition from `m < 100` to `m < 0`\n"
+"> to see how `while` and `repeat`-`while` behave differently\n"
+"> when the loop condition is already false."
+msgstr "> 实验: 将条件从 `m < 100` 改为 `m < 0`，以观察 `while` 和 `repeat`-`while` 在循环条件一开始就为假时的区别。"
+
+#: GuidedTour/GuidedTour.md:672
+msgid ""
+"You can keep an index in a loop\n"
+"by using `..<` to make a range of indexes."
+msgstr "你可以在循环中使用 `..<` 来创建一个索引范围。"
+
+#: GuidedTour/GuidedTour.md:697
+msgid ""
+"Use `..<` to make a range that omits its upper value,\n"
+"and use `...` to make a range that includes both values."
+msgstr "使用 `..<` 创建不包含上限值的范围，使用 `...` 创建包含上限值的范围。"
+
+#: GuidedTour/GuidedTour.md:700
+msgid "## Functions and Closures"
+msgstr "## 函数和闭包"
+
+#: GuidedTour/GuidedTour.md:702
+msgid ""
+"Use `func` to declare a function.\n"
+"Call a function by following its name\n"
+"with a list of arguments in parentheses.\n"
+"Use `->` to separate the parameter names and types\n"
+"from the function's return type."
+msgstr "使用 `func` 来声明一个函数。在函数名后面加上括号并传入参数列表来调用函数。使用 `->` 将参数名称和类型与函数的返回类型分隔开。"
+
+#: GuidedTour/GuidedTour.md:737
+msgid ""
+"> Experiment: Remove the `day` parameter.\n"
+"> Add a parameter to include today’s lunch special in the greeting."
+msgstr "> 实验: 删除参数 `day`，再添加一个参数，在欢迎语中包含今天的特价菜。"
+
+#: GuidedTour/GuidedTour.md:740
+msgid ""
+"By default,\n"
+"functions use their parameter names\n"
+"as labels for their arguments.\n"
+"Write a custom argument label before the parameter name,\n"
+"or write `_` to use no argument label."
+msgstr "默认情况下，函数使用参数名作为参数的标签。可以在参数名之前自定义参数标签，或者使用 `_` 来表示不使用参数标签。"
+
+#: GuidedTour/GuidedTour.md:767
+msgid ""
+"Use a tuple to make a compound value ---\n"
+"for example, to return multiple values from a function.\n"
+"The elements of a tuple can be referred to\n"
+"either by name or by number."
+msgstr "使用元组来创建复合值——例如，用于从函数中返回多个值。元组的元素可以通过名称或编号来引用。"
+
+#: GuidedTour/GuidedTour.md:834
+msgid ""
+"Functions can be nested.\n"
+"Nested functions have access to variables\n"
+"that were declared in the outer function.\n"
+"You can use nested functions\n"
+"to organize the code in a function\n"
+"that's long or complex."
+msgstr "函数可以嵌套。嵌套函数可以访问外部函数中声明的变量。你可以使用嵌套函数来组织长或复杂的函数代码。"
+
+#: GuidedTour/GuidedTour.md:872
+msgid ""
+"Functions are a first-class type.\n"
+"This means that a function can return another function as its value."
+msgstr "函数是一等类型。这意味着函数可以作为另一个函数的返回值。"
+
+#: GuidedTour/GuidedTour.md:904
+msgid "A function can take another function as one of its arguments."
+msgstr "函数可以将另一个函数作为参数传入。"
+
+#: GuidedTour/GuidedTour.md:945
+msgid ""
+"Functions are actually a special case of closures:\n"
+"blocks of code that can be called later.\n"
+"The code in a closure has access to things like variables and functions\n"
+"that were available in the scope where the closure was created,\n"
+"even if the closure is in a different scope when it's executed ---\n"
+"you saw an example of this already with nested functions.\n"
+"You can write a closure without a name\n"
+"by surrounding code with braces (`{}`).\n"
+"Use `in` to separate the arguments and return type from the body."
+msgstr "函数实际上是一种特殊的闭包：它是能在之后被调用的代码块。闭包中的代码能访问闭包作用域中的变量和函数，即使闭包在执行时处于不同的作用域中——你在嵌套函数的例子中已经见过这种情况。你可以使用（`{}`）来创建一个匿名闭包。使用 `in` 将参数和返回类型与代码主体分隔开。"
+
+#: GuidedTour/GuidedTour.md:976
+msgid "> Experiment: Rewrite the closure to return zero for all odd numbers."
+msgstr "> 实验: 重写闭包，使其对所有奇数返回零。"
+
+#: GuidedTour/GuidedTour.md:978
+msgid ""
+"You have several options for writing closures more concisely.\n"
+"When a closure's type is already known,\n"
+"such as the callback for a delegate,\n"
+"you can omit the type of its parameters,\n"
+"its return type, or both.\n"
+"Single statement closures implicitly return the value\n"
+"of their only statement."
+msgstr "你有多种方法可以更简洁地编写闭包。当闭包的类型已知时，比如作为代理的回调函数，你可以省略参数类型、返回类型，或者两者都省略。对于单个语句的闭包，它会隐式返回该语句的值。"
+
+#: GuidedTour/GuidedTour.md:1002
+msgid ""
+"You can refer to parameters by number instead of by name ---\n"
+"this approach is especially useful in very short closures.\n"
+"A closure passed as the last argument to a function\n"
+"can appear immediately after the parentheses.\n"
+"When a closure is the only argument to a function,\n"
+"you can omit the parentheses entirely."
+msgstr "你可以通过编号而不是名称来引用参数——这种方式在非常简短的闭包中特别有用。如果闭包是函数的最后一个参数，它可以直接写在括号后面。当闭包是函数的唯一参数时，甚至可以省略括号。"
+
+#: GuidedTour/GuidedTour.md:1037
+msgid "## Objects and Classes"
+msgstr "## 对象和类"
+
+#: GuidedTour/GuidedTour.md:1039
+msgid ""
+"Use `class` followed by the class's name to create a class.\n"
+"A property declaration in a class is written the same way\n"
+"as a constant or variable declaration,\n"
+"except that it's in the context of a class.\n"
+"Likewise, method and function declarations are written the same way."
+msgstr "使用 `class` 和类名来创建一个类。类中属性的声明方式与常量或变量相同，只不过是在类的上下文中。同样，方法的声明方式也与函数相同。"
+
+#: GuidedTour/GuidedTour.md:1079
+msgid ""
+"> Experiment: Add a constant property with `let`,\n"
+"> and add another method that takes an argument."
+msgstr "> 实验: 使用 `let` 添加一个常量属性，再添加一个接收一个参数的方法。"
+
+#: GuidedTour/GuidedTour.md:1082
+msgid ""
+"Create an instance of a class\n"
+"by putting parentheses after the class name.\n"
+"Use dot syntax to access\n"
+"the properties and methods of the instance."
+msgstr "通过在类名后加括号来创建一个类的实例。使用点语法来访问该实例的属性和方法。"
+
+#: GuidedTour/GuidedTour.md:1105
+msgid ""
+"This version of the `Shape` class is missing something important:\n"
+"an initializer to set up the class when an instance is created.\n"
+"Use `init` to create one."
+msgstr "这个版本的 `Shape` 类缺少了一个重要的部分：用于在创建实例时初始化类的构造器。使用 `init` 来创建一个构造器。"
+
+#: GuidedTour/GuidedTour.md:1147
+msgid ""
+"Notice how `self` is used to distinguish the `name` property\n"
+"from the `name` argument to the initializer.\n"
+"The arguments to the initializer are passed like a function call\n"
+"when you create an instance of the class.\n"
+"Every property needs a value assigned ---\n"
+"either in its declaration (as with `numberOfSides`)\n"
+"or in the initializer (as with `name`)."
+msgstr "注意 `self` 是如何被用来区分 `name` 属性和构造器中的 `name` 参数。在创建类的实例时，像函数调用传入参数那样给构造器传入参数。每个属性都必须被赋值——要么在声明时赋值（如 `numberOfSides`），要么在构造器中赋值（如 `name`）。"
+
+#: GuidedTour/GuidedTour.md:1155
+msgid ""
+"Use `deinit` to create a deinitializer\n"
+"if you need to perform some cleanup\n"
+"before the object is deallocated."
+msgstr "如果需要在对象被释放之前执行一些清理操作，可以使用 `deinit` 来创建一个析构函数。"
+
+#: GuidedTour/GuidedTour.md:1159
+msgid ""
+"Subclasses include their superclass name\n"
+"after their class name,\n"
+"separated by a colon.\n"
+"There's no requirement for classes to subclass any standard root class,\n"
+"so you can include or omit a superclass as needed."
+msgstr "子类的定义方法是在它们的类名后面加上父类的名字，用冒号分割。创建类的时候并不需要一个标准的根类，因此你可以根据需要选择是否指定父类。"
+
+#: GuidedTour/GuidedTour.md:1165
+msgid ""
+"Methods on a subclass that override the superclass's implementation\n"
+"are marked with `override` ---\n"
+"overriding a method by accident, without `override`,\n"
+"is detected by the compiler as an error.\n"
+"The compiler also detects methods with `override`\n"
+"that don't actually override any method in the superclass."
+msgstr "在子类中重写父类的方法时需要使用 `override` 进行标记——如果不小心重写了方法但没有使用 `override`，编译器会报错。如果使用了 `override`，但实际上没有重写父类的任何方法，编译器也会检测到并报错。"
+
+#: GuidedTour/GuidedTour.md:1228
+msgid ""
+"> Experiment: Make another subclass of `NamedShape`\n"
+"> called `Circle`\n"
+"> that takes a radius and a name\n"
+"> as arguments to its initializer.\n"
+"> Implement an `area()` and a `simpleDescription()` method\n"
+"> on the `Circle` class."
+msgstr "> 实验: 创建 `NamedShape` 的另一个子类 `Circle`，它的构造器接受半径和名称作为参数。在 `Circle` 类中实现 `area()` 和 `simpleDescription()` 方法。"
+
+#: GuidedTour/GuidedTour.md:1235
+msgid ""
+"In addition to simple properties that are stored,\n"
+"properties can have a getter and a setter."
+msgstr "除了简单的存储属性，属性还可以有 getter 和 setter 方法。"
+
+#: GuidedTour/GuidedTour.md:1304
+msgid ""
+"In the setter for `perimeter`,\n"
+"the new value has the implicit name `newValue`.\n"
+"You can provide an explicit name in parentheses after `set`."
+msgstr "在 `perimeter` 的 setter 中，新值有一个默认的名字 `newValue`。你可以在 `set` 后的括号中显式地指定一个名字。"
+
+#: GuidedTour/GuidedTour.md:1308
+msgid ""
+"Notice that the initializer for the `EquilateralTriangle` class\n"
+"has three different steps:"
+msgstr "注意 `EquilateralTriangle` 类的构造器执行了三步："
+
+#: GuidedTour/GuidedTour.md:1311
+msgid ""
+"1. Setting the value of properties that the subclass declares.\n"
+"2. Calling the superclass's initializer.\n"
+"3. Changing the value of properties defined by the superclass.\n"
+"   Any additional setup work that uses methods, getters, or setters\n"
+"   can also be done at this point."
+msgstr ""
+"1. 设置子类中声明的属性值。\n"
+"2. 调用父类的构造器。\n"
+"3. 修改父类中定义的属性值。其他的工作比如调用方法、getters 和 setters 也可以在这个阶段完成。"
+
+#: GuidedTour/GuidedTour.md:1317
+msgid ""
+"If you don't need to compute the property\n"
+"but still need to provide code that's run before and after setting a new value,\n"
+"use `willSet` and `didSet`.\n"
+"The code you provide is run any time the value changes outside of an initializer.\n"
+"For example, the class below ensures\n"
+"that the side length of its triangle\n"
+"is always the same as the side length of its square."
+msgstr "如果你不需要计算属性，但仍然需要在设置新值前后执行一些代码，可以使用 `willSet` 和 `didSet`。这些代码会在属性值发生变化时运行，但不包含构造器中发生值改变的情况。比如，下面的类确保其三角形的边长始终与正方形的边长相同。"
+
+#: GuidedTour/GuidedTour.md:1397
+msgid ""
+"When working with optional values,\n"
+"you can write `?` before operations like methods, properties, and subscripting.\n"
+"If the value before the `?` is `nil`,\n"
+"everything after the `?` is ignored\n"
+"and the value of the whole expression is `nil`.\n"
+"Otherwise, the optional value is unwrapped,\n"
+"and everything after the `?` acts on the unwrapped value.\n"
+"In both cases,\n"
+"the value of the whole expression is an optional value."
+msgstr "处理可选值时，可以在方法、属性或下标操作前加上 `?`。如果 `?` 前的值是 `nil`，那么 `?` 后的所有操作都会被忽略，整个表达式的结果为 `nil`。否则，可选值会被解包，`?` 后的操作会作用于解包后的值。在这两种情况下，整个表达式的值仍然是一个可选值。"
+
+#: GuidedTour/GuidedTour.md:1421
+msgid "## Enumerations and Structures"
+msgstr "## 枚举和结构体"
+
+#: GuidedTour/GuidedTour.md:1423
+msgid ""
+"Use `enum` to create an enumeration.\n"
+"Like classes and all other named types,\n"
+"enumerations can have methods associated with them."
+msgstr "使用 `enum` 来创建枚举。与类和其他所有命名类型一样，枚举也可以包含方法。"
+
+#: GuidedTour/GuidedTour.md:1493
+msgid ""
+"> Experiment: Write a function that compares two `Rank` values\n"
+"> by comparing their raw values."
+msgstr "> 实验: 写一个函数，通过比较它们的原始值来比较两个 `Rank` 值。"
+
+#: GuidedTour/GuidedTour.md:1496
+msgid ""
+"By default, Swift assigns the raw values starting at zero\n"
+"and incrementing by one each time,\n"
+"but you can change this behavior by explicitly specifying values.\n"
+"In the example above, `Ace` is explicitly given a raw value of `1`,\n"
+"and the rest of the raw values are assigned in order.\n"
+"You can also use strings or floating-point numbers\n"
+"as the raw type of an enumeration.\n"
+"Use the `rawValue` property to access the raw value of an enumeration case."
+msgstr "默认情况下，Swift 按照从 0 开始每次加 1 的方式为原始值进行赋值，不过你可以通过显式赋值进行改变。在上面的例子中，`Ace` 被显式赋值为 `1`，剩下的原始值会按照顺序进行赋值。你也可以使用字符串或者浮点数作为枚举的原始值。使用 `rawValue` 属性来访问一个枚举成员的原始值。"
+
+#: GuidedTour/GuidedTour.md:1505
+msgid ""
+"Use the `init?(rawValue:)` initializer\n"
+"to make an instance of an enumeration from a raw value.\n"
+"It returns either the enumeration case matching the raw value\n"
+"or `nil` if there's no matching `Rank`."
+msgstr "要根据原始值创建枚举实例，可以使用 `init?(rawValue:)` 构造器。它会返回与该原始值匹配的枚举成员，如果没有匹配的 `Rank` 则返回 `nil`。"
+
+#: GuidedTour/GuidedTour.md:1528
+msgid ""
+"The case values of an enumeration are actual values,\n"
+"not just another way of writing their raw values.\n"
+"In fact,\n"
+"in cases where there isn't a meaningful raw value,\n"
+"you don't have to provide one."
+msgstr "枚举值是实际值，并不是原始值的另一种表达方法。实际上，如果原始值没有意义，你就不需要提供原始值。"
+
+#: GuidedTour/GuidedTour.md:1582
+msgid ""
+"> Experiment: Add a `color()` method to `Suit` that returns \"black\"\n"
+"> for spades and clubs, and returns \"red\" for hearts and diamonds."
+msgstr "> 实验: 给 `Suit` 添加一个 `color()` 方法，对 spades 和 clubs 返回“black”，对 hearts 和 diamonds 返回“red”。"
+
+#: GuidedTour/GuidedTour.md:1591
+msgid ""
+"Notice the two ways that the `hearts` case of the enumeration\n"
+"is referred to above:\n"
+"When assigning a value to the `hearts` constant,\n"
+"the enumeration case `Suit.hearts` is referred to by its full name\n"
+"because the constant doesn't have an explicit type specified.\n"
+"Inside the switch,\n"
+"the enumeration case is referred to by the abbreviated form `.hearts`\n"
+"because the value of `self` is already known to be a suit.\n"
+"You can use the abbreviated form\n"
+"anytime the value's type is already known."
+msgstr "注意在上面的例子中用了两种方式引用 `hearts` 枚举成员：给 `hearts` 常量赋值时，由于没有显式指定常量的类型，因此使用了枚举成员的全名 `Suit.hearts` 来引用。在 `switch` 语句中，由于 `self` 的类型已经被确定为 `Suit`，因此枚举成员可以使用缩写 `.hearts` 来引用。只要值的类型已经明确就可以使用缩写。"
+
+#: GuidedTour/GuidedTour.md:1602
+msgid ""
+"If an enumeration has raw values,\n"
+"those values are determined as part of the declaration,\n"
+"which means every instance of a particular enumeration case\n"
+"always has the same raw value.\n"
+"Another choice for enumeration cases\n"
+"is to have values associated with the case ---\n"
+"these values are determined when you make the instance,\n"
+"and they can be different for each instance of an enumeration case.\n"
+"You can think of the associated values\n"
+"as behaving like stored properties of the enumeration case instance.\n"
+"For example,\n"
+"consider the case of requesting\n"
+"the sunrise and sunset times from a server.\n"
+"The server either responds with the requested information,\n"
+"or it responds with a description of what went wrong."
+msgstr "如果枚举成员有原始值，那么这些值是在声明的时候就已经确定了，这意味着每个枚举实例的枚举成员总是具有相同的原始值。我们也可以为枚举成员设定关联值——这些值是在创建实例时确定的，这样同一枚举成员在不同实例的关联值可以不相同。你可以将关联值理解为枚举成员实例的存储属性。例如，在从服务器请求日出和日落时间时，服务器可能会返回所请求的日出和日落时间，或者返回一个描述错误的消息。"
+
+#: GuidedTour/GuidedTour.md:1692
+msgid "> Experiment: Add a third case to `ServerResponse` and to the switch."
+msgstr "> 实验: 给 `ServerResponse` 和 switch 添加第三种情况。"
+
+#: GuidedTour/GuidedTour.md:1694
+msgid ""
+"Notice how the sunrise and sunset times\n"
+"are extracted from the `ServerResponse` value\n"
+"as part of matching the value against the switch cases."
+msgstr "注意在 `switch` 语句中匹配 `ServerResponse` 值时，是如何提取出日出和日落时间的。"
+
+#: GuidedTour/GuidedTour.md:1698
+msgid ""
+"Use `struct` to create a structure.\n"
+"Structures support many of the same behaviors as classes,\n"
+"including methods and initializers.\n"
+"One of the most important differences\n"
+"between structures and classes is that\n"
+"structures are always copied when they're passed around in your code,\n"
+"but classes are passed by reference."
+msgstr "使用 `struct` 来创建结构体。结构体和类有很多相同的地方，包括方法和构造器。它们之间最大的一个区别就是结构体是传值，类是传引用。"
+
+#: GuidedTour/GuidedTour.md:1736
+msgid ""
+"> Experiment: Write a function that returns an array containing\n"
+"> a full deck of cards,\n"
+"> with one card of each combination of rank and suit."
+msgstr "> 实验: 写一个函数，返回一个的数组，数组中包含拥有所有花色和点数的整副扑克牌。"
+
+#: GuidedTour/GuidedTour.md:1740
+msgid "## Concurrency"
+msgstr "## 并发性"
+
+#: GuidedTour/GuidedTour.md:1742
+msgid "Use `async` to mark a function that runs asynchronously."
+msgstr "使用 `async` 标记异步运行的函数。"
+
+#: GuidedTour/GuidedTour.md:1766
+msgid "You mark a call to an asynchronous function by writing `await` in front of it."
+msgstr "你可以通过在函数名前添加 `await` 来标记对异步函数的调用。"
+
+#: GuidedTour/GuidedTour.md:1792
+msgid ""
+"Use `async let` to call an asynchronous function,\n"
+"letting it run in parallel with other asynchronous code.\n"
+"When you use the value it returns, write `await`."
+msgstr "使用 `async let` 来调用异步函数，并让它与其它异步函数并行运行。如果要使用该异步函数的返回值，需要写上 `await`。"
+
+#: GuidedTour/GuidedTour.md:1818
+msgid ""
+"Use `Task` to call asynchronous functions from synchronous code,\n"
+"without waiting for them to return."
+msgstr "使用 `Task` 从同步代码中调用异步函数且不等待它们的返回结果。"
+
+#: GuidedTour/GuidedTour.md:1840
+msgid "Use task groups to structure concurrent code."
+msgstr "使用任务组可以更好地组织并发代码。"
+
+#: GuidedTour/GuidedTour.md:1858
+msgid ""
+"Actors are similar to classes,\n"
+"except they ensure that different asynchronous functions\n"
+"can safely interact with an instance of the same actor at the same time."
+msgstr "actor 和类很相似，但它可以确保同一时刻不同的异步函数可以安全地与同一个 actor 的实例交互。"
+
+#: GuidedTour/GuidedTour.md:1890
+msgid ""
+"When you call a method on an actor or access one of its properties,\n"
+"you mark that code with `await`\n"
+"to indicate that it might have to wait for other code\n"
+"that's already running on the actor to finish."
+msgstr "当调用一个 actor 实例的方法或访问其属性时，用 `await` 来表示可能需要等待已经在 actor 实例中运行的其他代码完成。"
+
+#: GuidedTour/GuidedTour.md:1909
+msgid "## Protocols and Extensions"
+msgstr "## 协议和扩展"
+
+#: GuidedTour/GuidedTour.md:1911
+msgid "Use `protocol` to declare a protocol."
+msgstr "使用 `protocol` 来声明一个协议。"
+
+#: GuidedTour/GuidedTour.md:1931
+msgid "Classes, enumerations, and structures can all adopt protocols."
+msgstr "类、枚举和结构体都可以遵循协议。"
+
+#: GuidedTour/GuidedTour.md:1995
+msgid ""
+"> Experiment: Add another requirement to `ExampleProtocol`.\n"
+"> What changes do you need to make\n"
+"> to `SimpleClass` and `SimpleStructure`\n"
+"> so that they still conform to the protocol?"
+msgstr "> 实验: 给 `ExampleProtocol` 增加一个要求。你需要怎么修改 `SimpleClass` 和 `SimpleStructure` 才能保证它们仍旧遵循这个协议？"
+
+#: GuidedTour/GuidedTour.md:2000
+msgid ""
+"Notice the use of the `mutating` keyword\n"
+"in the declaration of `SimpleStructure`\n"
+"to mark a method that modifies the structure.\n"
+"The declaration of `SimpleClass` doesn't need\n"
+"any of its methods marked as mutating\n"
+"because methods on a class can always modify the class."
+msgstr "注意在 `SimpleStructure` 的声明中，使用了 `mutating` 关键字来标记那些会修改结构体的方法。而 `SimpleClass` 的声明中不需要将其方法标记为 `mutating`，因为类的方法总是可以修改类本身。"
+
+#: GuidedTour/GuidedTour.md:2007
+msgid ""
+"Use `extension` to add functionality to an existing type,\n"
+"such as new methods and computed properties.\n"
+"You can use an extension to add protocol conformance\n"
+"to a type that's declared elsewhere,\n"
+"or even to a type that you imported from a library or framework."
+msgstr "可以使用 `extension` 为已有的类型添加新功能，比如新的方法和计算属性。扩展（extension）还可以为在其他地方声明的类型添加需要遵循的协议，包括那些从库或框架中导入的类型。"
+
+#: GuidedTour/GuidedTour.md:2043
+msgid ""
+"> Experiment: Write an extension for the `Double` type\n"
+"> that adds an `absoluteValue` property."
+msgstr "> 实验: 给 `Double` 类型写一个扩展，添加一个 `absoluteValue` 属性。"
+
+#: GuidedTour/GuidedTour.md:2046
+msgid ""
+"You can use a protocol name just like any other named type ---\n"
+"for example, to create a collection of objects\n"
+"that have different types\n"
+"but that all conform to a single protocol.\n"
+"When you work with values whose type is a boxed protocol type,\n"
+"methods outside the protocol definition aren't available."
+msgstr "你可以像使用其他命名类型一样使用协议名——例如，创建一个有不同类型但是都遵循同一个协议的对象集合。当你处理的是一个封装的协议类型时，协议外定义的方法不可用。"
+
+#: GuidedTour/GuidedTour.md:2071
+msgid ""
+"Even though the variable `protocolValue`\n"
+"has a runtime type of `SimpleClass`,\n"
+"the compiler treats it as the given type of `ExampleProtocol`.\n"
+"This means that you can't accidentally access\n"
+"methods or properties that the class implements\n"
+"in addition to its protocol conformance."
+msgstr "尽管变量 `protocolValue` 的运行时类型是 `SimpleClass`，但编译器还是会将其视为 `ExampleProtocol` 类型。这意味着你不能访问在协议之外的方法或者属性。"
+
+#: GuidedTour/GuidedTour.md:2078
+msgid "## Error Handling"
+msgstr "## 错误处理"
+
+#: GuidedTour/GuidedTour.md:2080
+msgid "You represent errors using any type that adopts the `Error` protocol."
+msgstr "你可以使用任何遵循 `Error` 协议的类型来表示错误。"
+
+#: GuidedTour/GuidedTour.md:2121
+msgid ""
+"Use `throw` to throw an error\n"
+"and `throws` to mark a function that can throw an error.\n"
+"If you throw an error in a function,\n"
+"the function returns immediately and the code that called the function\n"
+"handles the error."
+msgstr "使用 `throw` 来抛出错误，并使用 `throws` 标记可能抛出错误的函数。如果在函数中抛出错误，函数会立即返回，并由调用该函数的代码来处理这个错误。"
+
+#: GuidedTour/GuidedTour.md:2149
+msgid ""
+"There are several ways to handle errors.\n"
+"One way is to use `do`-`catch`.\n"
+"Inside the `do` block,\n"
+"you mark code that can throw an error by writing `try` in front of it.\n"
+"Inside the `catch` block,\n"
+"the error is automatically given the name `error`\n"
+"unless you give it a different name."
+msgstr "处理错误有多种方式，其中一种是使用 `do`-`catch`。在 `do` 代码块中，你需要在可以抛出错误的代码前加上 `try`。在 `catch` 代码块中，除非你另外命名，否则错误会被默认命名为 `error`。"
+
+#: GuidedTour/GuidedTour.md:2181
+msgid ""
+"> Experiment: Change the printer name to `\"Never Has Toner\"`,\n"
+"> so that the `send(job:toPrinter:)` function throws an error."
+msgstr "> 实验: 将 printer name 改为 `\"Never Has Toner\"`，使 `send(job:toPrinter:)` 函数抛出错误。"
+
+#: GuidedTour/GuidedTour.md:2202
+msgid ""
+"You can provide multiple `catch` blocks\n"
+"that handle specific errors.\n"
+"You write a pattern after `catch` just as you do\n"
+"after `case` in a switch."
+msgstr "可以提供多个 `catch` 块来处理特定的错误。和 switch 中 `case` 的写法一样，在 `catch` 后写匹配模式。"
+
+#: GuidedTour/GuidedTour.md:2244
+msgid ""
+"> Experiment: Add code to throw an error inside the `do` block.\n"
+"> What kind of error do you need to throw\n"
+"> so that the error is handled by the first `catch` block?\n"
+"> What about the second and third blocks?"
+msgstr "> 实验: 在 `do` 代码块中添加抛出错误的代码。你需要抛出哪种错误使其被第一个 `catch` 块处理？对于第二个和第三个 `catch` 块，又需要抛出哪种错误呢？"
+
+#: GuidedTour/GuidedTour.md:2249
+msgid ""
+"Another way to handle errors\n"
+"is to use `try?` to convert the result to an optional.\n"
+"If the function throws an error,\n"
+"the specific error is discarded and the result is `nil`.\n"
+"Otherwise, the result is an optional containing\n"
+"the value that the function returned."
+msgstr "另一种处理错误的方式是使用 `try?` 将结果转换为可选的。如果函数抛出错误，该错误会被抛弃并且结果为 `nil`。否则，结果会是一个包含函数返回值的可选值。"
+
+#: GuidedTour/GuidedTour.md:2274
+msgid ""
+"Use `defer` to write a block of code\n"
+"that's executed after all other code in the function,\n"
+"just before the function returns.\n"
+"The code is executed regardless of whether the function throws an error.\n"
+"You can use `defer` to write setup and cleanup code next to each other,\n"
+"even though they need to be executed at different times."
+msgstr "使用 `defer` 代码块来表示在函数返回前，函数中最后执行的代码。无论函数是否会抛出错误，这段代码都将执行。使用 `defer` 可以把初始化代码和扫尾代码写在一起，即使它们在不同的时机执行。"
+
+#: GuidedTour/GuidedTour.md:2326
+msgid "## Generics"
+msgstr "## 泛型"
+
+#: GuidedTour/GuidedTour.md:2328
+msgid ""
+"Write a name inside angle brackets\n"
+"to make a generic function or type."
+msgstr "在尖括号里写一个名字来创建一个泛型函数或者泛型类型。"
+
+#: GuidedTour/GuidedTour.md:2367
+msgid ""
+"You can make generic forms of functions and methods,\n"
+"as well as classes, enumerations, and structures."
+msgstr "你可以为函数和方法创建泛型，也可以为类、枚举和结构体创建泛型。"
+
+#: GuidedTour/GuidedTour.md:2394
+msgid ""
+"Use `where` right before the body\n"
+"to specify a list of requirements ---\n"
+"for example,\n"
+"to require the type to implement a protocol,\n"
+"to require two types to be the same,\n"
+"or to require a class to have a particular superclass."
+msgstr "在代码主体之前使用 `where` 来指定对类型的一系列要求——例如，要求类型实现特定协议，要求两个类型是相同的，或者要求某个类具有特定的父类。"
+
+#: GuidedTour/GuidedTour.md:2440
+msgid ""
+"> Experiment: Modify the `anyCommonElements(_:_:)` function\n"
+"> to make a function that returns an array\n"
+"> of the elements that any two sequences have in common."
+msgstr "> 实验: 修改 `anyCommonElements(_:_:)` 函数，使其返回一个数组，该数组包含任意两个序列中共有的元素。"
+
+#: GuidedTour/GuidedTour.md:2444
+msgid ""
+"Writing `<T: Equatable>`\n"
+"is the same as writing `<T> ... where T: Equatable`."
+msgstr "`<T: Equatable>` 和 `<T> ... where T: Equatable` 的写法是等价的。"

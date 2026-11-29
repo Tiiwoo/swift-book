@@ -1,0 +1,627 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/ErrorHandling.md:1
+msgid "# Error Handling"
+msgstr "# 错误处理"
+
+#: LanguageGuide/ErrorHandling.md:3
+msgid "Respond to and recover from errors."
+msgstr "响应错误并从错误中恢复。"
+
+#: LanguageGuide/ErrorHandling.md:5
+msgid ""
+"*Error handling* is the process of responding to\n"
+"and recovering from error conditions in your program.\n"
+"Swift provides first-class support for\n"
+"throwing, catching, propagating, and manipulating\n"
+"recoverable errors at runtime."
+msgstr "**错误处理(Error handling)** 是对程序中的错误条件做出响应并从中恢复的过程。Swift 为在运行时抛出、捕获、传递和处理可恢复错误提供了一等支持。"
+
+#: LanguageGuide/ErrorHandling.md:11
+msgid ""
+"Some operations\n"
+"aren't guaranteed to always complete execution or produce a useful output.\n"
+"Optionals are used to represent the absence of a value,\n"
+"but when an operation fails,\n"
+"it's often useful to understand what caused the failure,\n"
+"so that your code can respond accordingly."
+msgstr "有些操作并不能保证总是能执行完成或生成有用的结果。可选类型用于表示值缺失，但当操作失败时，了解造成失败的原因有助于你的代码作出相应的应对。"
+
+#: LanguageGuide/ErrorHandling.md:18
+msgid ""
+"As an example, consider the task of reading and processing data from a file on disk.\n"
+"There are a number of ways this task can fail, including\n"
+"the file not existing at the specified path,\n"
+"the file not having read permissions, or\n"
+"the file not being encoded in a compatible format.\n"
+"Distinguishing among these different situations\n"
+"allows a program to resolve some errors\n"
+"and to communicate to the user any errors it can't resolve."
+msgstr "以从磁盘文件读取和处理数据为例。该任务失败的原因有很多，包括指定路径下的文件不存在、文件没有读取权限或文件编码格式不兼容。通过区分这些不同的失败情况来让程序处理和解决一些错误，并将无法解决的错误告知用户。"
+
+#: LanguageGuide/ErrorHandling.md:27
+msgid ""
+"> Note: Error handling in Swift interoperates with error handling patterns\n"
+"> that use the `NSError` class in Cocoa and Objective-C.\n"
+"> For more information about this class,\n"
+"> see [Handling Cocoa Errors in Swift](https://developer.apple.com/documentation/swift/cocoa_design_patterns/handling_cocoa_errors_in_swift)."
+msgstr ""
+"> 注意:\n"
+"> Swift 中的错误处理与 Cocoa 和 Objective-C 中使用 `NSError` 类的错误处理模式互操作。\n"
+"> 有关该类的更多信息，请参阅 [在 Swift 中处理 Cocoa 错误](https://developer.apple.com/documentation/swift/cocoa_design_patterns/handling_cocoa_errors_in_swift)."
+
+#: LanguageGuide/ErrorHandling.md:32
+msgid "## Representing and Throwing Errors"
+msgstr "## 表示与抛出错误"
+
+#: LanguageGuide/ErrorHandling.md:34
+msgid ""
+"In Swift, errors are represented by\n"
+"values of types that conform to the `Error` protocol.\n"
+"This empty protocol indicates that a type\n"
+"can be used for error handling."
+msgstr "在 Swift 中，错误由遵循 `Error` 协议的类型的值表示。这个空协议表明该类型可用于错误处理。"
+
+#: LanguageGuide/ErrorHandling.md:39
+msgid ""
+"Swift enumerations are particularly well suited to modeling\n"
+"a group of related error conditions,\n"
+"with associated values allowing for additional information\n"
+"about the nature of an error to be communicated.\n"
+"For example, here's how you might represent the error conditions\n"
+"of operating a vending machine inside a game:"
+msgstr "Swift 枚举特别适用于一组相关的错误条件，枚举的关联值还可以提供错误状态的额外信息。例如，你可以用以下方式表示在游戏中操作自动售货机的错误条件："
+
+#: LanguageGuide/ErrorHandling.md:66
+msgid ""
+"Throwing an error lets you indicate that something unexpected happened\n"
+"and the normal flow of execution can't continue.\n"
+"You use a `throw` statement to throw an error.\n"
+"For example,\n"
+"the following code throws an error to indicate\n"
+"that five additional coins are needed by the vending machine:"
+msgstr "抛出错误可以让你表明发生了意外情况，导致正常的执行流程无法继续。你可以使用 `throw` 语句来抛出错误。例如，下面的代码抛出了一个错误，表示自动售货机还需要 5 枚硬币："
+
+#: LanguageGuide/ErrorHandling.md:86
+msgid "## Handling Errors"
+msgstr "## 处理错误"
+
+#: LanguageGuide/ErrorHandling.md:88
+msgid ""
+"When an error is thrown,\n"
+"some surrounding piece of code must be responsible\n"
+"for handling the error ---\n"
+"for example, by correcting the problem,\n"
+"trying an alternative approach,\n"
+"or informing the user of the failure."
+msgstr "当错误被抛出时，周围的部分代码必须负责处理该错误，例如，纠正这个问题、尝试其他方法或将错误通知用户。"
+
+#: LanguageGuide/ErrorHandling.md:95
+msgid ""
+"There are four ways to handle errors in Swift.\n"
+"You can propagate the error from a function to the code that calls that function,\n"
+"handle the error using a `do`-`catch` statement,\n"
+"handle the error as an optional value,\n"
+"or assert that the error will not occur.\n"
+"Each approach is described in a section below."
+msgstr "在 Swift 中有四种处理错误的方法。你可以把函数抛出的错误传递给调用此函数的代码、使用 `do`-`catch` 语句处理错误、将错误作为可选值处理，或者断言此错误根本不会发生。下文将对每种方法分节说明。"
+
+#: LanguageGuide/ErrorHandling.md:102
+msgid ""
+"When a function throws an error,\n"
+"it changes the flow of your program,\n"
+"so it's important that you can quickly identify places in your code that can throw errors.\n"
+"To identify these places in your code, write the `try` keyword ---\n"
+"or the `try?` or `try!` variation ---\n"
+"before a piece of code that calls a function, method, or initializer that can throw an error.\n"
+"These keywords are described in the sections below."
+msgstr "当函数抛出错误时，程序的流程会发生改变，因此快速识别代码中可能抛出错误的地方非常重要。要识别代码中的这些地方，请在调用可能抛出错误的函数、方法或构造器的代码之前加上 `try` 关键字或 `try?` 或 `try!` 变体。下文将对这些关键字进行说明。"
+
+#: LanguageGuide/ErrorHandling.md:110
+msgid ""
+"> Note: Error handling in Swift resembles exception handling in other languages,\n"
+"> with the use of the `try`, `catch` and `throw` keywords.\n"
+"> Unlike exception handling in many languages ---\n"
+"> including Objective-C ---\n"
+"> error handling in Swift doesn't involve unwinding the call stack,\n"
+"> a process that can be computationally expensive.\n"
+"> As such, the performance characteristics\n"
+"> of a `throw` statement\n"
+"> are comparable to those of a `return` statement."
+msgstr ""
+"> 注意:\n"
+"> Swift 中的错误处理与其他语言中的错误处理类似，使用 `try`, `catch` and `throw` 关键字。\n"
+"> 区别于其他语言（包括 Objective-C ）的是，Swift 中的错误处理并不涉及解除调用栈,而解除调用栈的过程可能会耗费大量计算资源。\n"
+"> 因此，`throw` 语句的性能特征与 `return` 语句的性能特征相当。"
+
+#: LanguageGuide/ErrorHandling.md:120
+msgid "### Propagating Errors Using Throwing Functions"
+msgstr "### 用throwing函数传递错误"
+
+#: LanguageGuide/ErrorHandling.md:122
+msgid ""
+"To indicate that a function, method, or initializer can throw an error,\n"
+"you write the `throws` keyword in the function's declaration\n"
+"after its parameters.\n"
+"A function marked with `throws` is called a *throwing function*.\n"
+"If the function specifies a return type,\n"
+"you write the `throws` keyword before the return arrow (`->`)."
+msgstr "为了表示函数、方法或构造器可以抛出错误，你可以在函数声明中的参数后写入 `throws` 关键字。标有 `throws` 的函数称为 **throwing函数**。如果该函数指定了返回类型，则应在返回箭头（`->`）之前写入 `throws` 关键字。"
+
+#: LanguageGuide/ErrorHandling.md:184
+msgid ""
+"A throwing function propagates errors that are thrown inside of it\n"
+"to the scope from which it's called."
+msgstr "throwing会将内部抛出的错误传递到调用它的作用域。"
+
+#: LanguageGuide/ErrorHandling.md:187
+msgid ""
+"> Note: Only throwing functions can propagate errors.\n"
+"> Any errors thrown inside a nonthrowing function\n"
+"> must be handled inside the function."
+msgstr ""
+"> 注意:\n"
+"> 只有throwing函数可以传递错误。任何在非throwing函数中抛出的错误都必须在函数内部处理。"
+
+#: LanguageGuide/ErrorHandling.md:191
+msgid ""
+"In the example below,\n"
+"the `VendingMachine` class has a `vend(itemNamed:)` method\n"
+"that throws an appropriate `VendingMachineError`\n"
+"if the requested item isn't available,\n"
+"is out of stock,\n"
+"or has a cost that exceeds the current deposited amount:"
+msgstr "在下面的示例中，`VendingMachine` 类有一个 `vend(itemNamed:)` 方法。该方法会在请求物品不存在、缺货或者投入金额小于物品价格时，抛出相应的 `VendingMachineError` 错误："
+
+#: LanguageGuide/ErrorHandling.md:283
+msgid ""
+"The implementation of the `vend(itemNamed:)` method\n"
+"uses `guard` statements to exit the method early and throw appropriate errors\n"
+"if any of the requirements for purchasing a snack aren't met.\n"
+"Because a `throw` statement immediately transfers program control,\n"
+"an item will be vended only if all of these requirements are met."
+msgstr "在 `vend(itemNamed:)` 方法的实现中使用 `guard` 语句来确保在物品成功购买所需条件中不满足任一一个条件时提前退出方法并抛出相应的错误。由于 `throw` 语句会立刻退出方法，所以物品只有在所有条件都满足时才会被售出。"
+
+#: LanguageGuide/ErrorHandling.md:289
+msgid ""
+"Because the `vend(itemNamed:)` method propagates any errors it throws,\n"
+"any code that calls this method must either handle the errors ---\n"
+"using a `do`-`catch` statement, `try?`, or `try!` ---\n"
+"or continue to propagate them.\n"
+"For example,\n"
+"the `buyFavoriteSnack(person:vendingMachine:)` in the example below\n"
+"is also a throwing function,\n"
+"and any errors that the `vend(itemNamed:)` method throws will\n"
+"propagate up to the point where the `buyFavoriteSnack(person:vendingMachine:)` function is called."
+msgstr "由于 `vend(itemNamed:)` 方法会传递出它抛出的任何错误，因此调用此方法的代码必须直接处理错误 ---使用 `do`-`catch` 语句, `try?`, 或 `try!` ---或者把这些错误继续传递下去。例如,下面例子中的 `buyFavoriteSnack(person:vendingMachine:)` 也是一个throwing函数，所以 `vend(itemNamed:)` 方法抛出的任何错误将传递到调用 `buyFavoriteSnack(person:vendingMachine:)` 函数的位置。"
+
+#: LanguageGuide/ErrorHandling.md:331
+msgid ""
+"In this example,\n"
+"the `buyFavoriteSnack(person: vendingMachine:)` function looks up a given person's favorite snack\n"
+"and tries to buy it for them by calling the `vend(itemNamed:)` method.\n"
+"Because the `vend(itemNamed:)` method can throw an error,\n"
+"it's called with the `try` keyword in front of it."
+msgstr "在这个示例中， `buyFavoriteSnack(person: vendingMachine:)` 函数会查找某人最喜欢的零食并尝试通过调用 `vend(itemNamed:)` 方法为其购买。由于 `vend(itemNamed:)` 方法可能会出错，因此在调用该方法时会在前面加上 `try` 关键字。"
+
+#: LanguageGuide/ErrorHandling.md:337
+msgid ""
+"Throwing initializers can propagate errors in the same way as throwing functions.\n"
+"For example,\n"
+"the initializer for the `PurchasedSnack` structure in the listing below\n"
+"calls a throwing function as part of the initialization process,\n"
+"and it handles any errors that it encounters by propagating them to its caller."
+msgstr "throwing 构造器能像 throwing 函数一样传递错误。例如，下表中的 `PurchasedSnack` 结构体的构造器在初始化过程中调用了一个throwing函数，并将抛出的错误传递给这个构造器的调用者来处理这些错误。"
+
+#: LanguageGuide/ErrorHandling.md:382
+msgid "### Handling Errors Using Do-Catch"
+msgstr "### 使用 Do-Catch 处理错误"
+
+#: LanguageGuide/ErrorHandling.md:384
+msgid ""
+"You use a `do`-`catch` statement to handle errors\n"
+"by running a block of code.\n"
+"If an error is thrown by the code in the `do` clause,\n"
+"it's matched against the `catch` clauses\n"
+"to determine which one of them can handle the error."
+msgstr "你可以使用 `do`-`catch` 语句通过运行闭包来处理错误。如果 `do` 子句中的代码抛出错误，就会与 `catch` 子句进行匹配，以确定哪个子句可以处理该错误。"
+
+#: LanguageGuide/ErrorHandling.md:390
+msgid "Here is the general form of a `do`-`catch` statement:"
+msgstr "下面是 `do`-`catch` 语句的一般形式："
+
+#: LanguageGuide/ErrorHandling.md:407
+msgid ""
+"You write a pattern after `catch` to indicate what errors\n"
+"that clause can handle.\n"
+"If a `catch` clause doesn't have a pattern,\n"
+"the clause matches any error\n"
+"and binds the error to a local constant named `error`.\n"
+"For more information about pattern matching,\n"
+"see <doc:Patterns>."
+msgstr "你可以在 `catch` 后编写一个模式，以指示该子句可以处理哪些错误。如果 `catch` 子句没有模式，该子句将匹配任何错误，并将错误绑定到名为 `error` 的局部常量。有关模式匹配的更多信息，请参阅 <doc:Patterns>。"
+
+#: LanguageGuide/ErrorHandling.md:421
+msgid ""
+"For example, the following code matches against all three cases\n"
+"of the `VendingMachineError` enumeration."
+msgstr "例如，以下代码匹配了 `VendingMachineError` 枚举的全部三种情况。"
+
+#: LanguageGuide/ErrorHandling.md:464
+msgid ""
+"In the above example,\n"
+"the `buyFavoriteSnack(person:vendingMachine:)` function is called in a `try` expression,\n"
+"because it can throw an error.\n"
+"If an error is thrown,\n"
+"execution immediately transfers to the `catch` clauses,\n"
+"which decide whether to allow propagation to continue.\n"
+"If no pattern is matched, the error gets caught by the final `catch`\n"
+"clause and is bound to a local `error` constant.\n"
+"If no error is thrown,\n"
+"the remaining statements in the `do` statement are executed."
+msgstr "在上面的示例中，`buyFavoriteSnack(person:vendingMachine:)` 函数在 `try` 表达式中被调用，因为它可能会抛出错误。如果抛出错误，执行将立即转移到 `catch` 子句，由其决定是否继续传递。如果错误没有被匹配，它将被最后的 `catch` 子句捕获，并绑定到本地 `error` 常量。如果没有错误抛出，则执行 `do` 语句中的其余语句。"
+
+#: LanguageGuide/ErrorHandling.md:475
+msgid ""
+"The `catch` clauses don't have to handle every possible error\n"
+"that the code in the `do` clause can throw.\n"
+"If none of the `catch` clauses handle the error,\n"
+"the error propagates to the surrounding scope.\n"
+"However, the propagated error\n"
+"must be handled by *some* surrounding scope.\n"
+"In a nonthrowing function,\n"
+"an enclosing `do`-`catch` statement\n"
+"must handle the error.\n"
+"In a throwing function,\n"
+"either an enclosing `do`-`catch` statement\n"
+"or the caller\n"
+"must handle the error.\n"
+"If the error propagates to the top-level scope\n"
+"without being handled,\n"
+"you'll get a runtime error."
+msgstr "`catch` 子句不必处理 `do` 子句中的代码可能抛出的所有错误。如果没有 `catch` 子句处理错误，则错误会传播到周围的作用域。但是，传播的错误必须由 **某个** 周围作用域处理。在非throwing函数中， `do`-`catch` 语句必须处理错误。在throwing函数中，必须由 `do`-`catch` 语句或调用者处理错误。如果错误传递到了顶层作用域却依然没有被处理，则会出现运行时错误。"
+
+#: LanguageGuide/ErrorHandling.md:492
+msgid ""
+"For example, the above example can be written so any\n"
+"error that isn't a `VendingMachineError` is instead\n"
+"caught by the calling function:"
+msgstr "例如，在编写上述示例时，只要不是 `VendingMachineError` 中声明的错误，都会被调用函数捕获："
+
+#: LanguageGuide/ErrorHandling.md:534
+msgid ""
+"In the `nourish(with:)` function,\n"
+"if `vend(itemNamed:)` throws an error that's\n"
+"one of the cases of the `VendingMachineError` enumeration,\n"
+"`nourish(with:)` handles the error by printing a message.\n"
+"Otherwise,\n"
+"`nourish(with:)` propagates the error to its call site.\n"
+"The error is then caught by the general `catch` clause."
+msgstr "在 `nourish(with:)` 函数中，如果 `vend(itemNamed:)` 抛出的错误属于 `VendingMachineError` 枚举的情况之一，`nourish(with:)` 会通过打印信息来处理该错误。否则，`nourish(with:)` 会将错误传递到它的调用方。然后，该错误将被通用的 `catch` 子句捕获。"
+
+#: LanguageGuide/ErrorHandling.md:542
+msgid ""
+"Another way to catch several related errors\n"
+"is to list them after `catch`, separated by commas.\n"
+"For example:"
+msgstr "另一种捕获多个相关错误的方式是将它们放在 `catch` 后，并用逗号分隔。例如："
+
+#: LanguageGuide/ErrorHandling.md:580
+msgid ""
+"The `eat(item:)` function lists the vending machine errors to catch,\n"
+"and its error text corresponds to the items in that list.\n"
+"If any of the three listed errors are thrown,\n"
+"this `catch` clause handles them by printing a message.\n"
+"Any other errors are propagated to the surrounding scope,\n"
+"including any vending-machine errors that might be added later."
+msgstr "`eat(item:)` 函数列出了要捕获的自动售货机错误，其错误文本与它列出的相对应。如果列出来的三个错误中任意一个被抛出，该 `catch` 子句将通过打印一条消息来处理这些错误。任何其他错误都会传播到周围的作用域，包括以后可能添加的任何自动售货机错误(`VendingMachineError`)。"
+
+#: LanguageGuide/ErrorHandling.md:587
+msgid "### Converting Errors to Optional Values"
+msgstr "### 将错误转换成可选值"
+
+#: LanguageGuide/ErrorHandling.md:589
+msgid ""
+"You use `try?` to handle an error by converting it to an optional value.\n"
+"If an error is thrown while evaluating the `try?` expression,\n"
+"the value of the expression is `nil`.\n"
+"For example,\n"
+"in the following code `x` and `y` have the same value and behavior:"
+msgstr "你可以使用 `try?` 将错误转换为可选值来处理错误。如果在计算 `try?` 表达式时抛出错误，则表达式的值为 `nil` 。例如，在以下代码中，`x` 和 `y` 有着相同的数值和等价的含义："
+
+#: LanguageGuide/ErrorHandling.md:634
+msgid ""
+"If `someThrowingFunction()` throws an error,\n"
+"the value of `x` and `y` is `nil`.\n"
+"Otherwise, the value of `x` and `y` is the value that the function returned.\n"
+"Note that `x` and `y` are an optional of whatever type `someThrowingFunction()` returns.\n"
+"Here the function returns an integer, so `x` and `y` are optional integers."
+msgstr "如果 `someThrowingFunction()` 抛出一个错误，泽 `x` 和 `y` 的值是 `nil`。否则 `x` 和 `y` 的值就是该函数的返回值。注意，无论 `someThrowingFunction()` 的返回值类型是什么类型，`x` 和 `y` 都是这个类型的可选类型。例子中此函数返回一个整型，所以 `x` 和 `y` 是可选整型。"
+
+#: LanguageGuide/ErrorHandling.md:640
+msgid ""
+"Using `try?` lets you write concise error handling code\n"
+"when you want to handle all errors in the same way.\n"
+"For example,\n"
+"the following code\n"
+"uses several approaches to fetch data,\n"
+"or returns `nil` if all of the approaches fail."
+msgstr "使用 `try?` 可让你在希望以相同方式处理所有错误时编写简洁的错误处理代码。例如，以下代码使用多种方法获取数据，如果所有方法都失败，则返回 `nil` 。"
+
+#: LanguageGuide/ErrorHandling.md:670
+msgid "### Disabling Error Propagation"
+msgstr "### 禁用错误传递"
+
+#: LanguageGuide/ErrorHandling.md:672
+msgid ""
+"Sometimes you know a throwing function or method\n"
+"won't, in fact, throw an error at runtime.\n"
+"On those occasions,\n"
+"you can write `try!` before the expression to disable error propagation\n"
+"and wrap the call in a runtime assertion that no error will be thrown.\n"
+"If an error actually is thrown, you'll get a runtime error."
+msgstr "有时，你知道一个throwing函数或方法实际上不会在运行时抛出错误。在这种情况下，你可以在表达式之前写入 `try!` 以禁用错误传递，并在运行时断言不会抛出错误的情况下封装调用。如果实际抛出了错误，将会发生运行时错误。"
+
+#: LanguageGuide/ErrorHandling.md:679
+msgid ""
+"For example, the following code uses a `loadImage(atPath:)` function,\n"
+"which loads the image resource at a given path\n"
+"or throws an error if the image can't be loaded.\n"
+"In this case, because the image is shipped with the application,\n"
+"no error will be thrown at runtime,\n"
+"so it's appropriate to disable error propagation."
+msgstr "例如，下面的代码使用了 `loadImage(atPath:)` 函数，该函数从给定的路径加载图片资源，如果无法加载图像则抛出一个错误。在这种情况下，因为图片是和应用绑定的，运行时不会有错误抛出，所以适合禁用错误传递。"
+
+#: LanguageGuide/ErrorHandling.md:702
+msgid "## Specifying the Error Type"
+msgstr "## 指定错误类型"
+
+#: LanguageGuide/ErrorHandling.md:704
+msgid ""
+"All of the examples above use the most common kind of error handling,\n"
+"where the errors that your code throws\n"
+"can be values of any type that conforms to the `Error` protocol.\n"
+"This approach matches the reality that\n"
+"you don't know ahead of time every error that could happen\n"
+"while the code is running,\n"
+"especially when propagating errors thrown somewhere else.\n"
+"It also reflects the fact that errors can change over time.\n"
+"New versions of a library ---\n"
+"including libraries that your dependencies use ---\n"
+"can throw new errors,\n"
+"and the rich complexity of real-world user configurations\n"
+"can expose failure modes that weren't visible during development or testing.\n"
+"The error handling code in the examples above\n"
+"always includes a default case to handle errors\n"
+"that don't have a specific `catch` clause."
+msgstr "上述所有示例都使用了最常见的错误处理方式，即代码抛出的错误可以是符合 `Error` 协议的任何类型的值。这种方法符合实际情况，即你不可能提前知道代码运行时可能发生的所有错误，尤其是在传递其他地方抛出的错误时。它还反映了一个事实，即错误会随着时间的推移而改变。新版本的库，包括你的依赖库使用的库，可能会产生新的错误，而现实世界中用户配置的复杂性可能会暴露出开发或测试过程中不可见的故障模式。上述示例中的错误处理代码始终包含一个默认情况，用于处理没有特定 `catch` 子句的错误。"
+
+#: LanguageGuide/ErrorHandling.md:721
+msgid ""
+"Most Swift code doesn't specify the type for the errors it throws.\n"
+"However,\n"
+"you might limit code to throwing errors of only one specific type\n"
+"in the following special cases:"
+msgstr "大多数 Swift 代码都不会指定所抛出错误的类型。不过，在以下特殊情况下，你可能会限制代码只抛出一种特定类型的错误："
+
+#: LanguageGuide/ErrorHandling.md:726
+msgid ""
+"- When running code on an embedded system\n"
+"  that doesn't support dynamic allocation of memory.\n"
+"  Throwing an instance of `any Error` or another boxed protocol type\n"
+"  requires allocating memory at runtime to store the error.\n"
+"  In contrast,\n"
+"  throwing an error of a specific type\n"
+"  lets Swift avoid heap allocation for errors."
+msgstr "- 在不支持动态分配内存的嵌入式系统上运行代码时。抛出 `any Error` 或其他封装的协议类型(boxed protocol type)的实例需要在运行时分配内存来存储错误。相比之下，抛出特定类型的错误可以让 Swift 避免为错误进行堆分配。"
+
+#: LanguageGuide/ErrorHandling.md:734
+msgid ""
+"- When the errors are an implementation detail of some unit of code,\n"
+"  like a library,\n"
+"  and aren't part of the interface to that code.\n"
+"  Because the errors come from only the library,\n"
+"  and not from other dependencies or the library's clients,\n"
+"  you can make an exhaustive list of all possible failures.\n"
+"  And because these errors are an implementation detail of the library,\n"
+"  they're always handled within that library."
+msgstr "- 当错误是代码单元（如库）的实现细节，而不是代码接口的一部分时。由于错误只来自于库，而不是来自于其他依赖库或库的客户端，因此你可以列出所有可能出现的错误的详尽列表。而且，由于这些错误是库的实现细节，因此可以全部在库内部处理。"
+
+#: LanguageGuide/ErrorHandling.md:743
+msgid ""
+"- In code that only propagates errors described by generic parameters,\n"
+"  like a function that takes a closure argument\n"
+"  and propagates any errors from that closure.\n"
+"  For a comparison between propagating a specific error type\n"
+"  and using `rethrows`,\n"
+"  see <doc:Declarations#Rethrowing-Functions-and-Methods>."
+msgstr "- 在只传递由泛型形参描述的错误的代码中，例如一个接受闭包实参并传递该闭包抛出的任何错误的函数。有关传递特定错误类型与使用 `rethrows` 的比较，请参阅 <doc:Declarations#Rethrowing-Functions-and-Methods>。"
+
+#: LanguageGuide/ErrorHandling.md:750
+msgid ""
+"For example,\n"
+"consider code that summarizes ratings\n"
+"and uses the following error type:"
+msgstr "例如，思考一下如何实现汇总评分并使用以下错误类型的代码："
+
+#: LanguageGuide/ErrorHandling.md:761
+msgid ""
+"To specify that a function throws only `StatisticsError` values as its errors,\n"
+"you write `throws(StatisticsError)` instead of only `throws`\n"
+"when declaring the function.\n"
+"This syntax is also called *typed throws*\n"
+"because you write the error type after `throws` in the declaration.\n"
+"For example,\n"
+"the function below throws `StatisticsError` values as its errors."
+msgstr "要指定函数只抛出 `StatisticsError` 值作为其错误，你可以在声明函数时写入 `throws(StatisticsError)` 而不是 `throws` 。这种语法也被称为 **指定类型抛错(typed throws)**，因为你在声明中的 `throws` 后面指定了错误类型。例如，下面的函数抛出 `StatisticsError` 值作为其错误。"
+
+#: LanguageGuide/ErrorHandling.md:783
+msgid ""
+"In the code above,\n"
+"the `summarize(_:)` function summarizes a list of ratings\n"
+"expressed on a scale of 1 to 3.\n"
+"This function throws an instance of `StatisticsError` if the input isn't valid.\n"
+"Both places in the code above that throw an error\n"
+"omit the type of the error\n"
+"because the function's error type is already defined.\n"
+"You can use the short form, `throw .noRatings`,\n"
+"instead of writing `throw StatisticsError.noRatings`\n"
+"when throwing an error in a function like this."
+msgstr "上面的代码中，`summarize(_:)` 函数汇总了评分从 1 到 3 数量的列表。如果输入无效，该函数将抛出 `StatisticsError` 实例。上面代码中抛出错误的两个地方都省略了错误类型，因为函数已经指定了错误类型。在这样的函数中抛出错误时，你可以使用省略形式 `throw .noRatings` 代替 `throw StatisticsError.noRatings` 。"
+
+#: LanguageGuide/ErrorHandling.md:794
+msgid ""
+"When you write a specific error type at the start of the function,\n"
+"Swift checks that you don't throw any other errors.\n"
+"For example,\n"
+"if you tried to use `VendingMachineError` from examples earlier in this chapter\n"
+"in the `summarize(_:)` function above,\n"
+"that code would produce an error at compile time."
+msgstr "当你在函数开头指定错误类型时，Swift 会检查你是否抛出了其他错误。例如，如果你尝试在 `VendingMachineError` 函数中使用本章前面示例中的 `summarize(_:)` 函数，该代码将在编译时产生错误。"
+
+#: LanguageGuide/ErrorHandling.md:801
+msgid ""
+"You can call a function that uses typed throws\n"
+"from within a regular throwing function:"
+msgstr "你可以在普通的throwing函数中调用使用指定类型抛错的函数："
+
+#: LanguageGuide/ErrorHandling.md:811
+msgid ""
+"The code above doesn't specify an error type for `someThrowingFunction()`,\n"
+"so it throws `any Error`.\n"
+"You could also write the error type explicitly as `throws(any Error)`;\n"
+"the code below is equivalent to the code above:"
+msgstr "上面的代码没有为 `someThrowingFunction()` 指定错误类型，因此它抛出了 `any Error`。你也可以将错误类型写为 `throws(any Error)`; 下面的代码等同于上面的代码："
+
+#: LanguageGuide/ErrorHandling.md:823
+msgid ""
+"In this code,\n"
+"`someThrowingFunction()` propagates any errors that `summarize(_:)` throws.\n"
+"The errors from `summarize(_:)` are always `StatisticsError` values,\n"
+"which is also a valid error for `someThrowingFunction()` to throw."
+msgstr "在此代码中，`someThrowingFunction()` 会传递 `summarize(_:)` 抛出的任何错误。`summarize(_：)` 抛出的错误总是 `StatisticsError` 值，这也是 `someThrowingFunction()` 可抛出的有效错误。"
+
+#: LanguageGuide/ErrorHandling.md:828
+msgid ""
+"Just like you can write a function that never returns\n"
+"with a return type of `Never`,\n"
+"you can write a function that never throws with `throws(Never)`:"
+msgstr "就像你可以使用 `Never` 的返回类型编写一个永不返回的函数一样，你也可以使用 `throws(Never)` 编写一个永不抛出错误的函数："
+
+#: LanguageGuide/ErrorHandling.md:837
+msgid ""
+"This function can't throw because\n"
+"it's impossible to create a value of type `Never` to throw."
+msgstr "这个函数不能抛出错误，因为不可能创建一个 `Never` 类型的值来抛出。"
+
+#: LanguageGuide/ErrorHandling.md:840
+msgid ""
+"In addition to specifying a function's error type,\n"
+"you can also write a specific error type for a `do`-`catch` statement.\n"
+"For example:"
+msgstr "除了指定函数的错误类型外，你还可以为 `do`-`catch` 语句编写特定的错误类型子句。例如："
+
+#: LanguageGuide/ErrorHandling.md:859
+msgid ""
+"In this code,\n"
+"writing `do throws(StatisticsError)` indicates that\n"
+"the `do`-`catch` statement throws `StatisticsError` values as its errors.\n"
+"Like other `do`-`catch` statements,\n"
+"the `catch` clause can either handle every possible error\n"
+"or propagate unhandled errors for some surrounding scope to handle.\n"
+"This code handles all of the errors,\n"
+"using a `switch` statement with one case for each enumeration value.\n"
+"Like other `catch` clauses that don't have a pattern,\n"
+"the clause matches any error\n"
+"and binds the error to a local constant named `error`.\n"
+"Because the `do`-`catch` statement throws `StatisticsError` values,\n"
+"`error` is a value of type `StatisticsError`."
+msgstr "在此代码中，写入 `do throws(StatisticsError)` 表明 `do`-`catch` 语句抛出 `StatisticsError` 值作为其错误。与其他 `do`-`catch` 语句一样，`catch` 子句可以处理所有可能的错误，也可以传递未处理的错误让周围的作用域处理。此代码使用 `switch` 语句处理所有错误，每个枚举值有一个分支(case)。与其他没有模式的 `catch` 子句一样，该子句匹配任何错误并将错误绑定到名为 `error` 的局部常量。`do`-`catch` 语句会抛出 `StatisticsError` 值，所以 `error` 是 `StatisticsError` 类型的值。"
+
+#: LanguageGuide/ErrorHandling.md:873
+msgid ""
+"The `catch` clause above uses a `switch` statement\n"
+"to match and handle each possible error.\n"
+"If you tried to add a new case to `StatisticsError`\n"
+"without updating the error-handling code,\n"
+"Swift would give you an error\n"
+"because the `switch` statement wouldn't be exhaustive anymore.\n"
+"For a library that catches all of its own errors,\n"
+"you could use this approach to ensure any new errors\n"
+"get corresponding new code to handle them."
+msgstr "上述 `catch` 子句使用 `switch` 语句来匹配和处理每个可能的错误。如果你尝试在不更新错误处理代码的情况下为 `StatisticsError` 添加新的分支(case)，Swift 将提示你错误，因为 `switch` 语句不再穷尽所有分支。对于捕获自身所有错误的库，你可以使用这种方法来确保任何新错误都有相应的新代码来处理。"
+
+#: LanguageGuide/ErrorHandling.md:883
+msgid ""
+"If a function or `do` block throws errors of only a single type,\n"
+"Swift infers that this code is using typed throws.\n"
+"Using this shorter syntax,\n"
+"you could write the `do`-`catch` example above as follows:"
+msgstr "如果函数或 `do` 闭包只抛出单一类型的错误，Swift 会推断该代码使用了指定类型抛错。使用这种更短的语法，你可以将上述 `do`-`catch` 示例编写如下："
+
+#: LanguageGuide/ErrorHandling.md:903
+msgid ""
+"Even though the `do`-`catch` block above\n"
+"doesn't specify what type of error it throws,\n"
+"Swift infers that it throws `StatisticsError`.\n"
+"You can explicitly write `throws(any Error)`\n"
+"to avoid letting Swift infer typed throws."
+msgstr "尽管上面的 `do`-`catch` 块没有指定它抛出的错误类型，Swift 仍会推断它抛出 `StatisticsError` 。你可以显式地编写 `throws(any Error)` 以避免让 Swift 推断出指定类型抛错。"
+
+#: LanguageGuide/ErrorHandling.md:909
+msgid "## Specifying Cleanup Actions"
+msgstr "## 指定清理操作"
+
+#: LanguageGuide/ErrorHandling.md:911
+msgid ""
+"You use a `defer` statement to execute a set of statements\n"
+"just before code execution leaves the current block of code.\n"
+"This statement lets you do any necessary cleanup\n"
+"that should be performed regardless\n"
+"of *how* execution leaves the current block of code ---\n"
+"whether it leaves because an error was thrown\n"
+"or because of a statement such as `return` or `break`.\n"
+"For example, you can use a `defer` statement\n"
+"to ensure that file descriptors are closed\n"
+"and manually allocated memory is freed."
+msgstr "你可以使用 `defer` 语句在代码执行离开当前代码块之前执行一组语句。无论执行*以何种方式*离开当前代码块 —— 是由于抛出错误，还是由于 `return` 或 `break` 等语句 —— 该语句都可以让你执行任何必要的清理工作。例如，你可以使用 `defer` 语句来确保关闭文件描述符，以及释放手动分配的内存。"
+
+#: LanguageGuide/ErrorHandling.md:922
+msgid ""
+"A `defer` statement defers execution until the current scope is exited.\n"
+"This statement consists of the `defer` keyword and the statements to be executed later.\n"
+"The deferred statements may not contain any code\n"
+"that would transfer control out of the statements,\n"
+"such as a `break` or a `return` statement,\n"
+"or by throwing an error.\n"
+"Deferred actions are executed in the reverse of\n"
+"the order that they're written in your source code.\n"
+"That is, the code in the first `defer` statement executes last,\n"
+"the code in the second `defer` statement executes second to last,\n"
+"and so on.\n"
+"The last `defer` statement in source code order executes first."
+msgstr "`defer` 语句将代码的执行延迟到当前的作用域退出之前。该语句由 `defer` 关键字和要被延迟执行的语句组成。延迟执行的语句不能包含任何控制转移语句，例如 `break`、`return` 语句，或是抛出一个错误。延迟执行的操作会按照它们声明的顺序从后往前执行——也就是说，第一条 `defer` 语句中的代码最后才执行，第二条 `defer` 语句中的代码倒数第二个执行，以此类推。最后一条语句会第一个执行。"
+
+#: LanguageGuide/ErrorHandling.md:976
+msgid ""
+"The above example uses a `defer` statement\n"
+"to ensure that the `open(_:)` function\n"
+"has a corresponding call to `close(_:)`."
+msgstr "上面的示例使用 `defer` 语句确保 `open(_:)` 函数有相应的 `close(_:)` 调用。"
+
+#: LanguageGuide/ErrorHandling.md:980
+msgid ""
+"You can use a `defer` statement\n"
+"even when no error handling code is involved.\n"
+"For more information,\n"
+"see <doc:ControlFlow#Deferred-Actions>."
+msgstr "即使不涉及错误处理代码，你也可以使用 `defer` 语句。有关详细信息，请参阅 <doc:ControlFlow#延迟执行的操作Deferred-Actions>。"

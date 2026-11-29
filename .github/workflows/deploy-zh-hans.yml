@@ -1,0 +1,35 @@
+name: Deploy bilingual book to Cloudflare
+
+on:
+  push:
+    branches: [zh-Hans-bilingual]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-zh-hans
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check translations
+        run: python3 translations/tspl_i18n.py check
+
+      - name: Build site
+        run: site/build.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npm ci
+          npx cf deploy --message "${GITHUB_SHA::7}"

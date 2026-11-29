@@ -1,0 +1,1132 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ReferenceManual/Statements.md:1
+msgid "# Statements"
+msgstr "# 语句"
+
+#: ReferenceManual/Statements.md:3
+msgid "Group expressions and control the flow of execution."
+msgstr "对表达式进行分组，并控制执行流程。"
+
+#: ReferenceManual/Statements.md:5
+msgid ""
+"In Swift, there are three kinds of statements: simple statements, compiler control statements,\n"
+"and control flow statements.\n"
+"Simple statements are the most common and consist of either an expression or a declaration.\n"
+"Compiler control statements allow the program to change aspects of the compiler's behavior\n"
+"and include a conditional compilation block and a line control statement."
+msgstr "在 Swift 中，有三种类型的语句：简单语句、编译器控制语句和控制流语句。简单语句是最常见的，用于构造表达式或者声明。编译器控制语句允许程序改变编译器的行为，包含编译配置语句和行控制语句。"
+
+#: ReferenceManual/Statements.md:11
+msgid ""
+"Control flow statements are used to control the flow of execution in a program.\n"
+"There are several types of control flow statements in Swift, including\n"
+"loop statements, branch statements, and control transfer statements.\n"
+"Loop statements allow a block of code to be executed repeatedly,\n"
+"branch statements allow a certain block of code to be executed\n"
+"only when certain conditions are met,\n"
+"and control transfer statements provide a way to alter the order in which code is executed.\n"
+"In addition, Swift provides a `do` statement to introduce scope,\n"
+"and catch and handle errors,\n"
+"and a `defer` statement for running cleanup actions just before the current scope exits."
+msgstr "控制流语句则用于控制程序执行的流程，Swift 中有多种类型的控制流语句：循环语句、分支语句和控制转移语句。循环语句用于重复执行代码块；分支语句用于执行满足特定条件的代码块；控制转移语句则用于改变代码的执行顺序。另外，Swift 提供了 `do` 语句，用于构建局部作用域，还用于错误的捕获和处理；还提供了 `defer` 语句，用于退出当前作用域之前执行清理操作。"
+
+#: ReferenceManual/Statements.md:22
+msgid ""
+"A semicolon (`;`) can optionally appear after any statement\n"
+"and is used to separate multiple statements if they appear on the same line."
+msgstr "是否将分号（`;`）添加到语句的末尾是可选的。但若要在同一行内写多条独立语句，则必须使用分号。"
+
+#: ReferenceManual/Statements.md:49
+msgid "## Loop Statements"
+msgstr "## 循环语句"
+
+#: ReferenceManual/Statements.md:51
+msgid ""
+"Loop statements allow a block of code to be executed repeatedly,\n"
+"depending on the conditions specified in the loop.\n"
+"Swift has three loop statements:\n"
+"a `for`-`in` statement,\n"
+"a `while` statement,\n"
+"and a `repeat`-`while` statement."
+msgstr "循环语句会根据循环中指定的条件来重复执行代码块。Swift 提供三种循环语句：`for`-`in` 语句、`while` 语句和 `repeat`-`while` 语句。"
+
+#: ReferenceManual/Statements.md:58
+msgid ""
+"Control flow in a loop statement can be changed by a `break` statement\n"
+"and a `continue` statement and is discussed in <doc:Statements#Break-Statement> and\n"
+"<doc:Statements#Continue-Statement> below."
+msgstr "通过 `break` 语句和 `continue` 语句可以改变循环语句的控制流。有关这两条语句，请参阅下文的 <doc:Statements#Break-Statement> 和 <doc:Statements#Continue-Statement>。"
+
+#: ReferenceManual/Statements.md:68
+msgid "### For-In Statement"
+msgstr "### For-In 语句"
+
+#: ReferenceManual/Statements.md:70
+msgid ""
+"A `for`-`in` statement allows a block of code to be executed\n"
+"once for each item in a collection (or any type)\n"
+"that conforms to the\n"
+"[`Sequence`](https://developer.apple.com/documentation/swift/sequence) protocol."
+msgstr "`for`-`in` 语句会为集合（或遵循 [`Sequence`](https://developer.apple.com/documentation/swift/sequence) 协议的任意类型）中的每一项执行一次代码块。"
+
+#: ReferenceManual/Statements.md:75
+msgid "A `for`-`in` statement has the following form:"
+msgstr "`for`-`in` 语句的形式如下："
+
+#: ReferenceManual/Statements.md:83
+msgid ""
+"The `makeIterator()` method is called on the *collection* expression\n"
+"to obtain a value of an iterator type --- that is,\n"
+"a type that conforms to the\n"
+"[`IteratorProtocol`](https://developer.apple.com/documentation/swift/iteratorprotocol) protocol.\n"
+"The program begins executing a loop\n"
+"by calling the `next()` method on the iterator.\n"
+"If the value returned isn't `nil`,\n"
+"it's assigned to the *item* pattern,\n"
+"the program executes the *statements*,\n"
+"and then continues execution at the beginning of the loop.\n"
+"Otherwise, the program doesn't perform assignment or execute the *statements*,\n"
+"and it's finished executing the `for`-`in` statement."
+msgstr "程序会对*集合*表达式调用 `makeIterator()` 方法来获取一个迭代器类型的值——也就是一个遵循 [`IteratorProtocol`](https://developer.apple.com/documentation/swift/iteratorprotocol) 协议的类型。接下来循环开始，程序调用该迭代器的 `next()` 方法。如果其返回值不是 `nil`，它将会被赋给*项*模式，然后程序执行*语句*，执行完毕后回到循环开始处继续执行；否则，程序既不会赋值也不会执行*语句*，`for`-`in` 语句至此执行完毕。"
+
+#: ReferenceManual/Statements.md:100
+msgid "### While Statement"
+msgstr "### While 语句"
+
+#: ReferenceManual/Statements.md:102
+msgid ""
+"A `while` statement allows a block of code to be executed repeatedly,\n"
+"as long as a condition remains true."
+msgstr "只要循环条件为真，`while` 语句就会重复执行代码块。"
+
+#: ReferenceManual/Statements.md:105
+msgid "A `while` statement has the following form:"
+msgstr "`while` 语句的形式如下："
+
+#: ReferenceManual/Statements.md:113
+msgid "A `while` statement is executed as follows:"
+msgstr " `while` 语句的执行流程如下："
+
+#: ReferenceManual/Statements.md:115
+msgid "1. The *condition* is evaluated."
+msgstr "1. *条件* 判断"
+
+#: ReferenceManual/Statements.md:117
+msgid ""
+"   If `true`, execution continues to step 2.\n"
+"   If `false`, the program is finished executing the `while` statement.\n"
+"2. The program executes the *statements*, and execution returns to step 1."
+msgstr ""
+"   如果为 `true`， 程序执行到第 2 步；\n"
+"   如果为 `false`， 程序将结束执行 `while` 语句。\n"
+"2. 执行循环体中的语句，然后回到第 1 步"
+
+#: ReferenceManual/Statements.md:121
+msgid ""
+"Because the value of the *condition* is evaluated before the *statements* are executed,\n"
+"the *statements* in a `while` statement can be executed zero or more times."
+msgstr "由于会在执行*语句*前对*条件*求值，因此 `while` 语句中的*语句*可能会被执行零次或多次。"
+
+#: ReferenceManual/Statements.md:124
+msgid ""
+"The value of the *condition*\n"
+"must be of type `Bool` or a type bridged to `Bool`.\n"
+"The condition can also be an optional binding declaration,\n"
+"as discussed in <doc:TheBasics#Optional-Binding>."
+msgstr "*条件*的值必须是 `Bool` 类型或者桥接到 `Bool` 的类型。条件也可以是可选绑定声明，请参阅 <doc:TheBasics#Optional-Binding>。"
+
+#: ReferenceManual/Statements.md:139
+msgid "### Repeat-While Statement"
+msgstr "### Repeat-While 语句"
+
+#: ReferenceManual/Statements.md:141
+msgid ""
+"A `repeat`-`while` statement allows a block of code to be executed one or more times,\n"
+"as long as a condition remains true."
+msgstr "`repeat`-`while` 语句允许代码块执行一次或多次，只要条件保持为真，就会继续重复执行。"
+
+#: ReferenceManual/Statements.md:144
+msgid "A `repeat`-`while` statement has the following form:"
+msgstr "`repeat`-`while` 语句的形式如下："
+
+#: ReferenceManual/Statements.md:152
+msgid "A `repeat`-`while` statement is executed as follows:"
+msgstr "`repeat`-`while`语句的执行流程如下："
+
+#: ReferenceManual/Statements.md:154
+msgid ""
+"1. The program executes the *statements*,\n"
+"   and execution continues to step 2.\n"
+"2. The *condition* is evaluated."
+msgstr ""
+"1. 执行循环体中的语句，然后转到第 2 步。\n"
+"2. 判断 *条件* 的值："
+
+#: ReferenceManual/Statements.md:158
+msgid ""
+"   If `true`, execution returns to step 1.\n"
+"   If `false`, the program is finished executing the `repeat`-`while` statement."
+msgstr ""
+"   如果为 `true`，重复第 1 步；\n"
+"   如果为 `false`，程序会结束执行 `repeat`-`while` 语句。"
+
+#: ReferenceManual/Statements.md:161
+msgid ""
+"Because the value of the *condition* is evaluated after the *statements* are executed,\n"
+"the *statements* in a `repeat`-`while` statement are executed at least once."
+msgstr "由于*条件*的值是在*语句*执行后才进行求值，因此 `repeat`-`while` 语句中的*语句*至少会被执行一次。"
+
+#: ReferenceManual/Statements.md:164
+msgid ""
+"The value of the *condition*\n"
+"must be of type `Bool` or a type bridged to `Bool`."
+msgstr "*条件*的值必须是 `Bool` 类型或者桥接到 `Bool` 的类型。"
+
+#: ReferenceManual/Statements.md:171
+msgid "## Branch Statements"
+msgstr "## 分支语句"
+
+#: ReferenceManual/Statements.md:173
+msgid ""
+"Branch statements allow the program to execute certain parts of code\n"
+"depending on the value of one or more conditions.\n"
+"The values of the conditions specified in a branch statement\n"
+"control how the program branches and, therefore, what block of code is executed.\n"
+"Swift has three branch statements:\n"
+"an `if` statement, a `guard` statement, and a `switch` statement."
+msgstr "分支语句会根据一个或者多个条件来执行指定部分的代码。分支语句中的条件将会决定程序如何分支以及执行哪部分代码。Swift 提供三种类型的分支语句：`if` 语句、 `guard` 语句和 `switch` 语句。"
+
+#: ReferenceManual/Statements.md:180
+msgid ""
+"Control flow in an `if` statement or a `switch` statement can be changed by a `break` statement\n"
+"and is discussed in <doc:Statements#Break-Statement> below."
+msgstr "`if` 语句和 `switch` 语句中的控制流可以用 `break` 语句改变，关于`break`的用法，请参阅 <doc:Statements#Break-语句> 。"
+
+#: ReferenceManual/Statements.md:189
+msgid "### If Statement"
+msgstr "### If 语句"
+
+#: ReferenceManual/Statements.md:191
+msgid ""
+"An `if` statement is used for executing code\n"
+"based on the evaluation of one or more conditions."
+msgstr "`if` 语句会根据一个或多个条件来决定执行哪一块代码。"
+
+#: ReferenceManual/Statements.md:194
+msgid ""
+"There are two basic forms of an `if` statement.\n"
+"In each form, the opening and closing braces are required."
+msgstr "`if` 语句有两种基本形式，无论哪种形式，都必须有花括号。"
+
+#: ReferenceManual/Statements.md:197
+msgid ""
+"The first form allows code to be executed only when a condition is true\n"
+"and has the following form:"
+msgstr "第一种形式是当且仅当条件为真时执行代码，形式如下："
+
+#: ReferenceManual/Statements.md:206
+msgid ""
+"The second form of an `if` statement provides an additional *else clause*\n"
+"(introduced by the `else` keyword)\n"
+"and is used for executing one part of code when the condition is true\n"
+"and another part of code when the same condition is false.\n"
+"When a single else clause is present, an `if` statement has the following form:"
+msgstr "第二种形式是在第一种形式的基础上添加 `else` 语句（通过引入 `else` 关键字），并且用于：当条件为真时执行一部分代码，当这同一个条件为假的时候执行另一部分代码。当只有一个 `else` 语句时，`if` 语句具有以下的形式："
+
+#: ReferenceManual/Statements.md:220
+msgid ""
+"The else clause of an `if` statement can contain another `if` statement\n"
+"to test more than one condition.\n"
+"An `if` statement chained together in this way has the following form:"
+msgstr "`if` 语句的 `else` 语句也可包含另一个 `if` 语句，从而形成一条链来测试更多的条件，像下面这样："
+
+#: ReferenceManual/Statements.md:234
+msgid ""
+"The value of any condition in an `if` statement\n"
+"must be of type `Bool` or a type bridged to `Bool`.\n"
+"The condition can also be an optional binding declaration,\n"
+"as discussed in <doc:TheBasics#Optional-Binding>."
+msgstr "`if` 语句中任何条件的值都必须是 `Bool` 类型或者桥接到 `Bool` 的类型。条件也可以是可选绑定声明，请参阅 <doc:TheBasics#Optional-Binding>。"
+
+#: ReferenceManual/Statements.md:244
+msgid "### Guard Statement"
+msgstr "### Guard 语句"
+
+#: ReferenceManual/Statements.md:246
+msgid ""
+"A `guard` statement is used to transfer program control out of a scope\n"
+"if one or more conditions aren't met."
+msgstr "如果一个或者多个条件不成立，可用 `guard` 语句来退出当前作用域。"
+
+#: ReferenceManual/Statements.md:249
+msgid "A `guard` statement has the following form:"
+msgstr "`guard` 语句的格式如下："
+
+#: ReferenceManual/Statements.md:257
+msgid ""
+"The value of any condition in a `guard` statement\n"
+"must be of type `Bool` or a type bridged to `Bool`.\n"
+"The condition can also be an optional binding declaration,\n"
+"as discussed in <doc:TheBasics#Optional-Binding>."
+msgstr "`guard` 语句中任何条件的值都必须是 `Bool` 类型或者桥接到 `Bool` 的类型。条件也可以是可选绑定声明，请参阅 <doc:TheBasics#Optional-Binding>。"
+
+#: ReferenceManual/Statements.md:262
+msgid ""
+"Any constants or variables assigned a value\n"
+"from an optional binding declaration in a `guard` statement condition\n"
+"can be used for the rest of the guard statement's enclosing scope."
+msgstr "在 `guard` 语句中进行可选绑定的任何常量或者变量，其可用范围从声明开始直到作用域结束。"
+
+#: ReferenceManual/Statements.md:266
+msgid ""
+"The `else` clause of a `guard` statement is required,\n"
+"and must either call a function with the `Never` return type\n"
+"or transfer program control outside the guard statement's enclosing scope\n"
+"using one of the following statements:"
+msgstr "`guard` 语句必须有 `else` 子句，而且必须在该子句中调用返回类型是 `Never` 的函数，或者使用下面的语句退出当前作用域："
+
+#: ReferenceManual/Statements.md:276
+msgid ""
+"Control transfer statements are discussed in <doc:Statements#Control-Transfer-Statements> below.\n"
+"For more information on functions with the `Never` return type,\n"
+"see <doc:Declarations#Functions-that-Never-Return>."
+msgstr "关于控制转移语句，请参阅 <doc:Statements#控制转移语句> 。关于返回类型是 `Never` 的函数，请参阅<doc:Declarations#永远不返回的函数>。"
+
+#: ReferenceManual/Statements.md:284
+msgid "### Switch Statement"
+msgstr "### Switch 语句"
+
+#: ReferenceManual/Statements.md:286
+msgid ""
+"A `switch` statement allows certain blocks of code to be executed\n"
+"depending on the value of a control expression."
+msgstr "`switch` 语句会根据控制表达式的值来决定执行哪部分代码。"
+
+#: ReferenceManual/Statements.md:289
+msgid "A `switch` statement has the following form:"
+msgstr "`switch` 语句的形式如下："
+
+#: ReferenceManual/Statements.md:305
+msgid ""
+"The *control expression* of the `switch` statement is evaluated\n"
+"and then compared with the patterns specified in each case.\n"
+"If a match is found,\n"
+"the program executes the *statements* listed within the scope of that case.\n"
+"The scope of each case can't be empty.\n"
+"As a result, you must include at least one statement\n"
+"following the colon (`:`) of each case label. Use a single `break` statement\n"
+"if you don't intend to execute any code in the body of a matched case."
+msgstr "`switch` 语句会先计算 *控制表达式* 的值，然后与每一个 `case` 的模式进行匹配。如果匹配成功，程序将会执行对应的 `case` 中的语句。另外，每一个 `case` 的作用域都不能为空，也就是说在每一个 `case` 的冒号（`:`）后面必须至少有一条语句。如果你不想在匹配到的 `case` 中执行代码，只需在该 `case` 中写一条 `break` 语句即可。"
+
+#: ReferenceManual/Statements.md:314
+msgid ""
+"The values of expressions your code can branch on are very flexible. For example,\n"
+"in addition to the values of scalar types, such as integers and characters,\n"
+"your code can branch on the values of any type, including floating-point numbers, strings,\n"
+"tuples, instances of custom classes, and optionals.\n"
+"The value of the *control expression* can even be matched to the value of a case in an enumeration\n"
+"and checked for inclusion in a specified range of values.\n"
+"For examples of how to use these various types of values in `switch` statements,\n"
+"see <doc:ControlFlow#Switch> in <doc:ControlFlow>."
+msgstr "可以用作控制表达式的值是十分灵活的。除了标量类型外，如 `Int`、`Character`，你可以使用任何类型的值，包括浮点数、字符串、元组、自定义类型的实例和可选类型。控制表达式的值还可以用来匹配枚举类型中的成员值或是检查该值是否包含在指定的 `Range` 中。关于如何在 `switch` 语句中使用这些类型，请参阅 <doc:ControlFlow#Switch语句> 中的 <doc:ControlFlow>。"
+
+#: ReferenceManual/Statements.md:323
+msgid ""
+"A `switch` case can optionally contain a `where` clause after each pattern.\n"
+"A *where clause* is introduced by the `where` keyword followed by an expression,\n"
+"and is used to provide an additional condition\n"
+"before a pattern in a case is considered matched to the *control expression*.\n"
+"If a `where` clause is present, the *statements* within the relevant case\n"
+"are executed only if the value of the *control expression*\n"
+"matches one of the patterns of the case and the expression of the `where` clause evaluates to `true`.\n"
+"For example, a *control expression* matches the case in the example below\n"
+"only if it's a tuple that contains two elements of the same value, such as `(1, 1)`."
+msgstr "`switch` 的 case 可以在每个模式后面包含一个可选的 `where` 子句。*where 子句*由 `where` 关键字紧跟一个表达式组成，用于在认为某个 case 中的模式与*控制表达式*匹配之前提供额外的条件。如果存在 `where` 子句，那么只有当*控制表达式*的值与该 case 的某个模式匹配，并且 `where` 子句的表达式求值为 `true` 时，该 case 中的*语句*才会被执行。例如，在下面的例子中，只有当*控制表达式*是包含两个相等元素的元组（例如 `(1, 1)`）时，才会匹配这个 case。"
+
+#: ReferenceManual/Statements.md:349
+msgid ""
+"As the above example shows, patterns in a case can also bind constants\n"
+"using the `let` keyword (they can also bind variables using the `var` keyword).\n"
+"These constants (or variables) can then be referenced in a corresponding `where` clause\n"
+"and throughout the rest of the code within the scope of the case.\n"
+"If the case contains multiple patterns that match the control expression,\n"
+"all of the patterns must contain the same constant or variable bindings,\n"
+"and each bound variable or constant must have the same type\n"
+"in all of the case's patterns."
+msgstr "如上例所示， `case` 中的模式也可以使用 `let` 关键字绑定常量（也可以使用 `var` 关键字绑定变量）。这些常量（或变量）随后可以在相应的 `where` 子句中引用，并在 `case` 范围内的代码中使用。如果 `case` 包含多个匹配控制表达式的模式，则所有模式必须包含相同的常量或变量绑定，并且每个绑定的变量或常量在该 `case` 的所有模式中必须具有相同的类型。"
+
+#: ReferenceManual/Statements.md:363
+msgid ""
+"A `switch` statement can also include a default case, introduced by the `default` keyword.\n"
+"The code within a default case is executed only if no other cases match the control expression.\n"
+"A `switch` statement can include only one default case,\n"
+"which must appear at the end of the `switch` statement."
+msgstr "`switch` 语句也可以包含默认分支，使用 `default` 关键字表示。只有所有 `case` 都无法匹配控制表达式时，默认分支中的代码才会被执行。一个 `switch` 语句只能有一个默认分支，而且必须在 `switch` 语句的最后面。"
+
+#: ReferenceManual/Statements.md:368
+msgid ""
+"Although the actual execution order of pattern-matching operations,\n"
+"and in particular the evaluation order of patterns in cases, is unspecified,\n"
+"pattern matching in a `switch` statement behaves\n"
+"as if the evaluation is performed in source order --- that is,\n"
+"the order in which they appear in source code.\n"
+"As a result, if multiple cases contain patterns that evaluate to the same value,\n"
+"and thus can match the value of the control expression,\n"
+"the program executes only the code within the first matching case in source order."
+msgstr "尽管模式匹配操作的实际执行顺序，特别是 case 中模式的求值顺序是未指定的，但 `switch` 语句中模式匹配的行为就好像是按照源码顺序进行求值的——即它们在源代码中出现的顺序。因此，如果多个 case 包含求值为相同值的模式，从而都可以匹配控制表达式的值，程序只会执行源代码顺序中第一个匹配的 case 中的代码。"
+
+#: ReferenceManual/Statements.md:405
+msgid "#### Switch Statements Must Be Exhaustive"
+msgstr "#### Switch 语句必须是详尽的"
+
+#: ReferenceManual/Statements.md:407
+msgid ""
+"In Swift,\n"
+"every possible value of the control expression’s type\n"
+"must match the value of at least one pattern of a case.\n"
+"When this simply isn’t feasible\n"
+"(for example, when the control expression’s type is `Int`),\n"
+"you can include a default case to satisfy the requirement."
+msgstr "在 Swift 中，`switch` 语句中控制表达式的每一个可能的值都必须至少有一个 `case` 与之对应。在某些无法面面俱到的情况下（例如，表达式的类型是 `Int`），你可以使用 `default` 分支满足该要求。"
+
+#: ReferenceManual/Statements.md:414
+msgid "#### Switching Over Future Enumeration Cases"
+msgstr "#### 对未来枚举的`case`进行`switch`"
+
+#: ReferenceManual/Statements.md:416
+msgid ""
+"A *nonfrozen enumeration* is a special kind of enumeration\n"
+"that may gain new enumeration cases in the future ---\n"
+"even after you compile and ship an app.\n"
+"Switching over a nonfrozen enumeration requires extra consideration.\n"
+"When a library's authors mark an enumeration as nonfrozen,\n"
+"they reserve the right to add new enumeration cases,\n"
+"and any code that interacts with that enumeration\n"
+"*must* be able to handle those future cases without being recompiled.\n"
+"Code that's compiled in library evolution mode,\n"
+"code in the Swift standard library,\n"
+"Swift overlays for Apple frameworks,\n"
+"and C and Objective-C code can declare nonfrozen enumerations.\n"
+"For information about frozen and nonfrozen enumerations,\n"
+"see <doc:Attributes#frozen>."
+msgstr "*非冻结枚举(`nonfrozen enumeration`)* 是一种特殊的枚举类型，它可能在未来会增加新的枚举 case，即使这时候你已经编译并且发布了你的应用，所以在 switch 非冻结枚举前需要深思熟虑。当一个库的作者们把一个枚举标记为非冻结的，这意味着他们保留了增加新的枚举 case 的权利，并且任何和这个枚举交互的代码都必须在无需重新编译的条件下能够处理那些未来可能新加入的 case 。只有演进模式的库代码、标准库代码、用 Swift 实现的 Apple 框架、C 以及 Objective-C 代码才能够声明非冻结枚举。更多关于冻结和非冻结枚举的内容，请参阅 <doc:Attributes#frozen>."
+
+#: ReferenceManual/Statements.md:431
+msgid ""
+"When switching over a nonfrozen enumeration value,\n"
+"you always need to include a default case,\n"
+"even if every case of the enumeration already has a corresponding switch case.\n"
+"You can apply the `@unknown` attribute to the default case,\n"
+"which indicates that the default case should match only enumeration cases\n"
+"that are added in the future.\n"
+"Swift produces a warning\n"
+"if the default case matches\n"
+"any enumeration case that's known at compile time.\n"
+"This future warning informs you that the library author\n"
+"added a new case to the enumeration\n"
+"that doesn't have a corresponding switch case."
+msgstr "当你对非冻结枚举进行 switch 时，你总是需要有一个`default case`，即使每种枚举类型都已经有对应的 `case` 了。你可以在 `default` 前标注 `@unknown`，意思是这个 `case` 应该只匹配未来加入的枚举 `case`。如果你的 `default case` 中匹配了任何在编译时就能确定的枚举 `case`，Swift 会抛出一个警告。这可以很好地提醒你库的作者已经新增了一种 `case`，并且你还没有去处理。"
+
+#: ReferenceManual/Statements.md:444
+msgid ""
+"The following example switches over all three existing cases of\n"
+"the Swift standard library's [`Mirror.AncestorRepresentation`](https://developer.apple.com/documentation/swift/mirror/ancestorrepresentation)\n"
+"enumeration.\n"
+"If you add additional cases in the future,\n"
+"the compiler generates a warning to indicate\n"
+"that you need to update the switch statement\n"
+"to take the new cases into account."
+msgstr "以下就是一个例子，我们对标准库的 [`Mirror.AncestorRepresentation`](https://developer.apple.com/documentation/swift/mirror/ancestorrepresentation) 进行 switch 操作，每当有新的 case 加入，我们会得到一个警告，提示我们要去处理它。"
+
+#: ReferenceManual/Statements.md:486
+msgid "#### Execution Does Not Fall Through Cases Implicitly"
+msgstr "#### 不存在隐式落入"
+
+#: ReferenceManual/Statements.md:488
+msgid ""
+"After the code within a matched case has finished executing,\n"
+"the program exits from the `switch` statement.\n"
+"Program execution doesn't continue or \"fall through\" to the next case or default case.\n"
+"That said, if you want execution to continue from one case to the next,\n"
+"explicitly include a `fallthrough` statement,\n"
+"which simply consists of the `fallthrough` keyword,\n"
+"in the case from which you want execution to continue.\n"
+"For more information about the `fallthrough` statement,\n"
+"see <doc:Statements#Fallthrough-Statement> below."
+msgstr "当匹配到的 case 中的代码执行完毕后，程序会退出 `switch` 语句，而不会继续执行或“贯穿”到下一个 case 或 default case。不过，如果你想让执行从一个 case 继续到下一个 case，需要在想要继续执行的 case 中显式地加上 `fallthrough` 语句，它仅由 `fallthrough` 关键字组成。关于 `fallthrough` 语句的更多信息，请参阅下文的 <doc:Statements#Fallthrough-Statement>。"
+
+#: ReferenceManual/Statements.md:525
+msgid "## Labeled Statement"
+msgstr "## 带标签的语句"
+
+#: ReferenceManual/Statements.md:527
+msgid ""
+"You can prefix a loop statement, an `if` statement, a `switch` statement,\n"
+"or a `do` statement with a *statement label*,\n"
+"which consists of the name of the label followed immediately by a colon (:).\n"
+"Use statement labels with `break` and `continue` statements to be explicit\n"
+"about how you want to change control flow in a loop statement or a `switch` statement,\n"
+"as discussed in <doc:Statements#Break-Statement> and\n"
+"<doc:Statements#Continue-Statement> below."
+msgstr "你可以在循环语句、`if` 语句、`switch` 语句或 `do` 语句前加上*语句标签*，它由标签名称紧跟一个冒号（:）组成。将语句标签与 `break` 和 `continue` 语句配合使用，可以明确你希望如何改变循环语句或 `switch` 语句中的控制流，请参阅下文的 <doc:Statements#Break-Statement> 和 <doc:Statements#Continue-Statement>。"
+
+#: ReferenceManual/Statements.md:535
+msgid ""
+"The scope of a labeled statement is the entire statement following the statement label.\n"
+"You can nest labeled statements, but the name of each statement label must be unique."
+msgstr "标签的作用域在该标签所标记的语句内。可以嵌套使用带标签的语句，但标签名称必须是唯一的。"
+
+#: ReferenceManual/Statements.md:538
+msgid ""
+"For more information and to see examples\n"
+"of how to use statement labels,\n"
+"see <doc:ControlFlow#Labeled-Statements> in <doc:ControlFlow>."
+msgstr "关于使用带标签的语句的例子，请参阅 <doc:ControlFlow> 中的 <doc:ControlFlow#带标签的语句> 。"
+
+#: ReferenceManual/Statements.md:568
+msgid "## Control Transfer Statements"
+msgstr "## 控制转移语句"
+
+#: ReferenceManual/Statements.md:570
+msgid ""
+"Control transfer statements can change the order in which code in your program is executed\n"
+"by unconditionally transferring program control from one piece of code to another.\n"
+"Swift has five control transfer statements: a `break` statement, a `continue` statement,\n"
+"a `fallthrough` statement, a `return` statement, and a `throw` statement."
+msgstr "控制转移语句能够无条件地把控制权从一片代码转移到另一片代码，从而改变代码执行的顺序。Swift 提供五种类型的控制转移语句：`break`语句、`continue` 语句、`fallthrough` 语句、`return` 语句和 `throw` 语句。"
+
+#: ReferenceManual/Statements.md:583
+msgid "### Break Statement"
+msgstr "### Break 语句"
+
+#: ReferenceManual/Statements.md:585
+msgid ""
+"A `break` statement ends program execution of a loop,\n"
+"an `if` statement, or a `switch` statement.\n"
+"A `break` statement can consist of only the `break` keyword,\n"
+"or it can consist of the `break` keyword followed by the name of a statement label,\n"
+"as shown below."
+msgstr "`break` 语句用于终止循环语句、`if` 语句或 `switch` 语句的执行。使用 `break` 语句时，可以只写 `break` 这个关键词，也可以在 `break` 后面跟上标签名，如下："
+
+#: ReferenceManual/Statements.md:596
+msgid ""
+"When a `break` statement is followed by the name of a statement label,\n"
+"it ends program execution of the loop,\n"
+"`if` statement, or `switch` statement named by that label."
+msgstr "当 `break` 语句后面带标签名时，可用于终止由这个标签标记的循环语句、`if` 语句或 `switch` 语句的执行。"
+
+#: ReferenceManual/Statements.md:600
+msgid ""
+"When a `break` statement isn't followed by the name of a statement label,\n"
+"it ends program execution of the `switch` statement or the innermost enclosing loop\n"
+"statement in which it occurs.\n"
+"You can't use an unlabeled `break` statement to break out of an `if` statement."
+msgstr "而只写 `break` 时，则会终止 `switch` 语句或 `break` 语句所属的最内层循环语句的执行。不能使用 `break` 语句来终止未使用标签的 `if` 语句。"
+
+#: ReferenceManual/Statements.md:605
+msgid ""
+"In both cases, program control is then transferred to the first line\n"
+"of code following the enclosing loop or `switch` statement, if any."
+msgstr "在这两种情况下，程序控制都会转移到外围循环或 `switch` 语句之后的第一行代码（如果有的话）。"
+
+#: ReferenceManual/Statements.md:608
+msgid ""
+"For examples of how to use a `break` statement,\n"
+"see <doc:ControlFlow#Break> and <doc:ControlFlow#Labeled-Statements>\n"
+"in <doc:ControlFlow>."
+msgstr "关于使用 `break` 语句的例子，请参阅 <doc:ControlFlow> 中的 <doc:ControlFlow#Break> 和 <doc:ControlFlow#Labeled-Statements>。"
+
+#: ReferenceManual/Statements.md:616
+msgid "### Continue Statement"
+msgstr "### Continue 语句"
+
+#: ReferenceManual/Statements.md:618
+msgid ""
+"A `continue` statement ends program execution of the current iteration of a loop\n"
+"statement but doesn't stop execution of the loop statement.\n"
+"A `continue` statement can consist of only the `continue` keyword,\n"
+"or it can consist of the `continue` keyword followed by the name of a statement label,\n"
+"as shown below."
+msgstr "`continue` 语句用于终止循环中当前迭代的执行，但不会终止该循环的执行。使用 `continue` 语句时，可以只写 `continue` 这个关键词，也可以在 `continue` 后面跟上标签名，如下："
+
+#: ReferenceManual/Statements.md:629
+msgid ""
+"When a `continue` statement is followed by the name of a statement label,\n"
+"it ends program execution of the current iteration\n"
+"of the loop statement named by that label."
+msgstr "当 `continue` 语句后面带标签名时，可用于终止由这个标签标记的循环中当前迭代的执行。"
+
+#: ReferenceManual/Statements.md:633
+msgid ""
+"When a `continue` statement isn't followed by the name of a statement label,\n"
+"it ends program execution of the current iteration\n"
+"of the innermost enclosing loop statement in which it occurs."
+msgstr "而当只写 `continue` 时，可用于终止 `continue` 语句所属的最内层循环中当前迭代的执行。"
+
+#: ReferenceManual/Statements.md:637
+msgid ""
+"In both cases, program control is then transferred to the condition\n"
+"of the enclosing loop statement."
+msgstr "在这两种情况下，控制权都会被转移给循环语句的条件语句。"
+
+#: ReferenceManual/Statements.md:640
+msgid ""
+"In a `for` statement,\n"
+"the increment expression is still evaluated after the `continue` statement is executed,\n"
+"because the increment expression is evaluated after the execution of the loop's body."
+msgstr "在 `for` 语句中，`continue` 语句执行后，增量表达式还是会被计算，这是因为每次循环体执行完毕后，增量表达式都会被计算。"
+
+#: ReferenceManual/Statements.md:644
+msgid ""
+"For examples of how to use a `continue` statement,\n"
+"see <doc:ControlFlow#Continue> and <doc:ControlFlow#Labeled-Statements>\n"
+"in <doc:ControlFlow>."
+msgstr "关于使用 `continue` 语句的例子，请参阅<doc:ControlFlow>中的<doc:ControlFlow#Continue语句> 和 <doc:ControlFlow#带标签的语句>"
+
+#: ReferenceManual/Statements.md:652
+msgid "### Fallthrough Statement"
+msgstr "### Fallthrough 语句"
+
+#: ReferenceManual/Statements.md:654
+msgid ""
+"A `fallthrough` statement consists of the `fallthrough` keyword\n"
+"and occurs only in a case block of a `switch` statement.\n"
+"A `fallthrough` statement causes program execution to continue\n"
+"from one case in a `switch` statement to the next case.\n"
+"Program execution continues to the next case\n"
+"even if the patterns of the case label don't match\n"
+"the value of the `switch` statement's control expression."
+msgstr "`fallthrough` 语句由 `fallthrough` 关键字组成，只能出现在 `switch` 语句的某个 `case` 块中。`fallthrough` 语句会导致程序执行从当前 `switch` 语句的一个 `case` 继续到下一个 `case`。即使下一个 `case` 标签的模式与 `switch` 语句的控制表达式的值不匹配，程序仍会继续执行该 `case`。"
+
+#: ReferenceManual/Statements.md:662
+msgid ""
+"A `fallthrough` statement can appear anywhere inside a `switch` statement,\n"
+"not just as the last statement of a case block,\n"
+"but it can't be used in the final case block.\n"
+"It also can't transfer control into a case block\n"
+"whose pattern contains value binding patterns."
+msgstr "`fallthrough` 语句可出现在 `switch` 语句中的任意 `case` 中，但不能出现在最后一个 `case` 中。同时，`fallthrough` 语句也不能把控制权转移到使用了值绑定的 `case`。"
+
+#: ReferenceManual/Statements.md:668
+msgid ""
+"For an example of how to use a `fallthrough` statement in a `switch` statement,\n"
+"see <doc:ControlFlow#Control-Transfer-Statements>\n"
+"in <doc:ControlFlow>."
+msgstr "关于在 `switch` 语句中使用 `fallthrough` 语句的例子，请参阅<doc:ControlFlow>中的<doc:ControlFlow#控制转移语句>。"
+
+#: ReferenceManual/Statements.md:676
+msgid "### Return Statement"
+msgstr "### Return 语句"
+
+#: ReferenceManual/Statements.md:678
+msgid ""
+"A `return` statement occurs in the body of a function or method definition\n"
+"and causes program execution to return to the calling function or method.\n"
+"Program execution continues at the point immediately following the function or method call."
+msgstr "`return` 语句用于在函数或方法的实现中将控制权转移到调用函数或方法，接着程序将会从调用位置继续向下执行。"
+
+#: ReferenceManual/Statements.md:682
+msgid ""
+"A `return` statement can consist of only the `return` keyword,\n"
+"or it can consist of the `return` keyword followed by an expression, as shown below."
+msgstr "使用 `return` 语句时，可以只写 `return` 这个关键词，也可以在 `return` 后面跟上表达式，像下面这样："
+
+#: ReferenceManual/Statements.md:690
+msgid ""
+"When a `return` statement is followed by an expression,\n"
+"the value of the expression is returned to the calling function or method.\n"
+"If the value of the expression doesn't match the value of the return type\n"
+"declared in the function or method declaration,\n"
+"the expression's value is converted to the return type\n"
+"before it's returned to the calling function or method."
+msgstr "当 `return` 语句后面带表达式时，表达式的值将会返回给调用函数或方法。如果表达式的值的类型与函数或者方法声明的返回类型不匹配，Swift 则会在返回表达式的值之前将表达式的值的类型转换为返回类型。"
+
+#: ReferenceManual/Statements.md:697
+msgid ""
+"> Note: As described in <doc:Declarations#Failable-Initializers>, a special form of the `return` statement (`return nil`)\n"
+"> can be used in a failable initializer to indicate initialization failure."
+msgstr "> 注意: 正如 <doc:Declarations#Failable-Initializers> 中所描述的，`return` 语句的一种特殊形式（`return nil`）可以在可失败构造器中使用，以表示构造失败。"
+
+#: ReferenceManual/Statements.md:705
+msgid ""
+"When a `return` statement isn't followed by an expression,\n"
+"it can be used only to return from a function or method that doesn't return a value\n"
+"(that is, when the return type of the function or method is `Void` or `()`)."
+msgstr "当只写 `return` 时，仅仅是从该函数或方法中返回，而不返回任何值（也就是说，函数或方法的返回类型为 `Void` 或者说 `()`）。"
+
+#: ReferenceManual/Statements.md:713
+msgid "### Throw Statement"
+msgstr "### Throw 语句："
+
+#: ReferenceManual/Statements.md:715
+msgid ""
+"A `throw` statement occurs in the body of a throwing function or method,\n"
+"or in the body of a closure expression whose type is marked with the `throws` keyword."
+msgstr "`throw` 语句出现在抛出函数或者抛出方法体内，或者类型被 `throws` 关键字标记的闭包表达式体内。"
+
+#: ReferenceManual/Statements.md:718
+msgid ""
+"A `throw` statement causes a program to end execution of the current scope\n"
+"and begin error propagation to its enclosing scope.\n"
+"The error that's thrown continues to propagate until it's handled by a `catch` clause\n"
+"of a `do` statement."
+msgstr "`throw` 语句使程序结束当前作用域的执行，并向外围作用域传播错误。抛出的错误会一直传播，直到被 `do` 语句的 `catch` 子句处理。"
+
+#: ReferenceManual/Statements.md:723
+msgid ""
+"A `throw` statement consists of the `throw` keyword\n"
+"followed by an expression, as shown below."
+msgstr "`throw` 语句由 `throw` 关键字紧跟一个表达式组成，如下所示："
+
+#: ReferenceManual/Statements.md:730
+msgid ""
+"The value of the *expression* must have a type that conforms to\n"
+"the `Error` protocol.\n"
+"If the `do` statement or function that contains the `throw` statement\n"
+"declares the type of errors it throws,\n"
+"the value of the *expression* must be an instance of that type."
+msgstr " *表达式* 的值必须具有符合`Error`协议的类型。如果包含 `throw` 语句的 `do` 语句或函数声明了它抛出的错误类型，则该表达式的值必须是该类型的实例。"
+
+#: ReferenceManual/Statements.md:736
+msgid ""
+"For an example of how to use a `throw` statement,\n"
+"see <doc:ErrorHandling#Propagating-Errors-Using-Throwing-Functions>\n"
+"in <doc:ErrorHandling>."
+msgstr "关于如何使用 `throw` 语句的例子，请参阅<doc:ErrorHandling>中的 <doc:ErrorHandling#使用-Throwing-函数传递错误>"
+
+#: ReferenceManual/Statements.md:744
+msgid "## Defer Statement"
+msgstr "## Defer 语句"
+
+#: ReferenceManual/Statements.md:746
+msgid ""
+"A `defer` statement is used for executing code\n"
+"just before transferring program control outside of the scope\n"
+"that the `defer` statement appears in."
+msgstr "`defer` 语句用于在将程序控制转移到 `defer` 语句所在作用域之外之前执行代码。"
+
+#: ReferenceManual/Statements.md:750
+msgid "A `defer` statement has the following form:"
+msgstr "`defer` 语句的形式如下："
+
+#: ReferenceManual/Statements.md:758
+msgid ""
+"The statements within the `defer` statement are executed\n"
+"no matter how program control is transferred.\n"
+"This means that a `defer` statement can be used, for example,\n"
+"to perform manual resource management such as closing file descriptors,\n"
+"and to perform actions that need to happen even if an error is thrown."
+msgstr "在 `defer` 语句中的语句无论程序控制如何转移都会被执行。在某些情况下，例如，手动管理资源时，比如关闭文件描述符，或者即使抛出了错误也需要执行一些操作时，就可以使用 `defer` 语句。"
+
+#: ReferenceManual/Statements.md:764
+msgid ""
+"The *statements* in the `defer` statement\n"
+"are executed at the end of the scope that encloses the `defer` statement."
+msgstr "`defer` 语句中的语句在包含 `defer` 语句的作用域结束时执行。"
+
+#: ReferenceManual/Statements.md:805
+msgid ""
+"In the code above,\n"
+"the `defer` in the `if` statement\n"
+"executes before the `defer` declared in the function `f`\n"
+"because the scope of the `if` statement ends\n"
+"before the scope of the function."
+msgstr "在上面的代码中，`if` 语句中的 `defer` 会在函数 `f` 中声明的 `defer` 之前执行，因为 `if` 语句的作用域在函数的作用域之前结束。"
+
+#: ReferenceManual/Statements.md:811
+msgid ""
+"If multiple `defer` statements appear in the same scope,\n"
+"the order they appear is the reverse of the order they're executed.\n"
+"Executing the last `defer` statement in a given scope first\n"
+"means that statements inside that last `defer` statement\n"
+"can refer to resources that will be cleaned up by other `defer` statements."
+msgstr "如果多个 `defer` 语句出现在同一作用域中，它们的出现顺序与执行顺序相反。在给定作用域内，首先执行最后一个 `defer` 语句，这意味着该最后一个 `defer` 语句内部的语句可以引用将由其他 `defer` 语句清理的资源。"
+
+#: ReferenceManual/Statements.md:843
+msgid ""
+"The statements in the `defer` statement can't\n"
+"transfer program control outside of the `defer` statement."
+msgstr "`defer` 语句中的语句无法将控制权转移到 `defer` 语句外部。"
+
+#: ReferenceManual/Statements.md:850
+msgid "## Do Statement"
+msgstr "## Do 语句"
+
+#: ReferenceManual/Statements.md:852
+msgid ""
+"The `do` statement is used to introduce a new scope\n"
+"and can optionally contain one or more `catch` clauses,\n"
+"which contain patterns that match against defined error conditions.\n"
+"Variables and constants declared in the scope of a `do` statement\n"
+"can be accessed only within that scope."
+msgstr "`do` 语句用于引入一个新的作用域，该作用域中可以含有一个或多个 `catch` 子句，`catch` 子句中定义了一些匹配错误条件的模式。`do` 语句作用域内定义的常量和变量只能在 `do` 语句作用域内使用。"
+
+#: ReferenceManual/Statements.md:858
+msgid ""
+"A `do` statement in Swift is similar to\n"
+"curly braces (`{}`) in C used to delimit a code block,\n"
+"and doesn't incur a performance cost at runtime."
+msgstr "Swift 中的 `do` 语句与 C 中限定代码块界限的大括号（`{}`）很相似，也并不会降低程序运行时的性能。"
+
+#: ReferenceManual/Statements.md:862
+msgid "A `do` statement has the following form:"
+msgstr "`do` 语句的形式如下："
+
+#: ReferenceManual/Statements.md:879
+msgid ""
+"A `do` statement can optionally specify the type of error it throws,\n"
+"which has the following form:"
+msgstr "`do` 语句可以选择性地指定它抛出的错误类型，形式如下："
+
+#: ReferenceManual/Statements.md:892
+msgid ""
+"If the `do` statement includes a `throws` clause,\n"
+"the `do` block can throw errors of only the specified *type*.\n"
+"The *type* must be\n"
+"a concrete type that conforms to the `Error` protocol,\n"
+"an opaque type that conforms to the `Error` protocol,\n"
+"or the boxed protocol type `any Error`.\n"
+"If the `do` statement doesn't specify the type of error it throws,\n"
+"Swift infers the error type as follows:"
+msgstr "如果 `do` 语句包含 `throws` 子句，则 `do` 块只能抛出指定类型的错误。类型必须是符合 `Error` 协议的具体类型、符合 `Error` 协议的不透明类型，或者是被封装的协议类型 `any Error`。如果 `do` 语句没有指定它抛出的错误类型，Swift 将按照以下方式推断错误类型："
+
+#: ReferenceManual/Statements.md:901
+msgid ""
+"- If every `throws` statement and `try` expression in the `do` code block\n"
+"  is nested inside of an exhaustive error-handling mechanism,\n"
+"  then Swift infers that the `do` statement is nonthrowing."
+msgstr "- 如果 `do` 代码块中的每个 `throws` 语句和 `try` 表达式都嵌套在一个全面的错误处理机制中，则 Swift 推断该 `do` 语句是非抛出的。"
+
+#: ReferenceManual/Statements.md:905
+msgid ""
+"- If the `do` code block contains code that throws\n"
+"  errors of only a single type\n"
+"  outside of exhaustive error handling,\n"
+"  other than throwing `Never`,\n"
+"  then Swift infers that the `do` statement throws that concrete error type."
+msgstr "- 如果 `do` 代码块包含的代码抛出只有单一类型的错误，并且没有全面的错误处理（除了抛出 `Never`），则 Swift 推断该 `do` 语句抛出该具体错误类型。"
+
+#: ReferenceManual/Statements.md:911
+msgid ""
+"- If the `do` code block contains code that throws\n"
+"  errors of more than a single type\n"
+"  outside of exhaustive error handling,\n"
+"  then Swift infers that the `do` statement throws `any Error`."
+msgstr "- 如果 `do` 代码块包含的代码抛出超过一种类型的错误，并且没有全面的错误处理，则 Swift 推断该 `do` 语句抛出 `any Error`。"
+
+#: ReferenceManual/Statements.md:916
+msgid ""
+"For more information about working with errors that have explicit types,\n"
+"see <doc:ErrorHandling#Specifying-the-Error-Type>."
+msgstr "有关处理具有显式类型的错误的更多信息，可参阅 <doc:ErrorHandling#指定错误类型>."
+
+#: ReferenceManual/Statements.md:919
+msgid ""
+"If any statement in the `do` code block throws an error,\n"
+"program control is transferred\n"
+"to the first `catch` clause whose pattern matches the error.\n"
+"If none of the clauses match,\n"
+"the error propagates to the surrounding scope.\n"
+"If an error is unhandled at the top level,\n"
+"program execution stops with a runtime error."
+msgstr "如果 `do` 代码块中的任何语句抛出了错误，程序会跳转到第一个能模式匹配该错误的 `catch` 子句。如果没有任何子句匹配，错误会传递到外层作作用域。如果错误在最顶层依旧没有被处理，程序执行会因为运行时错误而停止。"
+
+#: ReferenceManual/Statements.md:927
+msgid ""
+"Like a `switch` statement,\n"
+"the compiler attempts to infer whether `catch` clauses are exhaustive.\n"
+"If such a determination can be made, the error is considered handled.\n"
+"Otherwise, the error can propagate out of the containing scope,\n"
+"which means\n"
+"the error must be handled by an enclosing `catch` clause\n"
+"or the containing function must be declared with `throws`."
+msgstr "如同 `switch` 语句，编译器会判断 `catch` 子句是否有遗漏。如果 `catch` 子句没有遗漏，则认为错误已被处理。否则，错误会自动传递到外层作用域，被某个 `catch` 子句处理掉或者被用 `throws` 关键字声明的抛出函数继续向外抛出。"
+
+#: ReferenceManual/Statements.md:935
+msgid ""
+"A `catch` clause that has multiple patterns\n"
+"matches the error if any of its patterns match the error.\n"
+"If a `catch` clause contains multiple patterns,\n"
+"all of the patterns must contain the same constant or variable bindings,\n"
+"and each bound variable or constant must have the same type\n"
+"in all of the `catch` clause's patterns."
+msgstr "拥有多个模式匹配的 `catch` 子句只需其中一个匹配到错误即可。如果 `catch` 子句拥有多个模式匹配，所有的模式必须包含相同的绑定常量或变量，并且每个 `catch` 子句里所有绑定的变量或常量的类型必须相同。"
+
+#: ReferenceManual/Statements.md:947
+msgid ""
+"To ensure that an error is handled,\n"
+"use a `catch` clause with a pattern that matches all errors,\n"
+"such as a wildcard pattern (`_`).\n"
+"If a `catch` clause doesn't specify a pattern,\n"
+"the `catch` clause matches and binds any error to a local constant named `error`.\n"
+"For more information about the patterns you can use in a `catch` clause,\n"
+"see <doc:Patterns>."
+msgstr ""
+"为了确保错误已经被处理，可以让 `catch` 子句使用匹配所有错误的模式，如通配符模式（`_`）。如果一个 `catch` 子句不指定一种具体模式，`catch` 子句会匹配任何错误，并绑定到名为 `error` 的局部常量。有关在 `catch` 子句中使用模式的更多信息，\n"
+"可参阅 <doc:Patterns>."
+
+#: ReferenceManual/Statements.md:955
+msgid ""
+"To see an example of how to use a `do` statement with several `catch` clauses,\n"
+"see <doc:ErrorHandling#Handling-Errors>."
+msgstr "关于如何在 `do` 语句中使用一系列 `catch` 子句的例子，请参阅<doc:ErrorHandling#处理错误>."
+
+#: ReferenceManual/Statements.md:966
+msgid "## Compiler Control Statements"
+msgstr "## 编译器控制语句"
+
+#: ReferenceManual/Statements.md:968
+msgid ""
+"Compiler control statements allow the program to change aspects of the compiler's behavior.\n"
+"Swift has three compiler control statements:\n"
+"a conditional compilation block\n"
+"a line control statement,\n"
+"and a compile-time diagnostic statement."
+msgstr "编译器控制语句允许程序改变编译器的行为。Swift 有三种编译器控制语句：条件编译语句、线路控制语句和编译时诊断语句。"
+
+#: ReferenceManual/Statements.md:980
+msgid "### Conditional Compilation Block"
+msgstr "### 条件编译代码块："
+
+#: ReferenceManual/Statements.md:982
+msgid ""
+"A conditional compilation block allows code to be conditionally compiled\n"
+"depending on the value of one or more compilation conditions."
+msgstr "条件编译代码块可以根据一个或多个配置来有条件地编译代码。"
+
+#: ReferenceManual/Statements.md:985
+msgid ""
+"Every conditional compilation block begins with the `#if` compilation directive\n"
+"and ends with the `#endif` compilation directive.\n"
+"A simple conditional compilation block has the following form:"
+msgstr "每一个条件编译代码块都以 `#if` 开始，`#endif` 结束。如下："
+
+#: ReferenceManual/Statements.md:995
+msgid ""
+"Unlike the condition of an `if` statement,\n"
+"the *compilation condition* is evaluated at compile time.\n"
+"As a result,\n"
+"the *statements* are compiled and executed only if the *compilation condition*\n"
+"evaluates to `true` at compile time."
+msgstr "和`if`语句的条件不同， *编译条件* 是在编译时进行判断的。因此，只有当编译条件在编译时评估为 `true` 时，语句才会被编译和执。"
+
+#: ReferenceManual/Statements.md:1001
+msgid ""
+"The *compilation condition* can include the `true` and `false` Boolean literals,\n"
+"an identifier used with the `-D` command line flag, or any of the platform\n"
+"conditions listed in the table below."
+msgstr "编译条件可以包括 `true` 和 `false` 布尔字面量、与 `-D` 命令行标志一起使用的标识符，或者下表中列出的任何平台条件。"
+
+#: ReferenceManual/Statements.md:1005
+msgid ""
+"| Platform condition | Valid arguments |\n"
+"| ------------------ | --------------- |\n"
+"| `os()` | `macOS`, `iOS`, `watchOS`, `tvOS`, `visionOS`, `Linux`, `Windows` |\n"
+"| `arch()` | `arm`, `arm64`, `i386`, `wasm32`, `x86_64`, |\n"
+"| `swift()` | `>=` or `<` followed by a version number |\n"
+"| `compiler()` | `>=` or `<` followed by a version number |\n"
+"| `canImport()` | A module name |\n"
+"| `targetEnvironment()` | `simulator`, `macCatalyst` |"
+msgstr ""
+"| 平台条件 | 有效实参 |\n"
+"| ------------------ | --------------- |\n"
+"| `os()` | `macOS`, `iOS`, `watchOS`, `tvOS`, `visionOS`, `Linux`, `Windows` |\n"
+"| `arch()` | `arm`, `arm64`, `i386`, `wasm32`, `x86_64`, |\n"
+"| `swift()` | `>=` 或 `<` 后跟版本号 |\n"
+"| `compiler()` | `>=` 或 `<` 后跟版本号 |\n"
+"| `canImport()` | 模块名 |\n"
+"| `targetEnvironment()` | `simulator`, `macCatalyst` |"
+
+#: ReferenceManual/Statements.md:1035
+msgid ""
+"The version number for the `swift()` and `compiler()` platform conditions\n"
+"consists of a major number, optional minor number, optional patch number, and so on,\n"
+"with a dot (`.`) separating each part of the version number.\n"
+"There must not be whitespace between the comparison operator and the version number.\n"
+"The version for `compiler()` is the compiler version,\n"
+"regardless of the Swift version setting passed to the compiler.\n"
+"The version for `swift()` is the language version currently being compiled.\n"
+"For example, if you compile your code using the Swift 5 compiler in Swift 4.2 mode,\n"
+"the compiler version is 5 and the language version is 4.2.\n"
+"With those settings,\n"
+"the following code prints all three messages:"
+msgstr "在 `swift()` 和 `compiler()` 之后的版本号包含有主版本号，可选副版本号，可选补丁版本号类似，并且用（`.`）来分隔。在比较符和版本号之间不能有空格，版本号与前面的函数相对应，比如 `compiler()` 对应的就是这个编译器的版本号，`swift()` 对应的就是你要编译的 Swift 语言的版本号。举个简单的例子，如果你在使用 `Swift 5` 的编译器，想编译 `Swift 4.2` ，可以看下面的例子："
+
+#: ReferenceManual/Statements.md:1084
+msgid ""
+"The argument for the `canImport()` platform condition\n"
+"is the name of a module that may not be present on all platforms.\n"
+"The module can include periods (`.`) in its name.\n"
+"This condition tests whether it's possible to import the module,\n"
+"but doesn't actually import it.\n"
+"If the module is present, the platform condition returns `true`;\n"
+"otherwise, it returns `false`."
+msgstr "`canImport()` 条件传入的实参是模块的名字，这个模块可能并不是每个平台上都存在的。该模块的命名可以包含 . 符号。使用它可以检测是否可以导入这个模块，但实际上并没有导入。如果模块存在就返回 `true`，否则返回 `false` 。"
+
+#: ReferenceManual/Statements.md:1130
+msgid ""
+"The `targetEnvironment()` platform condition\n"
+"returns `true` when code is being compiled for the specified environment;\n"
+"otherwise, it returns `false`."
+msgstr "`targetEnvironment()` 条件在特殊环境编译时返回 `true`；否则返回 `false`。"
+
+#: ReferenceManual/Statements.md:1134
+msgid ""
+"> Note: The `arch(arm)` platform condition doesn't return `true` for ARM 64 devices.\n"
+"> The `arch(i386)` platform condition returns `true`\n"
+"> when code is compiled for the 32–bit iOS simulator."
+msgstr "> 注意: `arch(arm)` 平台检测函数在 ARM 64 位设备上不会返回 `true` 。如果代码在 32 位的 iOS 模拟器上编译，`arch(i386)` 平台检测函数会返回 `true`。"
+
+#: ReferenceManual/Statements.md:1192
+msgid ""
+"You can combine and negate compilation conditions using the logical operators\n"
+"`&&`, `||`, and `!`\n"
+"and use parentheses for grouping.\n"
+"These operators have the same associativity and precedence as the\n"
+"logical operators that are used to combine ordinary Boolean expressions."
+msgstr "你可以使用逻辑操作符 `&&`、`||` 和 `!` 来组合多个编译配置，还可以使用圆括号来进行分组。这些运算符与用于组合普通布尔表达式的逻辑运算符具有相同的结合性和优先级。"
+
+#: ReferenceManual/Statements.md:1198
+msgid ""
+"Similar to an `if` statement,\n"
+"you can add multiple conditional branches to test for different compilation conditions.\n"
+"You can add any number of additional branches using `#elseif` clauses.\n"
+"You can also add a final additional branch using an `#else` clause.\n"
+"Conditional compilation blocks that contain multiple branches\n"
+"have the following form:"
+msgstr "类似于 `if` 语句，你可以添加多个条件分支来测试不同的编译条件。你可以使用 `#elseif` 子句添加任意数量的附加分支。你还可以使用 `#else` 子句添加一个最终的附加分支。包含多个分支的条件编译块具有以下形式："
+
+#: ReferenceManual/Statements.md:1215
+msgid ""
+"> Note: Each statement in the body of a conditional compilation block is parsed\n"
+"> even if it's not compiled.\n"
+"> However, there's an exception\n"
+"> if the compilation condition includes a `swift()` or `compiler()` platform condition:\n"
+"> The statements are parsed\n"
+"> only if the language or compiler version matches\n"
+"> what is specified in the platform condition.\n"
+"> This exception ensures that an older compiler doesn't attempt to parse\n"
+"> syntax introduced in a newer version of Swift."
+msgstr "> 注意: 即使没有被编译，上面编译配置中的每个语句仍然会被解析。然而，唯一的例外是编译配置语句中包含 `swift()` 或 `compiler()` 条件：这时仅当编译器版本和语言版本匹配时，语句才会被解析。这种设定能确保旧的编译器不会尝试去解析新 Swift 版本的语法。"
+
+#: ReferenceManual/Statements.md:1225
+msgid ""
+"For information about how you can wrap\n"
+"explicit member expressions in conditional compilation blocks,\n"
+"see <doc:Expressions#Explicit-Member-Expression>."
+msgstr "关于在条件编译块中如何包装显式成员表达式，请参见<doc:Expressions#显式成员表达式>。"
+
+#: ReferenceManual/Statements.md:1277
+msgid "### Line Control Statement"
+msgstr "### 行控制语句"
+
+#: ReferenceManual/Statements.md:1279
+msgid ""
+"A line control statement is used to specify a line number and filename\n"
+"that can be different from the line number and filename of the source code being compiled.\n"
+"Use a line control statement to change the source code location\n"
+"used by Swift for diagnostic and debugging purposes."
+msgstr "行控制语句用于指定一个行号和文件名，这些行号和文件名可以与正在编译的源代码的行号和文件名不同。使用行控制语句可以更改 Swift 用于诊断和调试目的的源代码位置。"
+
+#: ReferenceManual/Statements.md:1284
+msgid "A line control statement has the following forms:"
+msgstr "行控制语句形式如下："
+
+#: ReferenceManual/Statements.md:1291
+msgid ""
+"The first form of a line control statement changes the values\n"
+"of the `#line`, `#file`, `#fileID`, and `#filePath`\n"
+"literal expressions, beginning with the line of code following the line control statement.\n"
+"The *line number* changes the value of `#line`,\n"
+"and is any integer literal greater than zero.\n"
+"The *file path* changes the value of `#file`, `#fileID`, and `#filePath`,\n"
+"and is a string literal.\n"
+"The specified string becomes the value of `#filePath`,\n"
+"and the last path component of the string is used by the value of `#fileID`.\n"
+"For information about `#file`, `#fileID`, and `#filePath`,\n"
+"see <doc:Expressions#Literal-Expression>."
+msgstr "第一种的行控制语句会改变该语句之后的代码中的字面量表达式 `#line`、 `#file`、`#fileID` 和 `#filePath` 所表示的值，从行控制语句里行号的代码开始。*行号*是一个大于 0 的整形字面量，会改变 `#line` 表达式的值。*file path*会更改 `#file`、`#fileID` 和 `#filePath` 的值，并且是一个字符串字面量。指定的字符串成为 `#filePath` 的值，字符串的最后一个路径组件用于 `#fileID` 的值。关于 `#file`、 `#fileID` 和 `#filePath`，可参阅<doc:Expressions#字面量表达式>。"
+
+#: ReferenceManual/Statements.md:1303
+msgid ""
+"The second form of a line control statement, `#sourceLocation()`,\n"
+"resets the source code location back to the default line numbering and file path."
+msgstr "行控制语句的第二种形式是 `#sourceLocation()`，会将源代码的定位信息重置回默认的行号和文件名。"
+
+#: ReferenceManual/Statements.md:1313
+msgid "### Compile-Time Diagnostic Statement"
+msgstr "### 编译时诊断语句"
+
+#: ReferenceManual/Statements.md:1315
+msgid ""
+"Prior to Swift 5.9,\n"
+"the `#warning` and `#error` statements emit a diagnostic during compilation.\n"
+"This behavior is now provided by\n"
+"the [`warning(_:)`][] and [`error(_:)`][] macros in the Swift standard library."
+msgstr "在 Swift 5.9 之前，`#warning` 和 `#error` 语句会在编译期间发出诊断。现在，这一行为由 Swift 标准库中的 [`warning(_:)`][] 和 [`error(_:)`][] 宏提供。"
+
+#: ReferenceManual/Statements.md:1323
+msgid "## Availability Condition"
+msgstr "## 可用性条件"
+
+#: ReferenceManual/Statements.md:1325
+msgid ""
+"An *availability condition* is used as a condition of an `if`, `while`,\n"
+"and `guard` statement to query the availability of APIs at runtime,\n"
+"based on specified platforms arguments."
+msgstr "可用性条件可作为 `if`，`while`，`guard` 语句的条件，可以在运行时基于特定的平台参数来查询 API 的可用性。"
+
+#: ReferenceManual/Statements.md:1329
+msgid "An availability condition has the following form:"
+msgstr "可用性条件的形式如下："
+
+#: ReferenceManual/Statements.md:1339
+msgid ""
+"You use an availability condition to execute a block of code,\n"
+"depending on whether the APIs you want to use are available at runtime.\n"
+"The compiler uses the information from the availability condition\n"
+"when it verifies that the APIs in that block of code are available."
+msgstr "使用可用性条件来执行一个代码块时，取决于使用的 API 在运行时是否可用，编译器会根据可用性条件提供的信息来决定是否执行相应的代码块。"
+
+#: ReferenceManual/Statements.md:1344
+msgid ""
+"The availability condition takes a comma-separated list of platform names and versions.\n"
+"Use `iOS`, `macOS`, `watchOS`, `tvOS` and `visionOS` for the platform names,\n"
+"and include the corresponding version numbers.\n"
+"The `*` argument is required and specifies that, on any other platform,\n"
+"the body of the code block guarded by the availability condition\n"
+"executes on the minimum deployment target specified by your target."
+msgstr "可用性条件使用一系列逗号分隔的平台名称和版本。使用 `iOS`，`macOS`，`watchOS`，`tvOS`，`visionOS` 作为平台名称，并写上相应的版本号。`*` 参数是必须写的，用于处理未来的潜在平台。可用性条件确保了运行时的平台不低于条件中指定的平台版本时才执行代码块。"
+
+#: ReferenceManual/Statements.md:1351
+msgid ""
+"Unlike Boolean conditions, you can't combine availability conditions using\n"
+"logical operators like `&&` and `||`.\n"
+"Instead of using `!` to negate an availability condition,\n"
+"use an unavailability condition, which has the following form:"
+msgstr "与布尔类型的条件不同，不能用逻辑运算符 `&&` 和 `||` 组合可用性条件。不要使用 `!` 来表示平台不可以用，可以使用\"不可用性条件\"，其形式如下："
+
+#: ReferenceManual/Statements.md:1364
+msgid ""
+"The `#unavailable` form is syntactic sugar that negates the condition.\n"
+"In an unavailability condition,\n"
+"the `*` argument is implicit and must not be included.\n"
+"It has the same meaning as the `*` argument in an availability condition."
+msgstr "`#unavailable` 形式是语法糖，用于取反条件。在不可用性条件中，`*` 参数是隐式的，不能包含。它与可用性条件中的 `*` 参数具有相同的含义。"
+
+#~ msgid ""
+#~ "[`warning(_:)`]: https://developer.apple.com/documentation/swift/warning(_:)\n"
+#~ "[`error(_:)`]: https://developer.apple.com/documentation/swift/error(_:)"
+#~ msgstr ""
+#~ "[`warning(_:)`]: https://developer.apple.com/documentation/swift/warning(_:)\n"
+#~ "[`error(_:)`]: https://developer.apple.com/documentation/swift/error(_:)"

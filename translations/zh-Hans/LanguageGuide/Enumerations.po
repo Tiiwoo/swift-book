@@ -1,0 +1,555 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/Enumerations.md:1
+msgid "# Enumerations"
+msgstr "# 枚举"
+
+#: LanguageGuide/Enumerations.md:3
+msgid "Model custom types that define a list of possible values."
+msgstr "定义一个包含可能值的列表的自定义类型。"
+
+#: LanguageGuide/Enumerations.md:5
+msgid ""
+"An *enumeration* defines a common type for a group of related values\n"
+"and enables you to work with those values in a type-safe way within your code."
+msgstr "*枚举*为一组相关的值定义了一个共同的类型，并使你能够以类型安全的方式在代码中使用这些值。"
+
+#: LanguageGuide/Enumerations.md:8
+msgid ""
+"If you are familiar with C,\n"
+"you will know that C enumerations assign related names to a set of integer values.\n"
+"Enumerations in Swift are much more flexible,\n"
+"and don't have to provide a value for each case of the enumeration.\n"
+"If a value (known as a *raw* value) is provided for each enumeration case,\n"
+"the value can be a string, a character,\n"
+"or a value of any integer or floating-point type."
+msgstr "如果你对 C 语言很熟悉，你会知道 C 的枚举将相关的名称分配给一组整数值。Swift 中的枚举更加灵活，不必为每一个枚举成员提供一个值。如果给枚举成员提供一个值（称为*原始*值），则该值的类型可以是字符串、字符，或是一个整数或浮点数。"
+
+#: LanguageGuide/Enumerations.md:16
+msgid ""
+"Alternatively, enumeration cases can specify\n"
+"associated values of *any* type to be stored along with each different case value,\n"
+"much as unions or variants do in other languages.\n"
+"You can define a common set of related cases as part of one enumeration,\n"
+"each of which has a different set of values of appropriate types associated with it."
+msgstr "此外，枚举成员可以指定*任意*类型的关联值存储到枚举成员中，就像其他语言中的联合体（unions）或变体（variants）。每一个枚举成员都可以有适当类型的关联值。"
+
+#: LanguageGuide/Enumerations.md:22
+msgid ""
+"Enumerations in Swift are first-class types in their own right.\n"
+"They adopt many features traditionally supported only by classes,\n"
+"such as computed properties to provide additional information about\n"
+"the enumeration's current value,\n"
+"and instance methods to provide functionality related to\n"
+"the values the enumeration represents.\n"
+"Enumerations can also define initializers to provide an initial case value;\n"
+"can be extended to expand their functionality beyond their original implementation;\n"
+"and can conform to protocols to provide standard functionality."
+msgstr "在 Swift 中，枚举类型是一等（first-class）类型。它们采用了很多在传统上只被类所支持的特性，例如计算属性（computed properties），用于提供枚举值的附加信息，实例方法（instance methods），用于提供和枚举值相关联的功能。枚举也可以定义构造函数（initializers）来提供一个初始值；可以在原始实现的基础上扩展它们的功能；还可以遵循协议（protocols）来提供标准的功能。"
+
+#: LanguageGuide/Enumerations.md:32
+msgid ""
+"For more about these capabilities, see\n"
+"<doc:Properties>, <doc:Methods>, <doc:Initialization>,\n"
+"<doc:Extensions>, and <doc:Protocols>."
+msgstr "想了解更多相关信息，请参阅<doc:Properties>，<doc:Methods>，<doc:Initialization>，<doc:Extensions>，和<doc:Protocols>。"
+
+#: LanguageGuide/Enumerations.md:41
+msgid "## Enumeration Syntax"
+msgstr "## 枚举语法"
+
+#: LanguageGuide/Enumerations.md:43
+msgid ""
+"You introduce enumerations with the `enum` keyword\n"
+"and place their entire definition within a pair of braces:"
+msgstr "使用 `enum` 关键词来创建枚举并且把它们的整个定义放在一对大括号内："
+
+#: LanguageGuide/Enumerations.md:62
+msgid "Here's an example for the four main points of a compass:"
+msgstr "下面是用枚举表示指南针四个方向的例子："
+
+#: LanguageGuide/Enumerations.md:86
+msgid ""
+"The values defined in an enumeration\n"
+"(such as `north`, `south`, `east`, and `west`)\n"
+"are its *enumeration cases*.\n"
+"You use the `case` keyword to introduce new enumeration cases."
+msgstr "枚举中定义的值（如 `north`，`south`，`east` 和 `west`）是这个枚举的*成员值*（或成员）。你可以使用 `case` 关键字来定义新的枚举成员值。"
+
+#: LanguageGuide/Enumerations.md:91
+msgid ""
+"> Note: Swift enumeration cases don't have an integer value set by default,\n"
+"> unlike languages like C and Objective-C.\n"
+"> In the `CompassPoint` example above,\n"
+"> `north`, `south`, `east` and `west`\n"
+"> don't implicitly equal\n"
+"> `0`, `1`, `2` and `3`.\n"
+"> Instead, the different enumeration cases are values in their own right,\n"
+"> with an explicitly defined type of `CompassPoint`."
+msgstr ""
+"> 注意:\n"
+">与 C 和 Objective-C 语言不同，Swift 的枚举成员在被创建时不会被赋予一个默认的整型值。在上面的 `CompassPoint` 例子中，`north`，`south`，`east` 和 `west` 不会被隐式地赋值为 `0`，`1`，`2` 和 `3`。相反，这些枚举成员本身就是完备的值，这些值的类型是已经明确定义好的 `CompassPoint` 类型。"
+
+#: LanguageGuide/Enumerations.md:100
+msgid "Multiple cases can appear on a single line, separated by commas:"
+msgstr "多个成员值可以出现在同一行上，用逗号隔开："
+
+#: LanguageGuide/Enumerations.md:118
+msgid ""
+"Each enumeration definition defines a new type.\n"
+"Like other types in Swift, their names\n"
+"(such as `CompassPoint` and `Planet`)\n"
+"start with a capital letter.\n"
+"Give enumeration types singular rather than plural names,\n"
+"so that they read as self-evident:"
+msgstr "每个枚举都定义了一个全新的类型。像 Swift 中其他类型一样，它们的名字（如 `CompassPoint` 和 `Planet`）以一个大写字母开头。给枚举类型使用单数名称而非复数名称，以便它们能够自然而然地表达其含义："
+
+#: LanguageGuide/Enumerations.md:137
+msgid ""
+"The type of `directionToHead` is inferred\n"
+"when it's initialized with one of the possible values of `CompassPoint`.\n"
+"Once `directionToHead` is declared as a `CompassPoint`,\n"
+"you can set it to a different `CompassPoint` value using a shorter dot syntax:"
+msgstr "`directionToHead` 的类型可以在它被 `CompassPoint` 的某个值初始化时推断出来。一旦 `directionToHead` 被声明为 `CompassPoint` 类型，你可以使用更简短的点语法将其设置为不同的 `CompassPoint` 值："
+
+#: LanguageGuide/Enumerations.md:154
+msgid ""
+"The type of `directionToHead` is already known,\n"
+"and so you can drop the type when setting its value.\n"
+"This makes for highly readable code when working with explicitly typed enumeration values."
+msgstr "当 `directionToHead` 的类型已知时，再次为其赋值可以省略枚举类型名。在使用具有显式类型的枚举值时，这种写法让代码具有更好的可读性。"
+
+#: LanguageGuide/Enumerations.md:158
+msgid "## Matching Enumeration Values with a Switch Statement"
+msgstr "## 使用 Switch 语句匹配枚举值"
+
+#: LanguageGuide/Enumerations.md:160
+msgid "You can match individual enumeration values with a `switch` statement:"
+msgstr "你可以使用 `switch` 语句匹配单个枚举值："
+
+#: LanguageGuide/Enumerations.md:196
+msgid "You can read this code as:"
+msgstr "你可以这样理解这段代码："
+
+#: LanguageGuide/Enumerations.md:198
+msgid ""
+"“Consider the value of `directionToHead`.\n"
+"In the case where it equals `.north`,\n"
+"print `\"Lots of planets have a north\"`.\n"
+"In the case where it equals `.south`,\n"
+"print `\"Watch out for penguins\"`.”"
+msgstr "“判断 `directionToHead` 的值。当它等于 `.north` 时，打印 `\"Lots of planets have a north\"`。当它等于 `.south` 时，打印 `\"Watch out for penguins\"`。”"
+
+#: LanguageGuide/Enumerations.md:204
+msgid "…and so on."
+msgstr "……以此类推。"
+
+#: LanguageGuide/Enumerations.md:206
+msgid ""
+"As described in <doc:ControlFlow>,\n"
+"a `switch` statement must be exhaustive when considering an enumeration's cases.\n"
+"If the `case` for `.west` is omitted,\n"
+"this code doesn't compile,\n"
+"because it doesn't consider the complete list of `CompassPoint` cases.\n"
+"Requiring exhaustiveness ensures that enumeration cases aren't accidentally omitted."
+msgstr "正如在 <doc:ControlFlow> 中介绍的那样，在判断一个枚举类型的值时，`switch` 语句必须穷举所有情况。如果省略了 `.west` 对应的 `case`，上面那段代码将无法通过编译，因为它没有考虑到 `CompassPoint` 的全部成员。强制穷举确保了枚举成员不会被意外遗漏。"
+
+#: LanguageGuide/Enumerations.md:213
+msgid ""
+"When it isn't appropriate to provide a `case` for every enumeration case,\n"
+"you can provide a `default` case to cover any cases that aren't addressed explicitly:"
+msgstr "当不适合为每个枚举成员都提供一个 `case` 时，你可以提供一个 `default` 分支来涵盖所有未明确处理的成员："
+
+#: LanguageGuide/Enumerations.md:242
+msgid "## Iterating over Enumeration Cases"
+msgstr "## 枚举成员的遍历"
+
+#: LanguageGuide/Enumerations.md:244
+msgid ""
+"For some enumerations,\n"
+"it's useful to have a collection of all of that enumeration's cases.\n"
+"You enable this by\n"
+"writing `: CaseIterable` after the enumeration's name.\n"
+"Swift exposes a collection of all the cases\n"
+"as an `allCases` property of the enumeration type.\n"
+"Here's an example:"
+msgstr "在一些情况下，你会需要得到一个包含枚举所有成员的集合。你可以这样实现：在枚举的名称后编写 `: CaseIterable` 来启用此功能，令枚举遵循 `CaseIterable` 协议。Swift 会生成一个 `allCases` 属性，用于表示一个包含枚举所有成员的集合。下面是一个例子："
+
+#: LanguageGuide/Enumerations.md:274
+msgid ""
+"In the example above,\n"
+"you write `Beverage.allCases` to access a collection\n"
+"that contains all of the cases of the `Beverage` enumeration.\n"
+"You can use `allCases` like any other collection ---\n"
+"the collection's elements are instances of the enumeration type,\n"
+"so in this case they're `Beverage` values.\n"
+"The example above counts how many cases there are,\n"
+"and the example below uses a `for`-`in` loop to iterate over all the cases."
+msgstr "在上面的例子中，通过 `Beverage.allCases` 可以访问到一个包含 `Beverage` 枚举所有成员的集合。`allCases` 的使用方法和其它一般集合一样——集合中的元素是枚举类型的实例，因此在本例中这些元素是 `Beverage` 的值。在上面的例子中，统计了总共有多少个枚举成员。在下面的例子中我们来演示如何使用 `for`-`in` 循环来遍历所有枚举成员。"
+
+#: LanguageGuide/Enumerations.md:308
+msgid ""
+"The syntax used in the examples above\n"
+"marks the enumeration as conforming to the\n"
+"[`CaseIterable`](https://developer.apple.com/documentation/swift/caseiterable) protocol.\n"
+"For information about protocols, see <doc:Protocols>."
+msgstr "在前面的例子中，使用的语法表明这个枚举遵循 [`CaseIterable`](https://developer.apple.com/documentation/swift/caseiterable) 协议。想了解协议的相关信息，请参阅<doc:Protocols>。"
+
+#: LanguageGuide/Enumerations.md:313
+msgid "## Associated Values"
+msgstr "## 关联值"
+
+#: LanguageGuide/Enumerations.md:315
+msgid ""
+"The examples in the previous section show how the cases of an enumeration are\n"
+"a defined (and typed) value in their own right.\n"
+"You can set a constant or variable to `Planet.earth`,\n"
+"and check for this value later.\n"
+"However, it's sometimes useful to be able to store\n"
+"values of other types alongside these case values.\n"
+"This additional information is called an *associated value*,\n"
+"and it varies each time you use that case as a value in your code."
+msgstr "在枚举语法那一小节的例子中演示了如何为枚举的成员定义值和类型，你可以将常量或变量设置为 `Planet.earth`，并在赋值之后检查这个值。然而，有时候把其他类型的值与枚举的成员值一起存储起来会很有用。这额外的信息称为*关联值*，并且你每次在代码中使用该枚举成员时，还可以修改这个关联值。"
+
+#: LanguageGuide/Enumerations.md:324
+msgid ""
+"You can define Swift enumerations to store associated values of any given type,\n"
+"and the value types can be different for each case of the enumeration if needed.\n"
+"Enumerations similar to these are known as\n"
+"*discriminated unions*, *tagged unions*, or *variants*\n"
+"in other programming languages."
+msgstr "你可以定义 Swift 枚举来存储任意类型的关联值，如果需要的话，每个枚举成员的关联值类型可以各不相同。枚举的这种特性跟其他语言中的*可识别联合*（discriminated unions），*标签联合*（tagged unions），或者*变体*（variants）相似。"
+
+#: LanguageGuide/Enumerations.md:330
+msgid ""
+"For example, suppose an inventory tracking system needs to\n"
+"track products by two different types of barcode.\n"
+"Some products are labeled with 1D barcodes in UPC format,\n"
+"which uses the numbers `0` to `9`.\n"
+"Each barcode has a number system digit,\n"
+"followed by five manufacturer code digits and five product code digits.\n"
+"These are followed by a check digit to verify that the code has been scanned correctly:"
+msgstr "例如，假设一个库存跟踪系统需要利用两种不同类型的条形码来跟踪商品。有些商品上标有使用 `0` 到 `9` 数字的 UPC 格式的一维条形码。每一个条形码都有一个代表数字系统的数字，该数字后接五位代表厂商代码的数字，接下来是五位代表产品代码的数字。最后一个数字是检查位，用来验证代码是否被正确扫描："
+
+#: LanguageGuide/Enumerations.md:340
+msgid ""
+"Other products are labeled with 2D barcodes in QR code format,\n"
+"which can use any ISO 8859-1 character\n"
+"and can encode a string up to 2,953 characters long:"
+msgstr "其他商品上标有 QR 码格式的二维码，它可以使用任何 ISO 8859-1 字符，并且可以编码一个最多拥有 2,953 个字符的字符串："
+
+#: LanguageGuide/Enumerations.md:346
+msgid ""
+"It's convenient for an inventory tracking system to store UPC barcodes\n"
+"as a tuple of four integers,\n"
+"and QR code barcodes as a string of any length."
+msgstr "这便于库存跟踪系统用包含四个整型值的元组存储 UPC 码，以及用任意长度的字符串储存 QR 码。"
+
+#: LanguageGuide/Enumerations.md:350
+msgid "In Swift, an enumeration to define product barcodes of either type might look like this:"
+msgstr "在 Swift 中，使用如下方式定义一个表示两种商品条形码的枚举："
+
+#: LanguageGuide/Enumerations.md:370
+msgid "This can be read as:"
+msgstr "这段代码可以这么理解："
+
+#: LanguageGuide/Enumerations.md:372
+msgid ""
+"“Define an enumeration type called `Barcode`,\n"
+"which can take either a value of `upc`\n"
+"with an associated value of type (`Int`, `Int`, `Int`, `Int`),\n"
+"or a value of `qrCode` with an associated value of type `String`.”"
+msgstr "“定义一个名为 `Barcode` 的枚举类型，它的一个成员值是具有 (`Int`，`Int`，`Int`，`Int`) 类型关联值的 `upc`，另一个成员值是具有 `String` 类型关联值的 `qrCode`。”"
+
+#: LanguageGuide/Enumerations.md:377
+msgid ""
+"This definition doesn't provide any actual `Int` or `String` values ---\n"
+"it just defines the *type* of associated values\n"
+"that `Barcode` constants and variables can store\n"
+"when they're equal to `Barcode.upc` or `Barcode.qrCode`."
+msgstr "这个定义不提供任何 `Int` 或 `String` 类型的关联值，它只是定义了当 `Barcode` 常量和变量等于 `Barcode.upc` 或 `Barcode.qrCode` 时可以存储的关联值的*类型*。"
+
+#: LanguageGuide/Enumerations.md:382
+msgid "You can then create new barcodes using either type:"
+msgstr "然后你可以使用任意一种条形码类型创建新的条形码，例如："
+
+#: LanguageGuide/Enumerations.md:396
+msgid ""
+"This example creates a new variable called `productBarcode`\n"
+"and assigns it a value of `Barcode.upc`\n"
+"with an associated tuple value of `(8, 85909, 51226, 3)`."
+msgstr "上面的例子创建了一个名为 `productBarcode` 的变量，并将 `Barcode.upc` 赋值给它，关联的元组值为 `(8, 85909, 51226, 3)`。"
+
+#: LanguageGuide/Enumerations.md:400
+msgid "You can assign the same product a different type of barcode:"
+msgstr "同一个商品可以分配不同类型的条形码，例如："
+
+#: LanguageGuide/Enumerations.md:414
+msgid ""
+"At this point,\n"
+"the original `Barcode.upc` and its integer values are replaced by\n"
+"the new `Barcode.qrCode` and its string value.\n"
+"Constants and variables of type `Barcode` can store either a `.upc` or a `.qrCode`\n"
+"(together with their associated values),\n"
+"but they can store only one of them at any given time."
+msgstr "这时，原始的 `Barcode.upc` 和其整数关联值被新的 `Barcode.qrCode` 和其字符串关联值所替代。`Barcode` 类型的常量和变量可以存储一个 `.upc` 或者一个 `.qrCode`（连同它们的关联值），但是在同一时间只能存储这两个值中的一个。"
+
+#: LanguageGuide/Enumerations.md:421
+msgid ""
+"You can check the different barcode types using a switch statement,\n"
+"similar to the example in\n"
+"<doc:Enumerations#Matching-Enumeration-Values-with-a-Switch-Statement>.\n"
+"This time, however,\n"
+"the associated values are extracted as part of the switch statement.\n"
+"You extract each associated value as a constant (with the `let` prefix)\n"
+"or a variable (with the `var` prefix)\n"
+"for use within the `switch` case's body:"
+msgstr "你可以使用一个 switch 语句来检查不同的条形码类型，和<doc:Enumerations#使用-Switch-语句匹配枚举值>中的例子一样。然而，这一次，关联值可以被提取出来作为 switch 语句的一部分。你可以在 `switch` 的 `case` 分支代码中提取每个关联值作为一个常量（用 `let` 前缀）或者作为一个变量（用 `var` 前缀）来使用："
+
+#: LanguageGuide/Enumerations.md:454
+msgid ""
+"If all of the associated values for an enumeration case\n"
+"are extracted as constants, or if all are extracted as variables,\n"
+"you can place a single `let` or `var` annotation before the case name, for brevity:"
+msgstr "如果一个枚举成员的所有关联值都被提取为常量，或者都被提取为变量，为了简洁，你可以只在成员名称前标注一个 `let` 或者 `var`："
+
+#: LanguageGuide/Enumerations.md:482
+msgid ""
+"When you're matching just one case of an enumeration ---\n"
+"for example,\n"
+"to extract its associated value ---\n"
+"you can use an `if`-`case` statement\n"
+"instead of writing a full switch statement.\n"
+"Here's what it looks like:"
+msgstr "当你只匹配枚举的一个 case 时——例如，要提取其关联值——你可以使用 `if`-`case` 语句，而不是编写完整的 switch 语句。代码如下所示："
+
+#: LanguageGuide/Enumerations.md:495
+msgid ""
+"Just like in the switch statement earlier,\n"
+"the `productBarcode` variable is matched against\n"
+"the pattern `.qrCode(let productCode)` here.\n"
+"And as in the switch case,\n"
+"writing `let` extracts the associated value as a constant.\n"
+"For more information about `if`-`case` statements,\n"
+"see <doc:ControlFlow#Patterns>."
+msgstr "就像前面的 switch 语句一样，这里将 `productBarcode` 变量与模式 `.qrCode(let productCode)` 进行匹配。与 switch case 中一样，编写 `let` 会将关联值提取为常量。有关 `if`-`case` 语句的更多信息，请参阅 <doc:ControlFlow#模式>。"
+
+#: LanguageGuide/Enumerations.md:503
+msgid "## Raw Values"
+msgstr "## 原始值"
+
+#: LanguageGuide/Enumerations.md:505
+msgid ""
+"The barcode example in <doc:Enumerations#Associated-Values>\n"
+"shows how cases of an enumeration can declare that they store\n"
+"associated values of different types.\n"
+"As an alternative to associated values,\n"
+"enumeration cases can come prepopulated with default values\n"
+"(called *raw values*),\n"
+"which are all of the same type."
+msgstr "在<doc:Enumerations#关联值>小节的条形码例子中，演示了如何声明存储不同类型关联值的枚举成员。作为关联值的替代选择，枚举成员可以被默认值（称为*原始值*）预填充，这些原始值的类型必须相同。"
+
+#: LanguageGuide/Enumerations.md:513
+msgid "Here's an example that stores raw ASCII values alongside named enumeration cases:"
+msgstr "这是一个使用 ASCII 码作为原始值的枚举："
+
+#: LanguageGuide/Enumerations.md:535
+msgid ""
+"Here, the raw values for an enumeration called `ASCIIControlCharacter`\n"
+"are defined to be of type `Character`,\n"
+"and are set to some of the more common ASCII control characters.\n"
+"`Character` values are described in <doc:StringsAndCharacters>."
+msgstr "上面的例子中，枚举类型 `ASCIIControlCharacter` 的原始值类型被定义为 `Character`，并设置了一些比较常见的 ASCII 控制字符。`Character` 的描述详见<doc:StringsAndCharacters>部分。"
+
+#: LanguageGuide/Enumerations.md:540
+msgid ""
+"Raw values can be\n"
+"strings, characters, or any of the integer or floating-point number types.\n"
+"Each raw value must be unique within its enumeration declaration."
+msgstr "原始值可以是字符串、字符，或者任意整型值或浮点型值。每个原始值在枚举声明中必须是唯一的。"
+
+#: LanguageGuide/Enumerations.md:544
+msgid ""
+"Although you can use both raw values and associated values\n"
+"to give an enumeration an additional value,\n"
+"it's important to understand the difference between them.\n"
+"You pick the raw value for an enumeration case\n"
+"when you define that enumeration case in your code,\n"
+"such as the three ASCII codes above.\n"
+"The raw value for a particular enumeration case is always the same.\n"
+"In contrast,\n"
+"you pick associated values when you create a new constant or variable\n"
+"using one of the enumeration's cases,\n"
+"and you can pick a different value each time you do so."
+msgstr "虽然你可以使用原始值和关联值来为枚举提供附加值，但理解它们之间的区别很重要。你在代码中定义枚举 case 时选择该枚举 case 的原始值，例如上面的三个 ASCII 码。特定枚举 case 的原始值始终相同。相反，你在使用枚举的某个 case 创建新常量或变量时选择关联值，并且每次可以选择不同的值。"
+
+#: LanguageGuide/Enumerations.md:556
+msgid "### Implicitly Assigned Raw Values"
+msgstr "### 原始值的隐式赋值"
+
+#: LanguageGuide/Enumerations.md:558
+msgid ""
+"When you're working with enumerations that store integer or string raw values,\n"
+"you don't have to explicitly assign a raw value for each case.\n"
+"When you don't, Swift automatically assigns the values for you."
+msgstr "在使用原始值为整数或者字符串类型的枚举时，不需要显式地为每一个枚举成员设置原始值，当你没有手动赋值时，Swift 将会自动为你赋值。"
+
+#: LanguageGuide/Enumerations.md:562
+msgid ""
+"For example, when integers are used for raw values,\n"
+"the implicit value for each case is one more than the previous case.\n"
+"If the first case doesn't have a value set, its value is `0`."
+msgstr "例如，当使用整数作为原始值时，隐式赋值的值依次递增 1。如果第一个枚举成员没有设置原始值，其原始值将为 `0`。"
+
+#: LanguageGuide/Enumerations.md:566
+msgid ""
+"The enumeration below is a refinement of the earlier `Planet` enumeration,\n"
+"with integer raw values to represent each planet's order from the sun:"
+msgstr "下面的枚举是对之前 `Planet` 这个枚举的一个细化，利用整型的原始值来表示每个行星在太阳系中的顺序："
+
+#: LanguageGuide/Enumerations.md:585
+msgid ""
+"In the example above,\n"
+"`Planet.mercury` has an explicit raw value of `1`,\n"
+"`Planet.venus` has an implicit raw value of `2`, and so on."
+msgstr "在上面的例子中，`Planet.mercury` 的显式原始值为 `1`，`Planet.venus` 的隐式原始值为 `2`，依此类推。"
+
+#: LanguageGuide/Enumerations.md:589
+msgid ""
+"When strings are used for raw values,\n"
+"the implicit value for each case is the text of that case's name."
+msgstr "当使用字符串作为枚举类型的原始值时，每个枚举成员的隐式原始值为该枚举成员的名称。"
+
+#: LanguageGuide/Enumerations.md:592
+msgid ""
+"The enumeration below is a refinement of the earlier `CompassPoint` enumeration,\n"
+"with string raw values to represent each direction's name:"
+msgstr "下面的例子是前面 `CompassPoint` 枚举的细化，使用字符串类型的原始值来表示各个方向的名称："
+
+#: LanguageGuide/Enumerations.md:611
+msgid ""
+"In the example above,\n"
+"`CompassPoint.south` has an implicit raw value of `\"south\"`, and so on."
+msgstr "上面例子中，`CompassPoint.south` 拥有隐式原始值 `\"south\"`，依此类推。"
+
+#: LanguageGuide/Enumerations.md:614
+msgid "You access the raw value of an enumeration case with its `rawValue` property:"
+msgstr "使用枚举成员的 `rawValue` 属性可以访问该枚举成员的原始值："
+
+#: LanguageGuide/Enumerations.md:638
+msgid "### Initializing from a Raw Value"
+msgstr "### 使用原始值初始化枚举实例"
+
+#: LanguageGuide/Enumerations.md:640
+msgid ""
+"If you define an enumeration with a raw-value type,\n"
+"the enumeration automatically receives an initializer\n"
+"that takes a value of the raw value's type (as a parameter called `rawValue`)\n"
+"and returns either an enumeration case or `nil`.\n"
+"You can use this initializer to try to create a new instance of the enumeration."
+msgstr "如果在定义枚举类型的时候使用了原始值，那么将会自动获得一个构造器，这个构造器接收一个叫做 `rawValue` 的参数，参数类型即为原始值的类型，返回值则是枚举成员或 `nil`。你可以使用这个构造器来创建一个新的枚举实例。"
+
+#: LanguageGuide/Enumerations.md:646
+msgid "This example identifies Uranus from its raw value of `7`:"
+msgstr "这个例子利用原始值 `7` 创建了枚举成员 `Uranus`："
+
+#: LanguageGuide/Enumerations.md:665
+msgid ""
+"Not all possible `Int` values will find a matching planet, however.\n"
+"Because of this, the raw value initializer always returns an *optional* enumeration case.\n"
+"In the example above, `possiblePlanet` is of type `Planet?`,\n"
+"or “optional `Planet`.”"
+msgstr "然而，并非所有 `Int` 值都可以找到一个匹配的行星。因此，原始值构造器总是返回一个*可选的*枚举成员。在上面的例子中，`possiblePlanet` 是 `Planet?` 类型，或者说“可选的 `Planet`”。"
+
+#: LanguageGuide/Enumerations.md:670
+msgid ""
+"> Note: The raw value initializer is a failable initializer,\n"
+"> because not every raw value will return an enumeration case.\n"
+"> For more information, see <doc:Declarations#Failable-Initializers>."
+msgstr ""
+"> 注意:\n"
+">原始值构造器是一个可失败构造器，因为并不是每一个原始值都有与之对应的枚举成员。更多信息请参阅<doc:Declarations#可失败的构造器>。"
+
+#: LanguageGuide/Enumerations.md:674
+msgid ""
+"If you try to find a planet with a position of `11`,\n"
+"the optional `Planet` value returned by the raw value initializer will be `nil`:"
+msgstr "如果你试图寻找一个位置为 `11` 的行星，通过原始值构造器返回的可选 `Planet` 值将是 `nil`："
+
+#: LanguageGuide/Enumerations.md:711
+msgid ""
+"This example uses optional binding to try to access a planet with a raw value of `11`.\n"
+"The statement `if let somePlanet = Planet(rawValue: 11)` creates an optional `Planet`,\n"
+"and sets `somePlanet` to the value of that optional `Planet` if it can be retrieved.\n"
+"In this case, it isn't possible to retrieve a planet with a position of `11`,\n"
+"and so the `else` branch is executed instead."
+msgstr "这个例子使用了可选绑定（optional binding），试图通过原始值 `11` 来访问一个行星。`if let somePlanet = Planet(rawValue: 11)` 语句创建了一个可选 `Planet`，如果可选 `Planet` 的值存在，就会赋值给 `somePlanet`。在这个例子中，无法检索到位置为 `11` 的行星，所以 `else` 分支被执行。"
+
+#: LanguageGuide/Enumerations.md:722
+msgid "## Recursive Enumerations"
+msgstr "## 递归枚举"
+
+#: LanguageGuide/Enumerations.md:724
+msgid ""
+"A *recursive enumeration* is an enumeration\n"
+"that has another instance of the enumeration\n"
+"as the associated value for one or more of the enumeration cases.\n"
+"You indicate that an enumeration case is recursive\n"
+"by writing `indirect` before it,\n"
+"which tells the compiler to insert the necessary layer of indirection."
+msgstr "*递归枚举*是一种枚举类型，其中一个或多个枚举成员的关联值是同一种枚举的另一个实例。你可以在枚举成员前加上 `indirect` 来表示该成员可递归。使用递归枚举时，编译器会插入一个间接层。"
+
+#: LanguageGuide/Enumerations.md:731
+msgid "For example, here is an enumeration that stores simple arithmetic expressions:"
+msgstr "例如，下面的例子中，枚举类型存储了简单的算术表达式："
+
+#: LanguageGuide/Enumerations.md:753
+msgid ""
+"You can also write `indirect` before the beginning of the enumeration\n"
+"to enable indirection for all of the enumeration's cases that have an associated value:"
+msgstr "你也可以在枚举类型前面加上 `indirect` 关键字来表明它的所有成员都是可递归的："
+
+#: LanguageGuide/Enumerations.md:776
+msgid ""
+"This enumeration can store three kinds of arithmetic expressions:\n"
+"a plain number,\n"
+"the addition of two expressions,\n"
+"and the multiplication of two expressions.\n"
+"The `addition` and `multiplication` cases have associated values\n"
+"that are also arithmetic expressions ---\n"
+"these associated values make it possible to nest expressions.\n"
+"For example, the expression `(5 + 4) * 2`\n"
+"has a number on the right-hand side of the multiplication\n"
+"and another expression on the left-hand side of the multiplication.\n"
+"Because the data is nested,\n"
+"the enumeration used to store the data also needs to support nesting ---\n"
+"this means the enumeration needs to be recursive.\n"
+"The code below shows the `ArithmeticExpression` recursive enumeration\n"
+"being created for `(5 + 4) * 2`:"
+msgstr "上面定义的枚举类型可以存储三种算术表达式：纯数字、两个表达式相加、两个表达式相乘。枚举成员 `addition` 和 `multiplication` 的关联值也是算术表达式——这些关联值可以嵌套表达式。例如，表达式 `(5 + 4) * 2`，乘号右边是一个数字，左边则是另一个表达式。因为数据是嵌套的，因而用来存储数据的枚举类型也需要支持这种嵌套——这意味着枚举类型需要支持递归。下面的代码展示了使用 `ArithmeticExpression` 这个递归枚举创建表达式 `(5 + 4) * 2`："
+
+#: LanguageGuide/Enumerations.md:810
+msgid ""
+"A recursive function is a straightforward way\n"
+"to work with data that has a recursive structure.\n"
+"For example, here's a function that evaluates an arithmetic expression:"
+msgstr "要操作具有递归性质的数据结构，使用递归函数是一种直截了当的方式。例如，下面是一个对算术表达式求值的函数："
+
+#: LanguageGuide/Enumerations.md:850
+msgid ""
+"This function evaluates a plain number\n"
+"by simply returning the associated value.\n"
+"It evaluates an addition or multiplication\n"
+"by evaluating the expression on the left-hand side,\n"
+"evaluating the expression on the right-hand side,\n"
+"and then adding them or multiplying them."
+msgstr "该函数如果遇到纯数字，就直接返回该数字的值。如果遇到的是加法或乘法运算，则分别计算左边表达式和右边表达式的值，然后相加或相乘。"

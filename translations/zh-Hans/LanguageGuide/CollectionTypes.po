@@ -1,0 +1,894 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/CollectionTypes.md:1
+msgid "# Collection Types"
+msgstr "# 集合类型"
+
+#: LanguageGuide/CollectionTypes.md:3
+msgid "Organize data using arrays, sets, and dictionaries."
+msgstr "使用数组、集合和字典组织数据。"
+
+#: LanguageGuide/CollectionTypes.md:5
+msgid ""
+"Swift provides three primary *collection types*,\n"
+"known as arrays, sets, and dictionaries,\n"
+"for storing collections of values.\n"
+"Arrays are ordered collections of values.\n"
+"Sets are unordered collections of unique values.\n"
+"Dictionaries are unordered collections of key-value associations."
+msgstr "Swift 提供了三种主要的 **集合类型**，分别是数组、集合和字典，用于存储值集合。数组是有序的值集合。集合是无序的唯一值集合。字典是无序的键值对关联集合。"
+
+#: LanguageGuide/CollectionTypes.md:14
+msgid ""
+"Arrays, sets, and dictionaries in Swift are always clear about\n"
+"the types of values and keys that they can store.\n"
+"This means that you can't insert a value of the wrong type\n"
+"into a collection by mistake.\n"
+"It also means you can be confident about the type of values\n"
+"you will retrieve from a collection."
+msgstr "Swift 中的数组、集合和字典对于它们可以存储的值和键的类型始终是明确的。这意味着你不能错误地将一个类型不匹配的值插入到集合中。同时，这也意味着你可以放心地知道从集合中取出的值的类型。"
+
+#: LanguageGuide/CollectionTypes.md:21
+msgid ""
+"> Note: Swift's array, set, and dictionary types are implemented as *generic collections*.\n"
+"> For more about generic types and collections, see <doc:Generics>."
+msgstr ""
+"> 注意: Swift 的数组、集合和字典类型是作为 **泛型集合** 实现的。\n"
+"> 有关泛型类型和集合的更多信息，请参阅 <doc:Generics>."
+
+#: LanguageGuide/CollectionTypes.md:36
+msgid "## Mutability of Collections"
+msgstr "## 集合的可变性"
+
+#: LanguageGuide/CollectionTypes.md:38
+msgid ""
+"If you create an array, a set, or a dictionary, and assign it to a variable,\n"
+"the collection that's created will be *mutable*.\n"
+"This means that you can change (or *mutate*) the collection after it's created\n"
+"by adding, removing, or changing items in the collection.\n"
+"If you assign an array, a set, or a dictionary to a constant,\n"
+"that collection is *immutable*,\n"
+"and its size and contents can't be changed."
+msgstr "如果你创建一个数组、集合或字典，并将其赋值给一个变量，则创建的集合将是 **可变的**。这意味着，在创建集合后，你可以通过添加、删除或更改集合中的元素来改变（或称为 **变异**）集合。如果你将数组、集合或字典分配给常量，则该集合是 **不可变的**，并且其大小和内容无法更改。"
+
+#: LanguageGuide/CollectionTypes.md:46
+msgid ""
+"> Note: It's good practice to create immutable collections\n"
+"> in all cases where the collection doesn't need to change.\n"
+"> Doing so makes it easier for you to reason about your code\n"
+"> and enables the Swift compiler to optimize the performance of\n"
+"> the collections you create."
+msgstr "> 注意: 在所有不需要更改的情况下，创建不可变集合是一种良好的实践。这样做可以使你更容易理解代码，并使 Swift 编译器能够优化你创建的集合的性能。"
+
+#: LanguageGuide/CollectionTypes.md:52
+msgid "## Arrays"
+msgstr "## 数组"
+
+#: LanguageGuide/CollectionTypes.md:54
+msgid ""
+"An *array* stores values of the same type in an ordered list.\n"
+"The same value can appear in an array multiple times at different positions."
+msgstr "**数组** 将相同类型的值存储在一个有序列表中。相同的值可以在数组中以不同位置多次出现。"
+
+#: LanguageGuide/CollectionTypes.md:57
+msgid ""
+"> Note: Swift's `Array` type is bridged to Foundation's `NSArray` class.\n"
+">\n"
+"> For more information about using `Array` with Foundation and Cocoa,\n"
+"> see [Bridging Between Array and NSArray](https://developer.apple.com/documentation/swift/array#Bridging-Between-Array-and-NSArray)."
+msgstr ""
+"> 注意: Swift 的 `Array` 类型与 Foundation 的 `NSArray` 类进行了桥接。\n"
+">\n"
+"> 有关如何在 Foundation 和 Cocoa 中使用 `Array` 的更多信息，请参阅 [Bridging Between Array and NSArray](https://developer.apple.com/documentation/swift/array#Bridging-Between-Array-and-NSArray)。"
+
+#: LanguageGuide/CollectionTypes.md:62
+msgid "### Array Type Shorthand Syntax"
+msgstr "### 数组类型简写语法"
+
+#: LanguageGuide/CollectionTypes.md:64
+msgid ""
+"The type of a Swift array is written in full as `Array<Element>`,\n"
+"where `Element` is the type of values the array is allowed to store.\n"
+"You can also write the type of an array in shorthand form as `[Element]`.\n"
+"Although the two forms are functionally identical,\n"
+"the shorthand form is preferred\n"
+"and is used throughout this guide when referring to the type of an array."
+msgstr "Swift 数组的类型完整写作 `Array<Element>`，其中 `Element` 是数组允许存储的值的类型。你也可以以简写形式 `[Element]` 来表示数组的类型。虽然这两种形式在功能上是相同的，但简写形式更受欢迎，并且在本指南中提到数组类型时将优先使用这种形式。"
+
+#: LanguageGuide/CollectionTypes.md:71
+msgid "### Creating an Empty Array"
+msgstr "### 创建空数组"
+
+#: LanguageGuide/CollectionTypes.md:73
+msgid ""
+"You can create an empty array in Swift using two approaches.\n"
+"If the context already provides type information,\n"
+"such as a function argument or an already typed variable or constant,\n"
+"you can use an empty array literal,\n"
+"which is written as `[]`\n"
+"(an empty pair of square brackets):"
+msgstr "在 Swift 中，你可以使用两种方法来创建空数组。如果上下文已经提供了类型信息，例如一个函数参数，或者一个已经明确类型的变量或常量，那么你可以使用一个空数组字面量，它写作 `[]`（一对空的方括号）："
+
+#: LanguageGuide/CollectionTypes.md:96
+msgid ""
+"Alternatively, you can create an empty array of a certain type\n"
+"using explicit initializer syntax,\n"
+"by writing the element type in square brackets\n"
+"followed by parentheses ---\n"
+"for example, `[Int]()` in the following:"
+msgstr "或者，你可以使用显式的初始化器语法来创建某种特定类型的空数组，即在方括号中写入元素类型，后面再跟上一对圆括号——例如下面代码中的 `[Int]()`："
+
+#: LanguageGuide/CollectionTypes.md:108
+msgid ""
+"Both approaches produce the same result.\n"
+"However,\n"
+"an empty array literal is shorter and usually easier to read."
+msgstr "这两种方法效果相同。不过，空数组字面量写法更短，通常也更易读。"
+
+#: LanguageGuide/CollectionTypes.md:112
+msgid ""
+"In both cases, you can use the empty array literal (`[]`) to\n"
+"reassign an empty array to an existing variable:"
+msgstr "无论使用哪种初始化方法，你都可以使用空数组字面量 (`[]`)将一个空数组重新赋值给一个已存在的变量："
+
+#: LanguageGuide/CollectionTypes.md:134
+msgid "### Creating an Array with a Default Value"
+msgstr "### 使用默认值创建数组"
+
+#: LanguageGuide/CollectionTypes.md:136
+msgid ""
+"Swift's `Array` type also provides\n"
+"an initializer for creating an array of a certain size\n"
+"with all of its values set to the same default value.\n"
+"You pass this initializer\n"
+"a default value of the appropriate type (called `repeating`):\n"
+"and the number of times that value is repeated in the new array (called `count`):"
+msgstr "Swift 的 `Array` 类型还提供了一个构造器，用于创建特定大小的数组，其所有值都设置为相同的默认值。你向此构造器传递适当类型的默认值（称为 `repeating`）：以及该值在新数组中重复的次数（称为 `count`）："
+
+#: LanguageGuide/CollectionTypes.md:158
+msgid "### Creating an Array by Adding Two Arrays Together"
+msgstr "### 通过合并两个数组创建一个新数组"
+
+#: LanguageGuide/CollectionTypes.md:160
+msgid ""
+"You can create a new array by adding together two existing arrays with compatible types\n"
+"with the addition operator (`+`).\n"
+"The new array's type is inferred from the type of the two arrays you add together:"
+msgstr "你可以通过使用加法运算符（`+`） 将两个具有兼容类型的现有数组相加来创建新数组。新数组的类型是从你相加的两个数组的类型推断出来的："
+
+#: LanguageGuide/CollectionTypes.md:199
+msgid "### Creating an Array with an Array Literal"
+msgstr "### 使用数组字面量创建数组"
+
+#: LanguageGuide/CollectionTypes.md:201
+msgid ""
+"You can also initialize an array with an *array literal*,\n"
+"which is a shorthand way to write one or more values as an array collection.\n"
+"An array literal is written as a list of values, separated by commas,\n"
+"surrounded by a pair of square brackets:"
+msgstr "你还可以使用 **数组字面量** 来初始化数组，这是将一个或多个值写入数组集合的简写方法。数组字面量以值列表的形式写入，用逗号分隔，用一对方括号括起来："
+
+#: LanguageGuide/CollectionTypes.md:210
+msgid "The example below creates an array called `shoppingList` to store `String` values:"
+msgstr "下面的示例创建了一个名为 `shoppingList` 的数组来存储 `String` 值："
+
+#: LanguageGuide/CollectionTypes.md:226
+msgid ""
+"The `shoppingList` variable is declared as\n"
+"“an array of string values”, written as `[String]`.\n"
+"Because this particular array has specified a value type of `String`,\n"
+"it's allowed to store `String` values only.\n"
+"Here, the `shoppingList` array is initialized with two `String` values\n"
+"(`\"Eggs\"` and `\"Milk\"`), written within an array literal."
+msgstr "`shoppingList` 变量被声明为“字符串值数组”，写作 `[String]`。由于该数组指定了值类型为 `String`，因此它只允许存储 `String` 类型的值。在这里，`shoppingList` 数组通过数组字面量初始化了两个 `String` 值（`\"Eggs\"` 和 `\"Milk\"`）。"
+
+#: LanguageGuide/CollectionTypes.md:233
+msgid ""
+"> Note: The `shoppingList` array is declared as a variable (with the `var` introducer)\n"
+"> and not a constant (with the `let` introducer)\n"
+"> because more items are added to the shopping list in the examples below."
+msgstr "> 注意: `shoppingList` 数组被声明为变量（使用 `var` 关键字）而不是常量（使用 `let` 关键字），因为在下面的示例中，更多的商品要被添加到购物清单中。"
+
+#: LanguageGuide/CollectionTypes.md:237
+msgid ""
+"In this case, the array literal contains two `String` values and nothing else.\n"
+"This matches the type of the `shoppingList` variable's declaration\n"
+"(an array that can only contain `String` values),\n"
+"and so the assignment of the array literal is permitted\n"
+"as a way to initialize `shoppingList` with two initial items."
+msgstr "在这个例子中，数组字面量只包含两个 `String` 值，且没有其他内容。这与 `shoppingList` 变量的声明类型（一个只能包含 `String` 值的数组）相匹配，因此允许使用这个数组字面量来初始化 `shoppingList`，并包含两个初始项目。"
+
+#: LanguageGuide/CollectionTypes.md:243
+msgid ""
+"Thanks to Swift's type inference,\n"
+"you don't have to write the type of the array\n"
+"if you're initializing it with an array literal containing values of the same type.\n"
+"The initialization of `shoppingList` could have been written in a shorter form instead:"
+msgstr "得益于 Swift 的类型推断功能，如果你使用包含相同类型值的数组字面量进行初始化，则无需显式地写出数组的类型。`shoppingList` 的初始化可以改为以更简短的形式编写："
+
+#: LanguageGuide/CollectionTypes.md:260
+msgid ""
+"Because all values in the array literal are of the same type,\n"
+"Swift can infer that `[String]` is\n"
+"the correct type to use for the `shoppingList` variable."
+msgstr "因为数组字面量中的所有值都是相同的类型，Swift 可以推断出 `[String]` 是 `shoppingList` 变量应该使用的正确类型。"
+
+#: LanguageGuide/CollectionTypes.md:264
+msgid ""
+"You can include a comma after last value in an array literal,\n"
+"which is known as a *trailing comma*:"
+msgstr "你可以在数组字面量的最后一个值后面加上一个逗号，这称为*尾随逗号*："
+
+#: LanguageGuide/CollectionTypes.md:274
+msgid ""
+"Because the trailing comma makes every line end the same way,\n"
+"it's a useful way to write arrays like the one above\n"
+"that have one value per line.\n"
+"When you change the array,\n"
+"you only need to add, remove, or reorder values ---\n"
+"you don't have to add or remove commas."
+msgstr "因为尾随逗号使每一行的结尾都一样，所以在编写像上面这样每行一个值的数组时，这是一种很有用的方式。当你修改数组时，你只需要添加、删除或重新排列值 —— 而不需要添加或删除逗号。"
+
+#: LanguageGuide/CollectionTypes.md:281
+msgid "### Accessing and Modifying an Array"
+msgstr "### 访问和修改数组"
+
+#: LanguageGuide/CollectionTypes.md:283
+msgid ""
+"You access and modify an array through its methods and properties,\n"
+"or by using subscript syntax."
+msgstr "你可以通过数组的方法和属性或使用下标语法来访问和修改数组。"
+
+#: LanguageGuide/CollectionTypes.md:286
+msgid "To find out the number of items in an array, check its read-only `count` property:"
+msgstr "要找出数组中的项数，可以检查其只读属性 `count`："
+
+#: LanguageGuide/CollectionTypes.md:302 LanguageGuide/CollectionTypes.md:777 LanguageGuide/CollectionTypes.md:1238
+msgid ""
+"Use the Boolean `isEmpty` property\n"
+"as a shortcut for checking whether the `count` property is equal to `0`:"
+msgstr "使用布尔值 `isEmpty` 属性作为检查 `count` 属性是否等于 `0` 的快捷方式："
+
+#: LanguageGuide/CollectionTypes.md:327
+msgid "You can add a new item to the end of an array by calling the array's `append(_:)` method:"
+msgstr "你可以通过调用数组的 `append(_:)` 方法将新元素添加到数组的末尾："
+
+#: LanguageGuide/CollectionTypes.md:344
+msgid ""
+"Alternatively, append an array of one or more compatible items\n"
+"with the addition assignment operator (`+=`):"
+msgstr "或者，可以使用加法赋值运算符（`+=`）将一个或多个兼容项的数组追加到现有数组中："
+
+#: LanguageGuide/CollectionTypes.md:367
+msgid ""
+"Retrieve a value from the array by using *subscript syntax*,\n"
+"passing the index of the value you want to retrieve within square brackets\n"
+"immediately after the name of the array:"
+msgstr "使用 **下标语法** 从数组中检索值，在数组名称后面的方括号内传递要检索的值的索引："
+
+#: LanguageGuide/CollectionTypes.md:386
+msgid ""
+"> Note: The first item in the array has an index of `0`, not `1`.\n"
+"> Arrays in Swift are always zero-indexed."
+msgstr "> 注意: 数组中的第一项的索引为 `0`，而不是 `1`。Swift 中的数组始终是零索引的。"
+
+#: LanguageGuide/CollectionTypes.md:389
+msgid "You can use subscript syntax to change an existing value at a given index:"
+msgstr "你可以使用下标语法来更改给定索引处的现有值："
+
+#: LanguageGuide/CollectionTypes.md:406
+msgid ""
+"When you use subscript syntax,\n"
+"the index you specify needs to be valid.\n"
+"For example, writing `shoppingList[shoppingList.count] = \"Salt\"`\n"
+"to try to append an item to the end of the array\n"
+"results in a runtime error."
+msgstr "当你使用下标语法时，你指定的索引需要有效。例如，编写 `shoppingList[shoppingList.count] = \"Salt\"` 以尝试将项目追加到数组末尾会导致运行时错误。"
+
+#: LanguageGuide/CollectionTypes.md:418
+msgid ""
+"You can also use subscript syntax to change a range of values at once,\n"
+"even if the replacement set of values has a different length than the range you are replacing.\n"
+"The following example replaces `\"Chocolate Spread\"`, `\"Cheese\"`, and `\"Butter\"`\n"
+"with `\"Bananas\"` and `\"Apples\"`:"
+msgstr "你还可以使用下标语法一次更改一个范围的值，即使替换值集的长度与要替换的范围不同。以下示例将 `\"Chocolate Spread\"`, `\"Cheese\"` 和 `\"Butter\"` 替换为 `\"Bananas\"` 和 `\"Apples\"`："
+
+#: LanguageGuide/CollectionTypes.md:438
+msgid ""
+"To insert an item into the array at a specified index,\n"
+"call the array's `insert(_:at:)` method:"
+msgstr "要将项目插入数组中指定索引处，请调用数组的 `insert(_:at:)` 方法："
+
+#: LanguageGuide/CollectionTypes.md:459
+msgid ""
+"This call to the `insert(_:at:)` method inserts a new item with a value of `\"Maple Syrup\"`\n"
+"at the very beginning of the shopping list,\n"
+"indicated by an index of `0`."
+msgstr "对 `insert(_:at:)` 方法的调用会在购物清单的最开头插入一个值为 `\"Maple Syrup\"` 的新项目，由索引 `0` 表示。"
+
+#: LanguageGuide/CollectionTypes.md:463
+msgid ""
+"Similarly, you remove an item from the array with the `remove(at:)` method.\n"
+"This method removes the item at the specified index and returns the removed item\n"
+"(although you can ignore the returned value if you don't need it):"
+msgstr "同样，使用 `remove(at:)` 方法从数组中删除项目。此方法删除指定索引处的项目并返回已删除的项目（如果你不需要，可以忽略返回的值）："
+
+#: LanguageGuide/CollectionTypes.md:487
+msgid ""
+"> Note: If you try to access or modify a value for an index\n"
+"> that's outside of an array's existing bounds,\n"
+"> you will trigger a runtime error.\n"
+"> You can check that an index is valid before using it\n"
+"> by comparing it to the array's `count` property.\n"
+"> The largest valid index in an array is `count - 1`\n"
+"> because arrays are indexed from zero ---\n"
+"> however, when `count` is `0` (meaning the array is empty),\n"
+"> there are no valid indexes."
+msgstr "> 注意: 如果你尝试访问或修改超出数组现有边界的索引的值，将触发运行时错误。你可以在使用索引之前通过将其与数组的 `count` 属性进行比较来检查索引是否有效。数组中最大的有效索引是 `count - 1`，因为数组是从零开始编制索引的，---但是，当 `count` 为 `0`（意味着数组为空）时，没有有效的索引。"
+
+#: LanguageGuide/CollectionTypes.md:497
+msgid ""
+"Any gaps in an array are closed when an item is removed,\n"
+"and so the value at index `0` is once again equal to `\"Six eggs\"`:"
+msgstr "当删除一个项目时，数组中的任何间隙都会被关闭，因此索引 `0` 处的值再次等于 `\"Six eggs\"`："
+
+#: LanguageGuide/CollectionTypes.md:515
+msgid ""
+"If you want to remove the final item from an array,\n"
+"use the `removeLast()` method rather than the `remove(at:)` method\n"
+"to avoid the need to query the array's `count` property.\n"
+"Like the `remove(at:)` method, `removeLast()` returns the removed item:"
+msgstr "如果要从数组中删除最后一项，请使用 `removeLast()` 方法而不是 `remove(at:)` 方法，以避免查询数组的 `count` 属性。与 `remove(at:)` 方法一样，`removeLast()` 返回已删除的项目："
+
+#: LanguageGuide/CollectionTypes.md:540
+msgid "### Iterating Over an Array"
+msgstr "### 遍历一个数组"
+
+#: LanguageGuide/CollectionTypes.md:542
+msgid "You can iterate over the entire set of values in an array with the `for`-`in` loop:"
+msgstr "你可以使用 `for`-`in` 循环遍历数组中整个的值的集合："
+
+#: LanguageGuide/CollectionTypes.md:570
+msgid ""
+"If you need the integer index of each item as well as its value,\n"
+"use the `enumerated()` method to iterate over the array instead.\n"
+"For each item in the array,\n"
+"the `enumerated()` method returns a tuple\n"
+"composed of an integer and the item.\n"
+"The integers start at zero and count up by one for each item;\n"
+"if you enumerate over a whole array,\n"
+"these integers match the items' indices.\n"
+"You can decompose the tuple into temporary constants or variables\n"
+"as part of the iteration:"
+msgstr "如果你需要每个项目的整数索引及其值，请使用 `enumerated()` 方法遍历数组。对于数组中的每个元素，`enumerated()` 方法返回一个由整数和项组成的元组。整数从 0 开始，每个项目按 1 计数; 如果枚举整个数组，则这些整数将与这元素的索引匹配。你可以将这些元组分解为临时常量或变量，作为遍历的一部分："
+
+#: LanguageGuide/CollectionTypes.md:607 LanguageGuide/CollectionTypes.md:897 LanguageGuide/CollectionTypes.md:1447
+msgid "For more about the `for`-`in` loop, see <doc:ControlFlow#For-In-Loops>."
+msgstr "有关 `for`-`in` 循环的更多信息，请参阅 <doc:ControlFlow#For-In-循环>."
+
+#: LanguageGuide/CollectionTypes.md:609
+msgid "## Sets"
+msgstr "## 集合"
+
+#: LanguageGuide/CollectionTypes.md:611
+msgid ""
+"A *set* stores distinct values of the same type\n"
+"in a collection with no defined ordering.\n"
+"You can use a set instead of an array when the order of items isn't important,\n"
+"or when you need to ensure that an item only appears once."
+msgstr "**集合** 将相同类型的不同值存储在没有定义序列化的集合中。当项的顺序不重要，或者需要确保项只出现一次时，可以使用集合而不是数组。"
+
+#: LanguageGuide/CollectionTypes.md:616
+msgid ""
+"> Note: Swift's `Set` type is bridged to Foundation's `NSSet` class.\n"
+">\n"
+"> For more information about using `Set` with Foundation and Cocoa,\n"
+"> see [Bridging Between Set and NSSet](https://developer.apple.com/documentation/swift/set#Bridging-Between-Set-and-NSSet)."
+msgstr ""
+"> 注意: Swift 的 `Set` 类型桥接到 Foundation 的 `NSSet` 类。\n"
+">\n"
+"> 有关将 `Set` 与 Foundation 和 Cocoa 一起使用的更多信息，请参阅 [Bridging Between Set and NSSet](https://developer.apple.com/documentation/swift/set#Bridging-Between-Set-and-NSSet)。"
+
+#: LanguageGuide/CollectionTypes.md:625
+msgid "### Hash Values for Set Types"
+msgstr "### 集合类型的哈希值"
+
+#: LanguageGuide/CollectionTypes.md:627
+msgid ""
+"A type must be *hashable* in order to be stored in a set ---\n"
+"that is, the type must provide a way to compute a *hash value* for itself.\n"
+"A hash value is an `Int` value that's the same for all objects that compare equally,\n"
+"such that if `a == b`,\n"
+"the hash value of `a` is equal to the hash value of `b`."
+msgstr "一个类型必须是 **可哈希的** 才能存储在集合中---也就是说，该类型必须提供一种为自身计算 **哈希值** 的方法。哈希值是一个 `Int` 类型的值，对于所有相等的对象，它们的哈希值相同。也就是说，如果 `a == b`，那么 `a` 的哈希值必须等于 `b` 的哈希值。"
+
+#: LanguageGuide/CollectionTypes.md:633
+msgid ""
+"All of Swift's basic types (such as `String`, `Int`, `Double`, and `Bool`)\n"
+"are hashable by default, and can be used as set value types or dictionary key types.\n"
+"Enumeration case values without associated values\n"
+"(as described in <doc:Enumerations>)\n"
+"are also hashable by default."
+msgstr "Swift 的所有基本类型（如 `String`、`Int`、`Double` 和 `Bool`）默认都是可哈希的，可以用作集合的值类型或字典的键类型。没有关联值的枚举 case 值（如 <doc:Enumerations> 中描述的那样）默认也是可哈希的。"
+
+#: LanguageGuide/CollectionTypes.md:639
+msgid ""
+"> Note: You can use your own custom types as set value types or dictionary key types\n"
+"> by making them conform to the `Hashable` protocol\n"
+"> from the Swift standard library.\n"
+"> For information about implementing the required `hash(into:)` method,\n"
+"> see [`Hashable`](https://developer.apple.com/documentation/swift/hashable).\n"
+"> For information about conforming to protocols, see <doc:Protocols>."
+msgstr "> 注意: 你可以通过让自定义类型遵循 Swift 标准库中的 `Hashable` 协议，将它们用作集合的值类型或字典的键类型。有关实现所需 `hash(into:)` 方法的信息，请参阅 [`Hashable`](https://developer.apple.com/documentation/swift/hashable)。有关遵守协议的信息，请参阅 <doc:Protocols>。"
+
+#: LanguageGuide/CollectionTypes.md:646
+msgid "### Set Type Syntax"
+msgstr "### 集类型语法"
+
+#: LanguageGuide/CollectionTypes.md:648
+msgid ""
+"The type of a Swift set is written as `Set<Element>`,\n"
+"where `Element` is the type that the set is allowed to store.\n"
+"Unlike arrays, sets don't have an equivalent shorthand form."
+msgstr "Swift 集合的类型写作 `Set<Element>`，其中 `Element` 是集合允许存储的类型。与数组不同，集合没有相应的简写形式。"
+
+#: LanguageGuide/CollectionTypes.md:652
+msgid "### Creating and Initializing an Empty Set"
+msgstr "### 创建和初始化一个空集"
+
+#: LanguageGuide/CollectionTypes.md:654
+msgid ""
+"You can create an empty set of a certain type\n"
+"using initializer syntax:"
+msgstr "你可以使用构造器语法创建一个特定类型的空集："
+
+#: LanguageGuide/CollectionTypes.md:673
+msgid ""
+"> Note: The type of the `letters` variable is inferred to be `Set<Character>`,\n"
+"> from the type of the initializer."
+msgstr "> 注意: `letters` 变量的类型根据构造器的类型推断为 `Set<Character>`。"
+
+#: LanguageGuide/CollectionTypes.md:676
+msgid ""
+"Alternatively, if the context already provides type information,\n"
+"such as a function argument or an already typed variable or constant,\n"
+"you can create an empty set with an empty array literal:"
+msgstr "或者如果上下文已经提供了类型信息，例如函数参数或已经定义类型的变量或常量，你可以使用空数组字面量创建一个空集合："
+
+#: LanguageGuide/CollectionTypes.md:699
+msgid "### Creating a Set with an Array Literal"
+msgstr "### 使用数组字面量创建集合"
+
+#: LanguageGuide/CollectionTypes.md:701
+msgid ""
+"You can also initialize a set with an array literal,\n"
+"as a shorthand way to write one or more values as a set collection."
+msgstr "你也可以使用数组字面量初始化一个集合，这是一种将一个或多个值写入集合的简写方式。"
+
+#: LanguageGuide/CollectionTypes.md:704
+msgid "The example below creates a set called `favoriteGenres` to store `String` values:"
+msgstr "下面的示例创建了一个名为 `favoriteGenres` 的集合，用于存储 `String` 值："
+
+#: LanguageGuide/CollectionTypes.md:720
+msgid ""
+"The `favoriteGenres` variable is declared as\n"
+"“a set of `String` values”, written as `Set<String>`.\n"
+"Because this particular set has specified a value type of `String`,\n"
+"it's *only* allowed to store `String` values.\n"
+"Here, the `favoriteGenres` set is initialized with three `String` values\n"
+"(`\"Rock\"`, `\"Classical\"`, and `\"Hip hop\"`), written within an array literal."
+msgstr "`favoriteGenres` 变量被声明为“`String` 值的集合”，写作 `Set<String>`。由于该集合指定了值类型为 `String`，因此它 **只能** 存储 `String` 值。在这里，`favoriteGenres` 集合通过数组字面量初始化了三个 `String` 值（`\"Rock\"`、`\"Classical\"` 和 `\"Hip hop\"`）。"
+
+#: LanguageGuide/CollectionTypes.md:727
+msgid ""
+"> Note: The `favoriteGenres` set is declared as a variable (with the `var` introducer)\n"
+"> and not a constant (with the `let` introducer)\n"
+"> because items are added and removed in the examples below."
+msgstr "> 注意: `favoriteGenres` 集合被声明为变量（使用 `var` 关键字），而不是常量（使用 `let` 关键字），因为在后续的示例中会添加和移除元素。"
+
+#: LanguageGuide/CollectionTypes.md:731
+msgid ""
+"A set type can't be inferred from an array literal alone,\n"
+"so the type `Set` must be explicitly declared.\n"
+"However, because of Swift's type inference,\n"
+"you don't have to write the type of the set's elements\n"
+"if you're initializing it with an array literal\n"
+"that contains values of just one type.\n"
+"The initialization of `favoriteGenres` could have been written in a shorter form instead:"
+msgstr "集合类型无法仅通过数组字面量推断，因此必须显式声明类型 `Set`。但是，由于 Swift 的类型推断功能，如果你使用一个只包含单一类型值的数组字面量进行初始化，就无需写出集合元素的类型。`favoriteGenres` 的初始化可以用更简短的形式编写为："
+
+#: LanguageGuide/CollectionTypes.md:751
+msgid ""
+"Because all values in the array literal are of the same type,\n"
+"Swift can infer that `Set<String>` is\n"
+"the correct type to use for the `favoriteGenres` variable."
+msgstr "因为数组字面量中的所有值都是相同的类型，Swift 可以推断出 `Set<String>` 是 `favoriteGenres` 变量的正确类型。"
+
+#: LanguageGuide/CollectionTypes.md:755
+msgid "### Accessing and Modifying a Set"
+msgstr "### 访问和修改集合"
+
+#: LanguageGuide/CollectionTypes.md:757
+msgid "You access and modify a set through its methods and properties."
+msgstr "你可以通过集合的方法和属性来访问和修改集合。"
+
+#: LanguageGuide/CollectionTypes.md:759
+msgid ""
+"To find out the number of items in a set,\n"
+"check its read-only `count` property:"
+msgstr "要查找集合中的元素数量，可以检查其只读属性 `count`："
+
+#: LanguageGuide/CollectionTypes.md:802
+msgid "You can add a new item into a set by calling the set's `insert(_:)` method:"
+msgstr "你可以通过调用集合的 `insert(_:)` 方法将新元素添加到集合中："
+
+#: LanguageGuide/CollectionTypes.md:819
+msgid ""
+"You can remove an item from a set by calling the set's `remove(_:)` method,\n"
+"which removes the item if it's a member of the set,\n"
+"and returns the removed value,\n"
+"or returns `nil` if the set didn't contain it.\n"
+"Alternatively, all items in a set can be removed with its `removeAll()` method."
+msgstr "你可以通过调用集合的 `remove(_:)` 方法从集合中移除一个元素，该方法会在元素是集合的成员时将其移除，并返回被移除的值；如果集合中不包含该元素，则返回 `nil`。另外，可以使用 `removeAll()` 方法移除集合中的所有元素。"
+
+#: LanguageGuide/CollectionTypes.md:847
+msgid "To check whether a set contains a particular item, use the `contains(_:)` method."
+msgstr "要检查集合是否包含特定元素，可以使用 `contains(_:)` 方法。"
+
+#: LanguageGuide/CollectionTypes.md:871
+msgid "### Iterating Over a Set"
+msgstr "### 遍历集合"
+
+#: LanguageGuide/CollectionTypes.md:873
+msgid "You can iterate over the values in a set with a `for`-`in` loop."
+msgstr "你可以使用 `for`-`in` 循环遍历集合中的值。"
+
+#: LanguageGuide/CollectionTypes.md:899
+msgid ""
+"Swift's `Set` type doesn't have a defined ordering.\n"
+"To iterate over the values of a set in a specific order,\n"
+"use the `sorted()` method,\n"
+"which returns the set's elements as an array\n"
+"sorted using the `<` operator."
+msgstr "Swift 的 `Set` 类型没有定义的顺序。要按特定顺序遍历集合中的值，可以使用 `sorted()` 方法，该方法返回集合的元素作为一个数组，并按 `<` 运算符排序。"
+
+#: LanguageGuide/CollectionTypes.md:927
+msgid "## Performing Set Operations"
+msgstr "## 执行集合操作"
+
+#: LanguageGuide/CollectionTypes.md:929
+msgid ""
+"You can efficiently perform fundamental set operations,\n"
+"such as combining two sets together,\n"
+"determining which values two sets have in common,\n"
+"or determining whether two sets contain all, some, or none of the same values."
+msgstr "你可以高效地执行基本的集合操作，例如将两个集合组合在一起、确定两个集合之间的共同值，或判断两个集合是否包含相同的所有值、部分值或没有相同的值。"
+
+#: LanguageGuide/CollectionTypes.md:934
+msgid "### Fundamental Set Operations"
+msgstr "### 基本集合操作"
+
+#: LanguageGuide/CollectionTypes.md:936
+msgid ""
+"The illustration below depicts two sets --- `a` and `b` ---\n"
+"with the results of various set operations represented by the shaded regions."
+msgstr "下图描绘了 --- `a` 和 `b` --- 两个集合，其中各种集合操作的结果由阴影区域表示。"
+
+#: LanguageGuide/CollectionTypes.md:941
+msgid ""
+"- Use the `intersection(_:)` method to create a new set with only the values common to both sets.\n"
+"- Use the `symmetricDifference(_:)` method to create a new set with values in either set, but not both.\n"
+"- Use the `union(_:)` method to create a new set with all of the values in both sets.\n"
+"- Use the `subtracting(_:)` method to create a new set with values not in the specified set."
+msgstr ""
+"- 使用 `intersection(_:)` 方法创建一个只包含两个集合共有值的新集合。\n"
+"- 使用 `symmetricDifference(_:)` 方法创建一个包含两个集合中存在但不同时存在的值的新集合。\n"
+"- 使用 `union(_:)` 方法创建一个包含两个集合中所有值的新集合。\n"
+"- 使用 `subtracting(_:)` 方法创建一个不包含指定集合中值的新集合。"
+
+#: LanguageGuide/CollectionTypes.md:993
+msgid "### Set Membership and Equality"
+msgstr "### 集合成员关系与相等"
+
+#: LanguageGuide/CollectionTypes.md:995
+msgid ""
+"The illustration below depicts three sets --- `a`, `b` and `c` ---\n"
+"with overlapping regions representing elements shared among sets.\n"
+"Set `a` is a *superset* of set `b`,\n"
+"because `a` contains all elements in `b`.\n"
+"Conversely, set `b` is a *subset* of set `a`,\n"
+"because all elements in `b` are also contained by `a`.\n"
+"Set `b` and set `c` are *disjoint* with one another,\n"
+"because they share no elements in common."
+msgstr "下图描述了三个集合 --- `a`、`b` 和 `c`，其中重叠区域表示集合间共享的元素。集合 `a` 是集合 `b` 的 **超集**，因为 `a` 包含了 `b` 中的所有元素。相反，集合 `b` 是集合 `a` 的 **子集**，因为 `b` 中的所有元素都包含在 `a` 中。集合 `b` 和集合 `c` 是 **不相交的**，因为它们没有任何共同的元素。"
+
+#: LanguageGuide/CollectionTypes.md:1006
+msgid ""
+"- Use the “is equal” operator (`==`) to determine whether two sets contain all of the same values.\n"
+"- Use the `isSubset(of:)` method to determine whether all of the values of a set are contained in the specified set.\n"
+"- Use the `isSuperset(of:)` method to determine whether a set contains all of the values in a specified set.\n"
+"- Use the `isStrictSubset(of:)` or `isStrictSuperset(of:)` methods to determine whether a set is a subset or superset, but not equal to, a specified set.\n"
+"- Use the `isDisjoint(with:)` method to determine whether two sets have no values in common."
+msgstr ""
+"- 使用 “等于” 运算符 （`==`）判断两个集合是否包含相同的所有值。\n"
+"- 使用 `isSubset(of:)` 方法判断一个集合的所有值是否包含在指定集合中。\n"
+"- 使用 `isSuperset(of:)` 方法判断一个集合是否包含指定集合中的所有值。\n"
+"- 使用 `isStrictSubset(of:)` 或 `isStrictSuperset(of:)` 方法判断一个集合是否是指定集合的子集或超集（但不相等）。\n"
+"- 使用 `isDisjoint(with:)` 方法判断两个集合是否没有共同的值。"
+
+#: LanguageGuide/CollectionTypes.md:1053
+msgid "## Dictionaries"
+msgstr "## 字典"
+
+#: LanguageGuide/CollectionTypes.md:1055
+msgid ""
+"A *dictionary* stores associations between\n"
+"keys of the same type and values of the same type\n"
+"in a collection with no defined ordering.\n"
+"Each value is associated with a unique *key*,\n"
+"which acts as an identifier for that value within the dictionary.\n"
+"Unlike items in an array, items in a dictionary don't have a specified order.\n"
+"You use a dictionary when you need to look up values based on their identifier,\n"
+"in much the same way that a real-world dictionary is used to look up\n"
+"the definition for a particular word."
+msgstr "**字典** 将相同类型的键与集合中相同类型的值之间的关联存储在集合中，没有定义顺序。每个值都与一个唯一键相关联，该 **键** 充当字典中该值的标识符。与数组中的元素不同，字典中的元素没有指定的顺序。当你需要根据值的标识符查找值时可以使用字典，其方式与使用实际字典查找特定单词的定义的方式大致相同。"
+
+#: LanguageGuide/CollectionTypes.md:1065
+msgid ""
+"> Note: Swift's `Dictionary` type is bridged to Foundation's `NSDictionary` class.\n"
+">\n"
+"> For more information about using `Dictionary` with Foundation and Cocoa,\n"
+"> see [Bridging Between Dictionary and NSDictionary](https://developer.apple.com/documentation/swift/dictionary#Bridging-Between-Dictionary-and-NSDictionary)."
+msgstr ""
+"> 注意: Swift 的 `Dictionary` 类型与 Foundation 的 `NSDictionary` 类相互桥接。\n"
+">\n"
+"> 有关将 `Dictionary` 与 Foundation 和 Cocoa 一起使用的更多信息，请参阅 [Bridging Between Dictionary and NSDictionary](https://developer.apple.com/documentation/swift/dictionary#Bridging-Between-Dictionary-and-NSDictionary)。"
+
+#: LanguageGuide/CollectionTypes.md:1070
+msgid "### Dictionary Type Shorthand Syntax"
+msgstr "### 字典类型简写语法"
+
+#: LanguageGuide/CollectionTypes.md:1072
+msgid ""
+"The type of a Swift dictionary is written in full as `Dictionary<Key, Value>`,\n"
+"where `Key` is the type of value that can be used as a dictionary key,\n"
+"and `Value` is the type of value that the dictionary stores for those keys."
+msgstr "Swift 字典的完整类型写作 `Dictionary<Key, Value>`，其中 `Key` 是可以用作字典键的值类型，而 `Value` 是字典为这些键存储的值类型。"
+
+#: LanguageGuide/CollectionTypes.md:1076
+msgid ""
+"> Note: A dictionary `Key` type must conform to the `Hashable` protocol,\n"
+"> like a set's value type."
+msgstr "> 注意: 字典 `Key` 类型必须遵循 `Hashable` 协议，这与集合的值类型相同。"
+
+#: LanguageGuide/CollectionTypes.md:1079
+msgid ""
+"You can also write the type of a dictionary in shorthand form as `[Key: Value]`.\n"
+"Although the two forms are functionally identical,\n"
+"the shorthand form is preferred\n"
+"and is used throughout this guide when referring to the type of a dictionary."
+msgstr "你也可以将字典的类型以简写形式写成 `[Key: Value]`。虽然这两种形式在功能上是相同的，但简写形式更受欢迎，并且在本指南中提到字典类型时将使用这种形式。"
+
+#: LanguageGuide/CollectionTypes.md:1084
+msgid "### Creating an Empty Dictionary"
+msgstr "### 创建空字典"
+
+#: LanguageGuide/CollectionTypes.md:1086
+msgid ""
+"As with arrays,\n"
+"you can create an empty `Dictionary` of a certain type by using initializer syntax:"
+msgstr "与数组一样，你可以使用构造器语法创建特定类型的空 `Dictionary`："
+
+#: LanguageGuide/CollectionTypes.md:1103
+msgid ""
+"This example creates an empty dictionary of type `[Int: String]`\n"
+"to store human-readable names of integer values.\n"
+"Its keys are of type `Int`, and its values are of type `String`."
+msgstr "此示例创建了一个类型为 `[Int: String]` 的空字典，以存储整数值的可读名称。它的键的类型为 `Int`，值的类型为 `String`。"
+
+#: LanguageGuide/CollectionTypes.md:1107
+msgid ""
+"If the context already provides type information,\n"
+"you can create an empty dictionary with an empty dictionary literal,\n"
+"which is written as `[:]`\n"
+"(a colon inside a pair of square brackets):"
+msgstr "如果上下文已经提供了类型信息，你可以使用空字典字面量创建一个空字典，写作 `[:]`（在一对方括号内的冒号）。"
+
+#: LanguageGuide/CollectionTypes.md:1131
+msgid "### Creating a Dictionary with a Dictionary Literal"
+msgstr "### 使用字典字面量创建字典"
+
+#: LanguageGuide/CollectionTypes.md:1133
+msgid ""
+"You can also initialize a dictionary with a *dictionary literal*,\n"
+"which has a similar syntax to the array literal seen earlier.\n"
+"A dictionary literal is a shorthand way to write\n"
+"one or more key-value pairs as a `Dictionary` collection."
+msgstr "你还可以使用 **字典字面量** 初始化字典，其语法与之前看到的数组字面量类似。字典字面量是一种简便方式，可以将一个或多个键值对写成 `Dictionary` 集合。"
+
+#: LanguageGuide/CollectionTypes.md:1138
+msgid ""
+"A *key-value pair* is a combination of a key and a value.\n"
+"In a dictionary literal,\n"
+"the key and value in each key-value pair are separated by a colon.\n"
+"The key-value pairs are written as a list, separated by commas,\n"
+"surrounded by a pair of square brackets:"
+msgstr "**键值对** 是键与值的组合。在字典字面量中，每个键值对中的键和值由冒号分隔。键值对以列表形式书写，用逗号分隔，并用一对方括号括起来："
+
+#: LanguageGuide/CollectionTypes.md:1148
+msgid ""
+"The example below creates a dictionary to store the names of international airports.\n"
+"In this dictionary, the keys are three-letter International Air Transport Association codes,\n"
+"and the values are airport names:"
+msgstr "下面的示例创建了一个字典，用于存储国际机场的名称。在这个字典中，键是三个字母的国际航空运输协会代码，而值是机场名称："
+
+#: LanguageGuide/CollectionTypes.md:1164
+msgid ""
+"The `airports` dictionary is declared as having a type of `[String: String]`,\n"
+"which means “a `Dictionary` whose keys are of type `String`,\n"
+"and whose values are also of type `String`”."
+msgstr "`airports` 字典被声明为类型 `[String: String]`，这意味着“一个键的类型为 `String`，值的类型也为 `String` 的 `Dictionary`”。"
+
+#: LanguageGuide/CollectionTypes.md:1168
+msgid ""
+"> Note: The `airports` dictionary is declared as a variable (with the `var` introducer),\n"
+"> and not a constant (with the `let` introducer),\n"
+"> because more airports are added to the dictionary in the examples below."
+msgstr "> 注意: `airports` 字典被声明为一个变量（使用 `var` 关键字），而不是常量（使用 `let` 关键字），因为在下面的示例中会向字典中添加更多机场。"
+
+#: LanguageGuide/CollectionTypes.md:1172
+msgid ""
+"The `airports` dictionary is initialized with\n"
+"a dictionary literal containing two key-value pairs.\n"
+"The first pair has a key of `\"YYZ\"` and a value of `\"Toronto Pearson\"`.\n"
+"The second pair has a key of `\"DUB\"` and a value of `\"Dublin\"`."
+msgstr "`airports` 字典通过一个包含两个键值对的字典字面量进行初始化。第一个键值对的键是 `\"YYZ\"`，值是 `\"Toronto Pearson\"`。第二个键值对的键是 `\"DUB\"`，值是 `\"Dublin\"`。"
+
+#: LanguageGuide/CollectionTypes.md:1177
+msgid ""
+"This dictionary literal contains two `String: String` pairs.\n"
+"This key-value type matches the type of the `airports` variable declaration\n"
+"(a dictionary with only `String` keys, and only `String` values),\n"
+"and so the assignment of the dictionary literal is permitted\n"
+"as a way to initialize the `airports` dictionary with two initial items."
+msgstr "这个字典字面量包含两个 `String: String` 键值对。这个键值类型与 `airports` 变量声明的类型匹配（即只能 `String` 键和只能 `String` 值的字典），因此将字典字面量赋值给 `airports` 字典是允许的，从而用两个初始项初始化该字典。"
+
+#: LanguageGuide/CollectionTypes.md:1183
+msgid ""
+"As with arrays,\n"
+"you don't have to write the type of the dictionary\n"
+"if you're initializing it with a dictionary literal whose keys and values have consistent types.\n"
+"The initialization of `airports` could have been written in a shorter form instead:"
+msgstr "与数组一样，如果使用的字典字面量的键和值具有一致的类型，则不必指定字典的类型。`airports` 的初始化可以用更简短的形式来编写，如下所示："
+
+#: LanguageGuide/CollectionTypes.md:1200
+msgid ""
+"Because all keys in the literal are of the same type as each other,\n"
+"and likewise all values are of the same type as each other,\n"
+"Swift can infer that `[String: String]` is\n"
+"the correct type to use for the `airports` dictionary."
+msgstr "因为字面量中的所有键都是同一类型，所有值也是同一类型，Swift 能够推断出 `[String: String]` 是用于 `airports` 字典的正确类型。"
+
+#: LanguageGuide/CollectionTypes.md:1205
+msgid ""
+"Like array literals,\n"
+"dictionary literals can include a trailing comma\n"
+"after the last key-value pair:"
+msgstr "和数组字面量一样，字典字面量也可以在最后一个键值对后面加上尾随逗号："
+
+#: LanguageGuide/CollectionTypes.md:1216
+msgid "### Accessing and Modifying a Dictionary"
+msgstr "### 访问和修改字典"
+
+#: LanguageGuide/CollectionTypes.md:1218
+msgid ""
+"You access and modify a dictionary through its methods and properties,\n"
+"or by using subscript syntax."
+msgstr "你可以通过字典的方法和属性，或者使用下标语法来访问和修改字典。"
+
+#: LanguageGuide/CollectionTypes.md:1221
+msgid ""
+"As with an array, you find out the number of items in a `Dictionary`\n"
+"by checking its read-only `count` property:"
+msgstr "与数组一样，你可以通过检查字典的只读属性 `count` 来获取 `Dictionary` 中元素的数量。"
+
+#: LanguageGuide/CollectionTypes.md:1263
+msgid ""
+"You can add a new item to a dictionary with subscript syntax.\n"
+"Use a new key of the appropriate type as the subscript index,\n"
+"and assign a new value of the appropriate type:"
+msgstr "你可以使用下标语法向字典添加新元素。使用适当类型的新键作为下标索引，并分配一个适当类型的新值："
+
+#: LanguageGuide/CollectionTypes.md:1282
+msgid "You can also use subscript syntax to change the value associated with a particular key:"
+msgstr "你还可以使用下标语法来更改与特定键关联的值："
+
+#: LanguageGuide/CollectionTypes.md:1299
+msgid ""
+"As an alternative to subscripting,\n"
+"use a dictionary's `updateValue(_:forKey:)` method\n"
+"to set or update the value for a particular key.\n"
+"Like the subscript examples above, the `updateValue(_:forKey:)` method\n"
+"sets a value for a key if none exists,\n"
+"or updates the value if that key already exists.\n"
+"Unlike a subscript, however,\n"
+"the `updateValue(_:forKey:)` method returns the *old* value after performing an update.\n"
+"This enables you to check whether or not an update took place."
+msgstr "作为下标的替代方法，请使用字典的 `updateValue(_:forKey:)` 方法来设置或更新特定键的值。与上面的下标示例一样，`updateValue(_:forKey:)` 方法会在键不存在时为该键设置一个值，或者在该键已存在时更新其值。但是，与下标不同的是，`updateValue(_:forKey:)` 方法在执行更新后返回 **旧** 值。这使你能够检查是否进行了更新。"
+
+#: LanguageGuide/CollectionTypes.md:1309
+msgid ""
+"The `updateValue(_:forKey:)` method returns an optional value\n"
+"of the dictionary's value type.\n"
+"For a dictionary that stores `String` values, for example,\n"
+"the method returns a value of type `String?`,\n"
+"or “optional `String`”.\n"
+"This optional value contains the old value for that key if one existed before the update,\n"
+"or `nil` if no value existed:"
+msgstr "`updateValue(_:forKey:)` 方法返回字典值类型的可选值。例如，对于存储 `String` 值的字典，该方法返回类型为 `String?`，即“可选的 `String`”。这个可选值在更新前如果该键存在，则包含该键的旧值；如果该键之前没有值，则返回 `nil`。"
+
+#: LanguageGuide/CollectionTypes.md:1335
+msgid ""
+"You can also use subscript syntax to retrieve a value from the dictionary for a particular key.\n"
+"Because it's possible to request a key for which no value exists,\n"
+"a dictionary's subscript returns an optional value of the dictionary's value type.\n"
+"If the dictionary contains a value for the requested key,\n"
+"the subscript returns an optional value containing the existing value for that key.\n"
+"Otherwise, the subscript returns `nil`:"
+msgstr "你还可以使用下标语法从字典中为特定键检索值。由于可能请求不存在值的键，字典的下标会返回该字典值类型的可选值。如果字典中包含所请求键的值，下标将返回一个包含该键现有值的可选值。否则，下标将返回 `nil`。"
+
+#: LanguageGuide/CollectionTypes.md:1364
+msgid ""
+"You can use subscript syntax to remove a key-value pair from a dictionary\n"
+"by assigning a value of `nil` for that key:"
+msgstr "你可以使用下标语法通过为某个键赋值为 `nil` 来从字典中删除一个键值对。"
+
+#: LanguageGuide/CollectionTypes.md:1392
+msgid ""
+"Alternatively, remove a key-value pair from a dictionary\n"
+"with the `removeValue(forKey:)` method.\n"
+"This method removes the key-value pair if it exists\n"
+"and returns the removed value,\n"
+"or returns `nil` if no value existed:"
+msgstr "你还可以使用 `removeValue(forKey:)` 方法从字典中删除键值对。该方法在键值对存在时会将其移除并返回被移除的值，如果不存在该值，则返回 `nil`。"
+
+#: LanguageGuide/CollectionTypes.md:1420
+msgid "### Iterating Over a Dictionary"
+msgstr "### 遍历字典"
+
+#: LanguageGuide/CollectionTypes.md:1422
+msgid ""
+"You can iterate over the key-value pairs in a dictionary with a `for`-`in` loop.\n"
+"Each item in the dictionary is returned as a `(key, value)` tuple,\n"
+"and you can decompose the tuple's members into temporary constants or variables\n"
+"as part of the iteration:"
+msgstr "你可以使用 `for`-`in` 循环遍历字典中的键值对。字典中的每个元素会作为一个 `(key, value)` 元组返回，你可以在迭代过程中将元组的成员分解为临时常量或变量。"
+
+#: LanguageGuide/CollectionTypes.md:1449
+msgid ""
+"You can also retrieve an iterable collection of a dictionary's keys or values\n"
+"by accessing its `keys` and `values` properties:"
+msgstr "你还可以通过访问字典的 `keys` 和 `values` 属性，获取字典的键或值的可遍历集合。"
+
+#: LanguageGuide/CollectionTypes.md:1484
+msgid ""
+"If you need to use a dictionary's keys or values\n"
+"with an API that takes an `Array` instance, initialize a new array\n"
+"with the `keys` or `values` property:"
+msgstr "如果你需要将字典的键或值与采用 `Array` 实例的 API 一起使用，可以使用 `keys` 或 `values` 属性初始化一个新的数组。"
+
+#: LanguageGuide/CollectionTypes.md:1510
+msgid ""
+"Swift's `Dictionary` type doesn't have a defined ordering.\n"
+"To iterate over the keys or values of a dictionary in a specific order,\n"
+"use the `sorted()` method on its `keys` or `values` property."
+msgstr "Swift 的 `Dictionary` 类型没有定义的顺序。要以特定顺序迭代字典的键或值，可以对其 `keys` 或 `values` 属性使用 `sorted()` 方法。"

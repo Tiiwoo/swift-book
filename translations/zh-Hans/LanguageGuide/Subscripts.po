@@ -1,0 +1,264 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/Subscripts.md:1
+msgid "# Subscripts"
+msgstr "# 下标"
+
+#: LanguageGuide/Subscripts.md:3
+msgid "Access the elements of a collection."
+msgstr "访问集合的元素"
+
+#: LanguageGuide/Subscripts.md:5
+msgid ""
+"Classes, structures, and enumerations can define *subscripts*,\n"
+"which are shortcuts for accessing the member elements of a collection, list, or sequence.\n"
+"You use subscripts to set and retrieve values by index without needing\n"
+"separate methods for setting and retrieval.\n"
+"For example, you access elements in an `Array` instance as `someArray[index]`\n"
+"and elements in a `Dictionary` instance as `someDictionary[key]`."
+msgstr "**下标**可以定义在类、结构体和枚举中，是访问集合、列表或序列中元素的快捷方式。可以使用下标的索引设置和获取值，而不需要再调用对应的存取方法。举例来说，用下标访问一个 `Array` 实例中的元素可以写作 `someArray[index]`，访问 `Dictionary` 实例中的元素可以写作 `someDictionary[key]`。"
+
+#: LanguageGuide/Subscripts.md:12
+msgid ""
+"You can define multiple subscripts for a single type,\n"
+"and the appropriate subscript overload to use is selected\n"
+"based on the type of index value you pass to the subscript.\n"
+"Subscripts aren't limited to a single dimension,\n"
+"and you can define subscripts with multiple input parameters\n"
+"to suit your custom type's needs."
+msgstr "一个类型可以定义多个下标，系统会根据索引值的类型自动选择对应的下标重载。下标不限于一维，你可以定义具有多个入参的下标来满足自定义类型的需求。"
+
+#: LanguageGuide/Subscripts.md:24
+msgid "## Subscript Syntax"
+msgstr "## 下标语法"
+
+#: LanguageGuide/Subscripts.md:26
+msgid ""
+"Subscripts enable you to query instances of a type\n"
+"by writing one or more values in square brackets after the instance name.\n"
+"Their syntax is similar to both instance method syntax and computed property syntax.\n"
+"You write subscript definitions with the `subscript` keyword,\n"
+"and specify one or more input parameters and a return type,\n"
+"in the same way as instance methods.\n"
+"Unlike instance methods, subscripts can be read-write or read-only.\n"
+"This behavior is communicated by a getter and setter\n"
+"in the same way as for computed properties:"
+msgstr "下标允许你通过在实例名称后面的方括号中传入一个或者多个索引值来对实例进行查询。它的语法类似于实例方法语法和计算型属性语法。定义下标使用 `subscript` 关键字，与定义实例方法类似，都是指定一个或多个输入参数和一个返回类型。与实例方法不同的是，下标可以设定为读写或只读。这种行为由 getter 和 setter 实现，类似计算型属性："
+
+#: LanguageGuide/Subscripts.md:65
+msgid ""
+"The type of `newValue` is the same as the return value of the subscript.\n"
+"As with computed properties, you can choose not to specify\n"
+"the setter's `(newValue)` parameter.\n"
+"A default parameter called `newValue` is provided to your setter\n"
+"if you don't provide one yourself."
+msgstr "`newValue` 的类型与下标的返回值类型相同。如同计算属性，可以不指定 setter 的 `(newValue)` 形参。如果你没有指定形参，setter 会提供一个名为 `newValue` 的默认形参。"
+
+#: LanguageGuide/Subscripts.md:71
+msgid ""
+"As with read-only computed properties,\n"
+"you can simplify the declaration of a read-only subscript\n"
+"by removing the `get` keyword and its braces:"
+msgstr "如同只读计算型属性，对于只读下标的声明，你可以通过省略 `get` 关键字和对应的大括号组来进行简写:"
+
+#: LanguageGuide/Subscripts.md:94
+msgid ""
+"Here's an example of a read-only subscript implementation,\n"
+"which defines a `TimesTable` structure to represent an *n*-times-table of integers:"
+msgstr "下面代码演示了只读下标的实现，这里定义了一个 `TimesTable` 结构体，用来表示对应整数的乘法表:"
+
+#: LanguageGuide/Subscripts.md:125
+msgid ""
+"In this example, a new instance of `TimesTable` is created\n"
+"to represent the three-times-table.\n"
+"This is indicated by passing a value of `3` to the structure's `initializer`\n"
+"as the value to use for the instance's `multiplier` parameter."
+msgstr "在上例中，创建了一个 `TimesTable` 实例，用来表示整数 3 的乘法表。这是通过将数值 `3` 传递给结构体的 `initializer`，作为实例的 `multiplier` 形参的值来实现的。"
+
+#: LanguageGuide/Subscripts.md:130
+msgid ""
+"You can query the `threeTimesTable` instance by calling its subscript,\n"
+"as shown in the call to `threeTimesTable[6]`.\n"
+"This requests the sixth entry in the three-times-table,\n"
+"which returns a value of `18`, or `3` times `6`."
+msgstr "你可以通过下标访问 `threeTimesTable` 实例，例如上面演示的 `threeTimesTable[6]`。这条语句查询了乘法表中 `3` 的第六个元素，返回 `3` 的 `6` 倍即 `18`。"
+
+#: LanguageGuide/Subscripts.md:135
+msgid ""
+"> Note: An *n*-times-table is based on a fixed mathematical rule.\n"
+"> It isn't appropriate to set `threeTimesTable[someIndex]` to a new value,\n"
+"> and so the subscript for `TimesTable` is defined as a read-only subscript."
+msgstr "> 注意: `TimesTable` 例子基于一个固定的数学公式。将 `threeTimesTable[someIndex]` 进行赋值操作并不合适，因此下标定义为只读的。"
+
+#: LanguageGuide/Subscripts.md:139
+msgid "## Subscript Usage"
+msgstr "## 下标用法"
+
+#: LanguageGuide/Subscripts.md:141
+msgid ""
+"The exact meaning of “subscript” depends on the context in which it's used.\n"
+"Subscripts are typically used as a shortcut for accessing\n"
+"the member elements in a collection, list, or sequence.\n"
+"You are free to implement subscripts in the most appropriate way for\n"
+"your particular class or structure's functionality."
+msgstr "“下标”的确切含义取决于使用场景。下标通常用作访问集合、列表或序列中的成员元素的快捷方式。你可以针对自己特定的类或结构体功能来以最恰当的方式实现下标。"
+
+#: LanguageGuide/Subscripts.md:147
+msgid ""
+"For example, Swift's `Dictionary` type implements a subscript\n"
+"to set and retrieve the values stored in a `Dictionary` instance.\n"
+"You can set a value in a dictionary\n"
+"by providing a key of the dictionary's key type within subscript brackets,\n"
+"and assigning a value of the dictionary's value type to the subscript:"
+msgstr "例如，Swift 的 `Dictionary` 类型实现下标用于对实例中储存的值进行存取操作。为字典设值时，在下标中使用和字典的键类型相同的键，并把一个和字典的值类型相同的值赋给这个下标："
+
+#: LanguageGuide/Subscripts.md:167
+msgid ""
+"The example above defines a variable called `numberOfLegs`\n"
+"and initializes it with a dictionary literal containing three key-value pairs.\n"
+"The type of the `numberOfLegs` dictionary is inferred to be `[String: Int]`.\n"
+"After creating the dictionary,\n"
+"this example uses subscript assignment to add\n"
+"a `String` key of `\"bird\"` and an `Int` value of `2` to the dictionary."
+msgstr "上面的示例定义了一个名为 `numberOfLegs` 的变量，并用一个包含三个键值对的字典字面量初始化它。`numberOfLegs` 字典的类型被推断为 `[String: Int]`。创建字典后，此示例使用下标赋值将 `String` 类型的键 `\"bird\"` 和 `Int` 类型的值 `2` 添加到字典中。"
+
+#: LanguageGuide/Subscripts.md:174
+msgid ""
+"For more information about `Dictionary` subscripting,\n"
+"see <doc:CollectionTypes#Accessing-and-Modifying-a-Dictionary>."
+msgstr "更多关于 `Dictionary` 下标的信息请参考 <doc:CollectionTypes#访问和修改字典>."
+
+#: LanguageGuide/Subscripts.md:177
+msgid ""
+"> Note: Swift's `Dictionary` type implements its key-value subscripting\n"
+"> as a subscript that takes and returns an *optional* type.\n"
+"> For the `numberOfLegs` dictionary above,\n"
+"> the key-value subscript takes and returns a value of type `Int?`,\n"
+"> or “optional int”.\n"
+"> The `Dictionary` type uses an optional subscript type to model the fact that\n"
+"> not every key will have a value, and to give a way to delete a value for a key\n"
+"> by assigning a `nil` value for that key."
+msgstr "> 注意: Swift 的 `Dictionary` 类型将其键值下标实现为接受并返回*可选*类型的下标。对于上面的 `numberOfLegs` 字典，键值下标接受并返回 `Int?` 类型的值，也就是“可选的 int”。`Dictionary` 类型使用可选的下标类型来体现并非每个键都有对应值这一事实，同时也提供了一种删除某个键对应值的方式，只需将该键对应的值赋值为 `nil` 即可。"
+
+#: LanguageGuide/Subscripts.md:186
+msgid "## Subscript Options"
+msgstr "## 下标选项"
+
+#: LanguageGuide/Subscripts.md:188
+msgid ""
+"Subscripts can take any number of input parameters,\n"
+"and these input parameters can be of any type.\n"
+"Subscripts can also return a value of any type."
+msgstr "下标可以接受任意数量的入参，并且这些入参可以是任何类型。下标的返回值也可以是任意类型。"
+
+#: LanguageGuide/Subscripts.md:192
+msgid ""
+"Like functions,\n"
+"subscripts can take a varying number of parameters\n"
+"and provide default values for their parameters,\n"
+"as discussed in <doc:Functions#Variadic-Parameters>\n"
+"and <doc:Functions#Default-Parameter-Values>.\n"
+"However, unlike functions,\n"
+"subscripts can't use in-out parameters."
+msgstr "与函数一样，下标可以接受不同数量的参数，并且为这些参数提供默认值，如 <doc:Functions#可变参数> 和 <doc:Functions#默认参数值>中所述。但是，与函数不同的是，下标不能使用 in-out 参数。"
+
+#: LanguageGuide/Subscripts.md:215
+msgid ""
+"A class or structure can provide as many subscript implementations as it needs,\n"
+"and the appropriate subscript to be used will be inferred based on\n"
+"the types of the value or values that are contained within the subscript brackets\n"
+"at the point that the subscript is used.\n"
+"This definition of multiple subscripts is known as *subscript overloading*."
+msgstr "一个类或结构体可以根据自身需要提供多个下标实现，使用下标时将通过入参的数量和类型进行区分，自动匹配合适的下标。它通常被称为 **下标重载**。"
+
+#: LanguageGuide/Subscripts.md:221
+msgid ""
+"While it's most common for a subscript to take a single parameter,\n"
+"you can also define a subscript with multiple parameters\n"
+"if it's appropriate for your type.\n"
+"The following example defines a `Matrix` structure,\n"
+"which represents a two-dimensional matrix of `Double` values.\n"
+"The `Matrix` structure's subscript takes two integer parameters:"
+msgstr "虽然下标采用单一入参是最常见的，但也可以根据情况定义接受多个入参的下标。下面的示例定义一个 `Matrix` 结构体，该结构体表示一个 `Double` 类型的二维矩阵。`Matrix` 结构体的下标接受两个整型参数:"
+
+#: LanguageGuide/Subscripts.md:282
+msgid ""
+"`Matrix` provides an initializer that takes two parameters called `rows` and `columns`,\n"
+"and creates an array that's large enough to store `rows * columns` values of type `Double`.\n"
+"Each position in the matrix is given an initial value of `0.0`.\n"
+"To achieve this, the array's size, and an initial cell value of `0.0`,\n"
+"are passed to an array initializer that creates and initializes a new array of the correct size.\n"
+"This initializer is described in more detail\n"
+"in <doc:CollectionTypes#Creating-an-Array-with-a-Default-Value>."
+msgstr "`Matrix` 提供了一个接受两个入参的构造方法，入参分别是 `rows` 和 `columns`，创建了一个足够容纳 `rows * columns` 个 `Double` 类型的值的数组。通过传入数组长度和初始值 `0.0` 到数组的构造器，将矩阵中每个位置的值初始化为 `0.0`。关于数组的这种构造方法请参考<doc:CollectionTypes#使用默认值创建数组>。"
+
+#: LanguageGuide/Subscripts.md:290
+msgid ""
+"You can construct a new `Matrix` instance by passing\n"
+"an appropriate row and column count to its initializer:"
+msgstr "你可以通过传入合适的 `row` 和 `column` 数值来构造一个新的 `Matrix` 实例:"
+
+#: LanguageGuide/Subscripts.md:306
+msgid ""
+"The example above creates a new `Matrix` instance with two rows and two columns.\n"
+"The `grid` array for this `Matrix` instance\n"
+"is effectively a flattened version of the matrix,\n"
+"as read from top left to bottom right:"
+msgstr "上例中创建了一个两行两列的 `Matrix` 实例。该 `Matrix` 实例的 `grid` 数组按照从左上到右下的阅读顺序将矩阵扁平化存储："
+
+#: LanguageGuide/Subscripts.md:313
+msgid ""
+"Values in the matrix can be set by passing row and column values into the subscript,\n"
+"separated by a comma:"
+msgstr "将 `row` 和 `column` 的值传入下标来为矩阵设值，下标的入参使用逗号分隔:"
+
+#: LanguageGuide/Subscripts.md:334
+msgid ""
+"These two statements call the subscript's setter to set\n"
+"a value of `1.5` in the top right position of the matrix\n"
+"(where `row` is `0` and `column` is `1`),\n"
+"and `3.2` in the bottom left position\n"
+"(where `row` is `1` and `column` is `0`):"
+msgstr "上面两条语句分别调用下标的 setter 将矩阵右上角位置（即 `row` 为 `0`、`column` 为 `1` 的位置）的值设置为 `1.5`，将矩阵左下角位置（即 `row` 为 `1`、`column` 为 `0` 的位置）的值设置为 `3.2`:"
+
+#: LanguageGuide/Subscripts.md:342
+msgid ""
+"The `Matrix` subscript's getter and setter both contain an assertion\n"
+"to check that the subscript's  `row` and `column` values are valid.\n"
+"To assist with these assertions,\n"
+"`Matrix` includes a convenience method called `indexIsValid(row:column:)`,\n"
+"which checks whether the requested `row` and `column`\n"
+"are inside the bounds of the matrix:"
+msgstr "`Matrix` 下标的 getter 和 setter 中都含有断言，用来检查下标入参 `row` 和 `column` 的值是否有效。为了方便进行断言，`Matrix` 包含了一个名为 `indexIsValid(row:column:)` 的便利方法，用来检查入参 `row` 和 `column` 的值是否在矩阵范围内:"
+
+#: LanguageGuide/Subscripts.md:367
+msgid ""
+"An assertion is triggered if you try to access a subscript\n"
+"that's outside of the matrix bounds:"
+msgstr "断言在下标越界时触发:"
+
+#: LanguageGuide/Subscripts.md:385
+msgid "## Type Subscripts"
+msgstr "## 类型下标"
+
+#: LanguageGuide/Subscripts.md:387
+msgid ""
+"Instance subscripts, as described above,\n"
+"are subscripts that you call on an instance of a particular type.\n"
+"You can also define subscripts that are called on the type itself.\n"
+"This kind of subscript is called a *type subscript*.\n"
+"You indicate a type subscript\n"
+"by writing the `static` keyword before the `subscript` keyword.\n"
+"Classes can use the `class` keyword instead,\n"
+"to allow subclasses to override the superclass’s implementation of that subscript.\n"
+"The example below shows how you define and call a type subscript:"
+msgstr "正如上节所述，实例下标是在特定类型的一个实例上调用的下标。你也可以定义一种在这个类型自身上调用的下标。这种下标被称作 **类型下标**。你可以通过在 `subscript` 关键字之前写下 `static` 关键字的方式来表示一个类型下标。类型可以使用 `class` 关键字来代替 `static`，它允许子类重写父类中对那个下标的实现。下面的例子展示了如何定义和调用一个类型下标:"

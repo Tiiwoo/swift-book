@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: The-Swift-Programming-Language.md:1
+msgid "# The Swift Programming Language (6.4)"
+msgstr "# The Swift Programming Language (6.4) 中文版"
+
+#: The-Swift-Programming-Language.md:3
+msgid "Write safe, fast, expressive code with a modern, general-purpose language."
+msgstr "使用一门现代的通用编程语言，编写安全、快速、富有表现力的代码。"
+
+#: The-Swift-Programming-Language.md:15
+msgid "## Topics"
+msgstr "## 主题"
+
+#: The-Swift-Programming-Language.md:17
+msgid "### Welcome to Swift"
+msgstr "### 欢迎来到 Swift"
+
+#: The-Swift-Programming-Language.md:23
+msgid "### Language Guide"
+msgstr "### 语言指南"
+
+#: The-Swift-Programming-Language.md:55
+msgid "### Language Reference"
+msgstr "### 语言参考"
+
+#: The-Swift-Programming-Language.md:74
+msgid "### Revision History"
+msgstr "### 修订历史"

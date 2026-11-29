@@ -1,0 +1,638 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/ClassesAndStructures.md:1
+msgid "# Structures and Classes"
+msgstr "# 结构体和类"
+
+#: LanguageGuide/ClassesAndStructures.md:3
+msgid "Model custom types that encapsulate data."
+msgstr "封装数据的自定义模型类型。"
+
+#: LanguageGuide/ClassesAndStructures.md:5
+msgid ""
+"*Structures* and *classes* are general-purpose,\n"
+"flexible constructs that become the building blocks of your program's code.\n"
+"You define properties and methods to add functionality to your structures and classes\n"
+"using the same syntax you use to define constants, variables, and functions."
+msgstr ""
+"*结构体*和*类*是通用、灵活的构造，是程序代码的基石。\n"
+"你可以使用与定义常量、变量和函数相同的语法，\n"
+"为结构体和类添加属性和方法以增加功能。"
+
+#: LanguageGuide/ClassesAndStructures.md:10
+msgid ""
+"Unlike other programming languages,\n"
+"Swift doesn't require you to create separate interface and implementation files\n"
+"for custom structures and classes.\n"
+"In Swift, you define a structure or class in a single file,\n"
+"and the external interface to that class or structure is\n"
+"automatically made available for other code to use."
+msgstr ""
+"与其他编程语言不同，Swift 不需要为自定义结构体和类创建单独的接口和实现文件。\n"
+"在 Swift 中，当你在单个文件中定义结构体或类，\n"
+"该类或结构体的外部接口会自动提供给其他代码使用。"
+
+#: LanguageGuide/ClassesAndStructures.md:17
+msgid ""
+"> Note: An instance of a class is traditionally known as an *object*.\n"
+"> However, Swift structures and classes\n"
+"> are much closer in functionality than in other languages,\n"
+"> and much of this chapter describes functionality that applies to\n"
+"> instances of *either* a class or a structure type.\n"
+"> Because of this, the more general term *instance* is used."
+msgstr ""
+"> 注意: 类的实例我们通常称为*对象*。\n"
+"> 但是，与其他语言相比，Swift 中的*结构体*和*类*在功能上更为接近，\n"
+"> 本章大部分介绍的功能都适用于结构体*或*类的实例，\n"
+"> 因此，本章使用了更通用的术语：*实例*。"
+
+#: LanguageGuide/ClassesAndStructures.md:24
+msgid "## Comparing Structures and Classes"
+msgstr "## 比较结构体和类"
+
+#: LanguageGuide/ClassesAndStructures.md:26
+msgid ""
+"Structures and classes in Swift have many things in common.\n"
+"Both can:"
+msgstr "Swift 中的结构体和类有许多共同点。两者都可以:"
+
+#: LanguageGuide/ClassesAndStructures.md:29
+msgid ""
+"- Define properties to store values\n"
+"- Define methods to provide functionality\n"
+"- Define subscripts to provide access to their values using subscript syntax\n"
+"- Define initializers to set up their initial state\n"
+"- Be extended to expand their functionality beyond a default implementation\n"
+"- Conform to protocols to provide standard functionality of a certain kind"
+msgstr ""
+"- 定义属性来存储值\n"
+"- 定义方法来提供功能  \n"
+"- 定义下标来使用下标语法访问其值\n"
+"- 定义构造器来设置初始状态\n"
+"- 被扩展以增加默认实现之外的功能\n"
+"- 遵循协议以提供某种标准功能"
+
+#: LanguageGuide/ClassesAndStructures.md:36
+msgid ""
+"For more information, see\n"
+"<doc:Properties>, <doc:Methods>, <doc:Subscripts>, <doc:Initialization>,\n"
+"<doc:Extensions>, and <doc:Protocols>."
+msgstr "更多信息，请参阅 <doc:Properties>、<doc:Methods>、<doc:Subscripts>、<doc:Initialization>、<doc:Extensions> 和 <doc:Protocols>。"
+
+#: LanguageGuide/ClassesAndStructures.md:40
+msgid "Classes have additional capabilities that structures don't have:"
+msgstr "相比结构体,类有一些额外的功能:"
+
+#: LanguageGuide/ClassesAndStructures.md:42
+msgid ""
+"- Inheritance enables one class to inherit the characteristics of another.\n"
+"- Type casting enables you to check and interpret the type of a class instance at runtime.\n"
+"- Deinitializers enable an instance of a class to free up any resources it has assigned.\n"
+"- Reference counting allows more than one reference to a class instance."
+msgstr ""
+"- 一个类可以继承另一个类的特征。\n"
+"- 类型转换允许你在运行时检查和解释类实例的类型。\n"
+"- 析构器允许一个类的实例释放其分配的任何资源。\n"
+"- 引用计数允许对类实例有多个引用。"
+
+#: LanguageGuide/ClassesAndStructures.md:47
+msgid ""
+"For more information, see\n"
+"<doc:Inheritance>, <doc:TypeCasting>, <doc:Deinitialization>,\n"
+"and <doc:AutomaticReferenceCounting>."
+msgstr "更多信息，请参阅 <doc:Inheritance>、<doc:TypeCasting>、<doc:Deinitialization> 和 <doc:AutomaticReferenceCounting>。"
+
+#: LanguageGuide/ClassesAndStructures.md:51
+msgid ""
+"The additional capabilities that classes support\n"
+"come at the cost of increased complexity.\n"
+"As a general guideline,\n"
+"prefer structures because they're easier to reason about,\n"
+"and use classes when they're appropriate or necessary.\n"
+"In practice, this means most of the custom types you define\n"
+"will be structures and enumerations.\n"
+"For a more detailed comparison,\n"
+"see [Choosing Between Structures and Classes](https://developer.apple.com/documentation/swift/choosing_between_structures_and_classes)."
+msgstr ""
+"类支持的额外功能以增加其复杂性为代价。\n"
+"作为一般准则，我们会优先使用结构体，\n"
+"因为它们更易于理解，并在适当或必要时使用类。\n"
+"在实践中，这意味着你定义的大多数自定义类型将是结构体和枚举。\n"
+"有关更详细的比较，请参阅 [选择结构体和类](https://developer.apple.com/documentation/swift/choosing_between_structures_and_classes)。"
+
+#: LanguageGuide/ClassesAndStructures.md:61
+msgid ""
+"> Note: Classes and actors share many of the same characteristics and behaviors.\n"
+"> For information about actors, see <doc:Concurrency>."
+msgstr ""
+"> 注意: 类和 actor 共享许多相同的特征和行为。\n"
+"> 有关 actor 的信息，请参阅 <doc:Concurrency>。"
+
+#: LanguageGuide/ClassesAndStructures.md:64
+msgid "### Definition Syntax"
+msgstr "### 定义语法  "
+
+#: LanguageGuide/ClassesAndStructures.md:66
+msgid ""
+"Structures and classes have a similar definition syntax.\n"
+"You introduce structures with the `struct` keyword\n"
+"and classes with the `class` keyword.\n"
+"Both place their entire definition within a pair of braces:"
+msgstr ""
+"结构体和类有类似的定义语法。\n"
+"你使用 `struct` 关键字引入结构体，\n"
+"使用 `class` 关键字引入类。\n"
+"两者都将整个定义放在一对大括号中："
+
+#: LanguageGuide/ClassesAndStructures.md:93
+msgid ""
+"> Note: Whenever you define a new structure or class,\n"
+"> you define a new Swift type.\n"
+"> Give types `UpperCamelCase` names\n"
+"> (such as `SomeStructure` and `SomeClass` here)\n"
+"> to match the capitalization of standard Swift types\n"
+"> (such as `String`, `Int`, and `Bool`).\n"
+"> Give properties and methods `lowerCamelCase` names\n"
+"> (such as `frameRate` and `incrementCount`)\n"
+"> to differentiate them from type names."
+msgstr ""
+"> 注意: 每当你定义新的结构体或类时，\n"
+"> 你就定义了一个新的 Swift 类型。\n"
+"> 使用 `UpperCamelCase` 来命名类型\n"
+"> （如此处的 `SomeStructure` 和 `SomeClass`），\n"
+"> 以匹配标准 Swift 类型的大小写\n"
+"> （如 `String`、`Int` 和 `Bool`）。\n"
+"> 使用 `lowerCamelCase` 来命名属性和方法\n"
+"> （如 `frameRate` 和 `incrementCount`），\n"
+"> 以便将它们与类型名称区分开。"
+
+#: LanguageGuide/ClassesAndStructures.md:103
+msgid "Here's an example of a structure definition and a class definition:"
+msgstr "下面是结构体定义和类定义的示例："
+
+#: LanguageGuide/ClassesAndStructures.md:135
+msgid ""
+"The example above defines a new structure called `Resolution`,\n"
+"to describe a pixel-based display resolution.\n"
+"This structure has two stored properties called `width` and `height`.\n"
+"Stored properties are constants or variables that are bundled up and stored\n"
+"as part of the structure or class.\n"
+"These two properties are inferred to be of type `Int`\n"
+"by setting them to an initial integer value of `0`."
+msgstr ""
+"上面的示例定义了一个名为 `Resolution` 的新结构体，\n"
+"用于描述基于像素的显示分辨率。\n"
+"该结构体包含了名为 `width` 和 `height` 的两个储存属性。\n"
+"存储属性是作为结构体或类的一部分绑定存储的常量或变量。\n"
+"当这两个属性初始整数值为 `0` 时，他们会被推断为 `Int` 类型。"
+
+#: LanguageGuide/ClassesAndStructures.md:143
+msgid ""
+"The example above also defines a new class called `VideoMode`,\n"
+"to describe a specific video mode for video display.\n"
+"This class has four variable stored properties.\n"
+"The first, `resolution`, is initialized with a new `Resolution` structure instance,\n"
+"which infers a property type of `Resolution`.\n"
+"For the other three properties,\n"
+"new `VideoMode` instances will be initialized with\n"
+"an `interlaced` setting of `false` (meaning “noninterlaced video”),\n"
+"a playback frame rate of `0.0`,\n"
+"and an optional `String` value called `name`.\n"
+"The `name` property is automatically given a default value of `nil`,\n"
+"or “no `name` value”, because it's of an optional type."
+msgstr ""
+"上面的示例还定义了一个名为 `VideoMode` 的类，\n"
+"用于描述视频显示的特定视频模式。\n"
+"该结构体有四个变量存储属性。\n"
+"第一个 `resolution` 被初始化为一个新的 `Resolution` 结构体实例，\n"
+"它的属性类型被推断为 `Resolution`。\n"
+"新的 `VideoMode` 实例还会初始化其他三个属性。\n"
+"分别是初始化为 `false` 的 `interlaced`（表示 “非隔行扫描视频”）、\n"
+"初始化为 `0.0` 的播放帧率和一个值为可选 `String` 的 `name`。\n"
+"由于 `name` 属性是可选类型，它会自动获得默认值 `nil`，又称 “空 `name` 值”。"
+
+#: LanguageGuide/ClassesAndStructures.md:156
+msgid "### Structure and Class Instances"
+msgstr "### 结构体和类的实例"
+
+#: LanguageGuide/ClassesAndStructures.md:158
+msgid ""
+"The `Resolution` structure definition and the `VideoMode` class definition\n"
+"only describe what a `Resolution` or `VideoMode` will look like.\n"
+"They themselves don't describe a specific resolution or video mode.\n"
+"To do that, you need to create an instance of the structure or class."
+msgstr ""
+"`Resolution` 结构体定义和 `VideoMode` 类定义本身\n"
+"只描述了 `Resolution` 或 `VideoMode` 将是什么样子。\n"
+"它们并不描述特定的分辨率或视频模式。\n"
+"要做到这一点，你需要创建结构体的实例。"
+
+#: LanguageGuide/ClassesAndStructures.md:163
+msgid "The syntax for creating instances is very similar for both structures and classes:"
+msgstr "创建实例的语法对于结构体和类都非常相似："
+
+#: LanguageGuide/ClassesAndStructures.md:179
+msgid ""
+"Structures and classes both use initializer syntax for new instances.\n"
+"The simplest form of initializer syntax uses the type name of the class or structure\n"
+"followed by empty parentheses, such as `Resolution()` or `VideoMode()`.\n"
+"This creates a new instance of the class or structure,\n"
+"with any properties initialized to their default values.\n"
+"Class and structure initialization is described in more detail\n"
+"in <doc:Initialization>."
+msgstr ""
+"结构体和类都使用构造器语法来创建新实例。\n"
+"最简单的初始化语法形式是使用结构体的类型名后跟空括号，\n"
+"例如 `Resolution()` 或 `VideoMode()`。\n"
+"这将创建类或结构体的新实例，并将任何属性初始化为其默认值。\n"
+"类和结构体的初始化在 <doc:Initialization> 中有更详细的描述。"
+
+#: LanguageGuide/ClassesAndStructures.md:192
+msgid "### Accessing Properties"
+msgstr "### 访问属性"
+
+#: LanguageGuide/ClassesAndStructures.md:194
+msgid ""
+"You can access the properties of an instance using *dot syntax*.\n"
+"In dot syntax, you write the property name immediately after the instance name,\n"
+"separated by a period (`.`), without any spaces:"
+msgstr ""
+"你可以使用*点语法*访问实例的属性。\n"
+"在点语法中，实例名后面紧跟属性名，\n"
+"中间用句点（`.`）分隔，不留任何空格："
+
+#: LanguageGuide/ClassesAndStructures.md:212
+msgid ""
+"In this example,\n"
+"`someResolution.width` refers to the `width` property of `someResolution`,\n"
+"and returns its default initial value of `0`."
+msgstr ""
+"在这个例子中，`someResolution.width` 指的是 \n"
+"`someResolution` 的 `width` 属性，\n"
+"并返回其默认初始值 `0`。"
+
+#: LanguageGuide/ClassesAndStructures.md:216
+msgid ""
+"You can drill down into subproperties,\n"
+"such as the `width` property in the `resolution` property of a `VideoMode`:"
+msgstr ""
+"你可以深入到子属性，\n"
+"例如 `VideoMode` 中 `resolution` 属性的 `width` 属性："
+
+#: LanguageGuide/ClassesAndStructures.md:233
+msgid "You can also use dot syntax to assign a new value to a variable property:"
+msgstr "你还可以使用点语法为可变属性赋值："
+
+#: LanguageGuide/ClassesAndStructures.md:251
+msgid "### Memberwise Initializers for Structure Types"
+msgstr "### 结构体逐一成员构造器"
+
+#: LanguageGuide/ClassesAndStructures.md:253
+msgid ""
+"All structures have an automatically generated *memberwise initializer*,\n"
+"which you can use to initialize the member properties of new structure instances.\n"
+"Initial values for the properties of the new instance\n"
+"can be passed to the memberwise initializer by name:"
+msgstr ""
+"所有结构体都有一个自动生成的*逐一成员构造器*，\n"
+"你可以使用它来初始化新结构体实例的成员属性。\n"
+"可以通过属性成员名称将新实例的属性初始值传递给成员构造器："
+
+#: LanguageGuide/ClassesAndStructures.md:270
+msgid ""
+"Unlike structures, class instances don't receive a default memberwise initializer.\n"
+"Initializers are described in more detail in <doc:Initialization>."
+msgstr ""
+"与结构体不同，类实例没有默认的逐一成员构造器。\n"
+"构造器在 <doc:Initialization> 中有更详细的描述。"
+
+#: LanguageGuide/ClassesAndStructures.md:286
+msgid "## Structures and Enumerations Are Value Types"
+msgstr "## 结构体和枚举是值类型"
+
+#: LanguageGuide/ClassesAndStructures.md:288
+msgid ""
+"A *value type* is a type whose value is *copied*\n"
+"when it's assigned to a variable or constant,\n"
+"or when it's passed to a function."
+msgstr ""
+"*值类型*是一种在被赋值给变量或常量时，\n"
+"或者在传递给函数时，其值会被*复制*的类型。"
+
+#: LanguageGuide/ClassesAndStructures.md:299
+msgid ""
+"You've actually been using value types extensively throughout the previous chapters.\n"
+"In fact, all of the basic types in Swift ---\n"
+"integers, floating-point numbers, Booleans, strings, arrays and dictionaries ---\n"
+"are value types, and are implemented as structures behind the scenes."
+msgstr ""
+"在前面的章节中，你实际上已经广泛使用了值类型。\n"
+"事实上，Swift 中所有的基本类型：整数、浮点数、布尔值、字符串、数组和字典都是值类型，\n"
+"在底层它们都是以结构体的形式实现的。"
+
+#: LanguageGuide/ClassesAndStructures.md:304
+msgid ""
+"All structures and enumerations are value types in Swift.\n"
+"This means that any structure and enumeration instances you create ---\n"
+"and any value types they have as properties ---\n"
+"are always copied when they're passed around in your code."
+msgstr ""
+"在 Swift 中，所有的结构体和枚举都是值类型。\n"
+"这意味着它们的实例，以及实例中所包含的任何值类型的属性在代码中传递时都会被复制。"
+
+#: LanguageGuide/ClassesAndStructures.md:309
+msgid ""
+"> Note: Collections defined by the Swift standard library\n"
+"> like arrays, dictionaries, and strings\n"
+"> use an optimization to reduce the performance cost of copying.\n"
+"> Instead of making a copy immediately,\n"
+"> these collections share the memory where the elements are stored\n"
+"> between the original instance and any copies.\n"
+"> If one of the copies of the collection is modified,\n"
+"> the elements are copied just before the modification.\n"
+"> The behavior you see in your code\n"
+"> is always as if a copy took place immediately."
+msgstr ""
+"> 注意: Swift 标准库定义的集合类型，如数组、字典和字符串，\n"
+"> 使用了一种优化技术来降低复制操作的性能消耗。它们不会立即进行复制，\n"
+"> 而是共享了原始实例和任何副本之间存储元素的内存。\n"
+"> 如果集合的某个副本被修改，则在修改之前会复制元素。\n"
+"> 你在代码中看到的样子就像立即进行了复制一样。"
+
+#: LanguageGuide/ClassesAndStructures.md:320
+msgid "Consider this example, which uses the `Resolution` structure from the previous example:"
+msgstr "考虑下面这个使用前面示例中的 `Resolution` 结构体的例子："
+
+#: LanguageGuide/ClassesAndStructures.md:336
+msgid ""
+"This example declares a constant called `hd`\n"
+"and sets it to a `Resolution` instance initialized with\n"
+"the width and height of full HD video\n"
+"(1920 pixels wide by 1080 pixels high)."
+msgstr ""
+"这个例子声明了一个名为 `hd` 的常量，\n"
+"并将其设置为一个使用全高清视频宽度和高度 \n"
+"(1920 像素宽、1080 像素高) 初始化的 `Resolution` 实例。"
+
+#: LanguageGuide/ClassesAndStructures.md:341
+msgid ""
+"It then declares a variable called `cinema`\n"
+"and sets it to the current value of `hd`.\n"
+"Because `Resolution` is a structure,\n"
+"a *copy* of the existing instance is made,\n"
+"and this new copy is assigned to `cinema`.\n"
+"Even though `hd` and `cinema` now have the same width and height,\n"
+"they're two completely different instances behind the scenes."
+msgstr ""
+"然后，它声明了一个名为 `cinema` 的变量，\n"
+"并将其设置为 `hd` 的当前值。因为 `Resolution` 是一个结构体，\n"
+"所以会对现有实例进行*复制*，并将这个新副本赋值给 `cinema`。\n"
+"尽管 `hd` 和 `cinema` 现在具有相同的宽度和高度，\n"
+"但在底层它们是两个完全不同的实例。"
+
+#: LanguageGuide/ClassesAndStructures.md:349
+msgid ""
+"Next, the `width` property of `cinema` is amended to be\n"
+"the width of the slightly wider 2K standard used for digital cinema projection\n"
+"(2048 pixels wide and 1080 pixels high):"
+msgstr "接下来，为符合数字电影放映的需求（2048 像素宽、1080 像素高），`cinema` 的 `width` 属性被修改为稍微宽一点的 2K 标准："
+
+#: LanguageGuide/ClassesAndStructures.md:365
+msgid ""
+"Checking the `width` property of `cinema`\n"
+"shows that it has indeed changed to be `2048`:"
+msgstr "检查 `cinema` 的 `width` 属性会发现它确实已经变为 `2048`："
+
+#: LanguageGuide/ClassesAndStructures.md:382
+msgid ""
+"However, the `width` property of the original `hd` instance\n"
+"still has the old value of `1920`:"
+msgstr "然而,原始 `hd` 实例的 `width` 属性仍然保持旧值 `1920`:"
+
+#: LanguageGuide/ClassesAndStructures.md:399
+msgid ""
+"When `cinema` was given the current value of `hd`,\n"
+"the *values* stored in `hd` were copied into the new `cinema` instance.\n"
+"The end result was two completely separate instances\n"
+"that contained the same numeric values.\n"
+"However, because they're separate instances,\n"
+"setting the width of `cinema` to `2048`\n"
+"doesn't affect the width stored in `hd`,\n"
+"as shown in the figure below:"
+msgstr ""
+"当 `hd` 赋值给 `cinema` 时，\n"
+"存储在 `hd` 中的*值*被复制到了新的 `cinema` 实例中。\n"
+"最终结果是拥有完全相同值的两个独立的实例。\n"
+"然而，由于它们是独立的实例，将 `cinema` 的宽度设置为 `2048` \n"
+"并不会影响存储在 `hd` 中的宽度，如下图所示："
+
+#: LanguageGuide/ClassesAndStructures.md:410
+msgid "The same behavior applies to enumerations:"
+msgstr "枚举的行为也是一样的："
+
+#: LanguageGuide/ClassesAndStructures.md:450
+msgid ""
+"When `rememberedDirection` is assigned the value of `currentDirection`,\n"
+"it's actually set to a copy of that value.\n"
+"Changing the value of `currentDirection` thereafter doesn't affect\n"
+"the copy of the original value that was stored in `rememberedDirection`."
+msgstr ""
+"当 `currentDirection` 赋值给 `rememberedDirection`，\n"
+"它实际上是拷贝了这个值。\n"
+"赋值过程结束后再修改 `currentDirection` 的值并不影响 \n"
+"`rememberedDirection`所储存的原始值的拷贝。"
+
+#: LanguageGuide/ClassesAndStructures.md:459
+msgid "## Classes Are Reference Types"
+msgstr "## 类是引用类型"
+
+#: LanguageGuide/ClassesAndStructures.md:461
+msgid ""
+"Unlike value types, *reference types* are *not* copied\n"
+"when they're assigned to a variable or constant,\n"
+"or when they're passed to a function.\n"
+"Rather than a copy, a reference to the same existing instance is used."
+msgstr ""
+"不同于值类型每次都会创建一个新的副本，\n"
+"引用类型在被赋值给变量或常量，\n"
+"或者在被传递给函数时不会被复制。\n"
+"而是指向同一个现有实例的引用。"
+
+#: LanguageGuide/ClassesAndStructures.md:466
+msgid "Here's an example, using the `VideoMode` class defined above:"
+msgstr "下面是一个使用上文定义的 `VideoMode` 类的例子："
+
+#: LanguageGuide/ClassesAndStructures.md:488
+msgid ""
+"This example declares a new constant called `tenEighty`\n"
+"and sets it to refer to a new instance of the `VideoMode` class.\n"
+"The video mode is assigned a copy of the HD resolution of `1920` by `1080` from before.\n"
+"It's set to be interlaced,\n"
+"its name is set to `\"1080i\"`,\n"
+"and its frame rate is set to `25.0` frames per second."
+msgstr ""
+"这个例子声明了一个名为 `tenEighty` 的新常量，\n"
+"并将其设置为指向 `VideoMode` 类的一个新实例。\n"
+"视频模式的分辨率被设置为之前的 HD 分辨率 `1920` x `1080`，\n"
+"它被设置为逐行扫描模式，名称设置为 `\"1080i\"`，\n"
+"帧率设置为每秒 25.0 帧。"
+
+#: LanguageGuide/ClassesAndStructures.md:495
+msgid ""
+"Next, `tenEighty` is assigned to a new constant, called `alsoTenEighty`,\n"
+"and the frame rate of `alsoTenEighty` is modified:"
+msgstr "接下来，将 `tenEighty` 赋值给一个名为 `alsoTenEighty` 的新常量，并修改 `alsoTenEighty` 的帧率："
+
+#: LanguageGuide/ClassesAndStructures.md:512
+msgid ""
+"Because classes are reference types,\n"
+"`tenEighty` and `alsoTenEighty` actually both refer to the *same* `VideoMode` instance.\n"
+"Effectively, they're just two different names for the same single instance,\n"
+"as shown in the figure below:"
+msgstr "由于类是引用类型，`tenEighty` 和 `alsoTenEighty` 实际上指向的是*同一个* `VideoMode` 实例。换句话说，它们只是同一个实例的两个不同名称，如下图所示："
+
+#: LanguageGuide/ClassesAndStructures.md:519
+msgid ""
+"Checking the `frameRate` property of `tenEighty`\n"
+"shows that it correctly reports the new frame rate of `30.0`\n"
+"from the underlying `VideoMode` instance:"
+msgstr ""
+"通过检查 `tenEighty` 的 `frameRate`，\n"
+"可以看到它正确地显示了 `VideoMode` 实例的新帧率 `30.0`。"
+
+#: LanguageGuide/ClassesAndStructures.md:537
+msgid ""
+"This example also shows how reference types can be harder to reason about.\n"
+"If `tenEighty` and `alsoTenEighty` were far apart in your program's code,\n"
+"it could be difficult to find all the ways that the video mode is changed.\n"
+"Wherever you use `tenEighty`,\n"
+"you also have to think about the code that uses `alsoTenEighty`,\n"
+"and vice versa.\n"
+"In contrast, value types are easier to reason about\n"
+"because all of the code that interacts with the same value\n"
+"is close together in your source files."
+msgstr ""
+"这个例子也展示了引用类型更难理解和维护。\n"
+"如果 `tenEighty` 和 `alsoTenEighty` 在你程序的代码中相距很远，\n"
+"那么很难找到所有改变视频模式的方式。\n"
+"无论你在哪里使用 `tenEighty`，\n"
+"你也必须考虑使用 `alsoTenEighty` 的代码，反之亦然。\n"
+"相比之下，值类型更容易理解，因为操作同一个值的代码都集中在一起。"
+
+#: LanguageGuide/ClassesAndStructures.md:547
+msgid ""
+"Note that `tenEighty` and `alsoTenEighty` are declared as *constants*,\n"
+"rather than variables.\n"
+"However, you can still change `tenEighty.frameRate` and `alsoTenEighty.frameRate` because\n"
+"the values of the `tenEighty` and `alsoTenEighty` constants themselves don't actually change.\n"
+"`tenEighty` and `alsoTenEighty` themselves don't “store” the `VideoMode` instance ---\n"
+"instead, they both *refer* to a `VideoMode` instance behind the scenes.\n"
+"It's the `frameRate` property of the underlying `VideoMode` that's changed,\n"
+"not the values of the constant references to that `VideoMode`."
+msgstr ""
+"需要注意的是，`tenEighty` 和 `alsoTenEighty` 虽然被声明为常量而不是变量，\n"
+"但你仍然可以修改 `tenEighty.frameRate` 和 `alsoTenEighty.frameRate`，\n"
+"tenEighty 和 alsoTenEighty 常量的值本身并没有变化。\n"
+"它们并不“存储”这个 VideoMode 实例，\n"
+"而仅仅是对 VideoMode 实例的引用。\n"
+"所以，改变的是底层 `VideoMode` 实例的 `frameRate` 属性，\n"
+"而不是指向 `VideoMode` 的常量引用的值。"
+
+#: LanguageGuide/ClassesAndStructures.md:572
+msgid "### Identity Operators"
+msgstr "### 恒等运算符"
+
+#: LanguageGuide/ClassesAndStructures.md:574
+msgid ""
+"Because classes are reference types,\n"
+"it's possible for multiple constants and variables to refer to\n"
+"the same single instance of a class behind the scenes.\n"
+"(The same isn't true for structures and enumerations,\n"
+"because they're always copied when they're assigned to a constant or variable,\n"
+"or passed to a function.)"
+msgstr ""
+"因为类是引用类型，所以多个常量和变量在底层可能会引用同一个类实例。\n"
+"（对于结构体和枚举来说则不是这样，因为它们在被赋值给常量、\n"
+"变量或传递给函数时，总是会被复制。"
+
+#: LanguageGuide/ClassesAndStructures.md:615
+msgid ""
+"It can sometimes be useful to find out whether two constants or variables refer to\n"
+"exactly the same instance of a class.\n"
+"To enable this, Swift provides two identity operators:"
+msgstr ""
+"有时需要找出两个常量或变量是否引用了同一个类的实例。\n"
+"为了实现这一点，Swift 提供了两个恒等运算符："
+
+#: LanguageGuide/ClassesAndStructures.md:619
+msgid ""
+"- Identical to (`===`)\n"
+"- Not identical to (`!==`)"
+msgstr ""
+"- 恒等 (`===`) \n"
+"- 不恒等 (`!==`)"
+
+#: LanguageGuide/ClassesAndStructures.md:622
+msgid "Use these operators to check whether two constants or variables refer to the same single instance:"
+msgstr "使用这些运算符来检查两个常量或变量是否引用了同一个实例："
+
+#: LanguageGuide/ClassesAndStructures.md:642
+msgid ""
+"Note that *identical to* (represented by three equal signs, or `===`)\n"
+"doesn't mean the same thing as *equal to* (represented by two equal signs, or `==`).\n"
+"*Identical to* means that\n"
+"two constants or variables of class type refer to exactly the same class instance.\n"
+"*Equal to* means that\n"
+"two instances are considered equal or equivalent in value,\n"
+"for some appropriate meaning of *equal*, as defined by the type's designer."
+msgstr ""
+"注意*恒等*（用三个等号 `===` 表示）与*相等*（用两个等号`==`表示）意义不同。\n"
+"*恒等*意味着两个类型的常量或变量引用了完全相同的类实例。\n"
+"*相等*意味着两个实例在值上被认为是相等或等价的，\n"
+"具体的*相等*定义由类型的设计者决定。"
+
+#: LanguageGuide/ClassesAndStructures.md:650
+msgid ""
+"When you define your own custom structures and classes,\n"
+"it's your responsibility to decide what qualifies as two instances being equal.\n"
+"The process of defining your own implementations of the `==` and `!=` operators\n"
+"is described in <doc:AdvancedOperators#Equivalence-Operators>."
+msgstr ""
+"当你定义自己的自定义结构体和类时，\n"
+"你有责任决定什么才算作两个实例相等。\n"
+"定义自己的 `==` 和 `!=` 运算符实现的过程在 <doc:AdvancedOperators#等价运算符> 中有描述。"
+
+#: LanguageGuide/ClassesAndStructures.md:687
+msgid "### Pointers"
+msgstr "### 指针"
+
+#: LanguageGuide/ClassesAndStructures.md:689
+msgid ""
+"If you have experience with C, C++, or Objective-C,\n"
+"you may know that these languages use *pointers* to refer to addresses in memory.\n"
+"A Swift constant or variable that refers to an instance of some reference type\n"
+"is similar to a pointer in C,\n"
+"but isn't a direct pointer to an address in memory,\n"
+"and doesn't require you to write an asterisk (`*`)\n"
+"to indicate that you are creating a reference.\n"
+"Instead, these references are defined like any other constant or variable in Swift.\n"
+"The Swift standard library provides pointer and buffer types\n"
+"that you can use if you need to interact with pointers directly ---\n"
+"see [Manual Memory Management](https://developer.apple.com/documentation/swift/swift_standard_library/manual_memory_management)."
+msgstr ""
+"如果你有 C、C++ 或 Objective-C 的经验，\n"
+"你可能知道这些语言使用指针来引用内存中的地址。\n"
+"一个指向某个引用类型实例的 Swift 常量或变量相当于 C 中的指针，\n"
+"但它不是直接指向内存地址，也不需要使用星号（`*`）来表示创建引用。\n"
+"相反，这些引用像 Swift 中任何其他常量或变量一样定义。\n"
+"Swift 标准库提供了指针和缓冲区类型，\n"
+"如果你需要直接与指针交互，请参阅 [手动内存管理](https://developer.apple.com/documentation/swift/swift_standard_library/manual_memory_management)。"

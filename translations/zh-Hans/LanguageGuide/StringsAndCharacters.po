@@ -1,0 +1,1002 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/StringsAndCharacters.md:1
+msgid "# Strings and Characters"
+msgstr "# 字符串和字符"
+
+#: LanguageGuide/StringsAndCharacters.md:3
+msgid "Store and manipulate text."
+msgstr "存储和操作文本"
+
+#: LanguageGuide/StringsAndCharacters.md:5
+msgid ""
+"A *string* is a series of characters,\n"
+"such as `\"hello, world\"` or `\"albatross\"`.\n"
+"Swift strings are represented by the `String` type.\n"
+"The contents of a `String` can be accessed in various ways,\n"
+"including as a collection of `Character` values."
+msgstr "**字符串** 是一系列字符的集合，例如 `\"hello, world\"`，`\"albatross\"`。Swift 的字符串通过 `String` 类型来表示。而 `String` 内容的访问方式有多种，例如以 `Character` 值的集合。"
+
+#: LanguageGuide/StringsAndCharacters.md:11
+msgid ""
+"Swift's `String` and `Character` types provide\n"
+"a fast, Unicode-compliant way to work with text in your code.\n"
+"The syntax for string creation and manipulation is lightweight and readable,\n"
+"with a string literal syntax that's similar to C.\n"
+"String concatenation is as simple as\n"
+"combining two strings with the `+` operator,\n"
+"and string mutability is managed by choosing between a constant or a variable,\n"
+"just like any other value in Swift.\n"
+"You can also use strings to insert\n"
+"constants, variables, literals, and expressions into longer strings,\n"
+"in a process known as string interpolation.\n"
+"This makes it easy to create custom string values for display, storage, and printing."
+msgstr "Swift 的 `String` 和 `Character` 类型提供了一种快速且兼容 Unicode 的方式来处理代码中的文本内容。创建和操作字符串的语法与 C 语言中字符串操作相似，轻量并且易读。通过 `+` 符号就可以非常简单的实现两个字符串的拼接操作。与 Swift 中其他值一样，能否更改字符串的值，取决于其被定义为常量还是变量。你可以在已有字符串中插入常量、变量、字面量和表达式从而形成更长的字符串，这一过程也被称为字符串插值。在显示、存储和打印创建自定义字符串值时，字符串插值操作尤其有用。"
+
+#: LanguageGuide/StringsAndCharacters.md:24
+msgid ""
+"Despite this simplicity of syntax,\n"
+"Swift's `String` type is a fast, modern string implementation.\n"
+"Every string is composed of encoding-independent Unicode characters,\n"
+"and provides support for accessing those characters in various Unicode representations."
+msgstr "尽管语法简易，但 Swift 中的 `String` 类型的实现却很快速和现代化。每一个字符串都是由编码无关的 Unicode 字符组成，并支持以多种 Unicode 表示形式访问字符。"
+
+#: LanguageGuide/StringsAndCharacters.md:29
+msgid ""
+"> Note: Swift's `String` type is bridged with Foundation's `NSString` class.\n"
+"> Foundation also extends `String` to expose methods defined by `NSString`.\n"
+"> This means, if you import Foundation,\n"
+"> you can access those `NSString` methods on `String` without casting.\n"
+">\n"
+"> For more information about using `String` with Foundation and Cocoa,\n"
+"> see [Bridging Between String and NSString](https://developer.apple.com/documentation/swift/string#Bridging-Between-String-and-NSString)."
+msgstr ""
+"> 注意: Swift 的 `String` 类型与 Foundation 的 `NSString` 类进行了桥接。\n"
+"> Foundation 还对 `String` 进行了扩展，使其可以访问 `NSString` 中定义的方法。\n"
+"> 这意味着如果你导入了 Foundation，无需进行任何类型转换就可以在 `String` 上调用那些 `NSString` 的方法。\n"
+">\n"
+"> 更多关于在 Foundation 和 Cocoa 中使用 `String` 的信息，请查看 [Bridging Between String and NSString](https://developer.apple.com/documentation/swift/string#Bridging-Between-String-and-NSString)。"
+
+#: LanguageGuide/StringsAndCharacters.md:37
+msgid "## String Literals"
+msgstr "## 字符串字面量"
+
+#: LanguageGuide/StringsAndCharacters.md:39
+msgid ""
+"You can include predefined `String` values within your code as *string literals*.\n"
+"A string literal is a sequence of characters\n"
+"surrounded by double quotation marks (`\"`)."
+msgstr "你可以在代码里使用一段预定义的 `String` 值作为*字符串字面量*。字符串字面量是由一对双引号（`\"`）包裹着的字符序列。"
+
+#: LanguageGuide/StringsAndCharacters.md:43
+msgid "Use a string literal as an initial value for a constant or variable:"
+msgstr "使用字符串文字作为常量或变量的初始值:"
+
+#: LanguageGuide/StringsAndCharacters.md:57
+msgid ""
+"Note that Swift infers a type of `String` for the `someString` constant\n"
+"because it's initialized with a string literal value."
+msgstr "注意，Swift 之所以推断 `someString` 常量为 `String` 类型，是因为它使用了字面量方式进行初始化。"
+
+#: LanguageGuide/StringsAndCharacters.md:60
+msgid "### Multiline String Literals"
+msgstr "### 多行字符串字面量"
+
+#: LanguageGuide/StringsAndCharacters.md:62
+msgid ""
+"If you need a string that spans several lines,\n"
+"use a multiline string literal ---\n"
+"a sequence of characters\n"
+"surrounded by three double quotation marks:"
+msgstr "如果你需要一个多行字符串，那就使用多行字符串字面量 — 由一对三个双引号包裹着的具有固定顺序的文本字符集:"
+
+#: LanguageGuide/StringsAndCharacters.md:99
+msgid ""
+"A multiline string literal includes all of the lines between\n"
+"its opening and closing quotation marks.\n"
+"The string begins on the first line after the opening quotation marks (`\"\"\"`)\n"
+"and ends on the line before the closing quotation marks,\n"
+"which means that neither of the strings below\n"
+"start or end with a line break:"
+msgstr "一个多行字符串字面量包含了所有的在开启和关闭引号（`\"\"\"`）中的行。这个字符从开启引号（`\"\"\"`）之后的第一行开始，到关闭引号（`\"\"\"`）之前为止。这就意味着字符串开启引号之后（`\"\"\"`）或者结束引号（`\"\"\"`）之前都没有换行符号。（译者：下面两个字符串其实是一样的，虽然第二个使用了多行字符串的形式）"
+
+#: LanguageGuide/StringsAndCharacters.md:126
+msgid ""
+"When your source code includes a line break\n"
+"inside of a multiline string literal,\n"
+"that line break also appears in the string's value.\n"
+"If you want to use line breaks\n"
+"to make your source code easier to read,\n"
+"but you don't want the line breaks to be part of the string's value,\n"
+"write a backslash (`\\`) at the end of those lines:"
+msgstr "如果你的代码中，多行字符串字面量包含换行符的话，则多行字符串字面量中也会包含换行符。如果你想换行，以便加强代码的可读性，但是你又不想在你的多行字符串字面量中出现换行符的话，你可以用在行尾写一个反斜杠（`\\`）作为续行符。"
+
+#: LanguageGuide/StringsAndCharacters.md:161
+msgid ""
+"To make a multiline string literal that begins or ends with a line feed,\n"
+"write a blank line as the first or last line.\n"
+"For example:"
+msgstr "为了让一个多行字符串字面量开始和结束于换行符，请将换行写在第一行和最后一行，例如："
+
+#: LanguageGuide/StringsAndCharacters.md:191
+msgid ""
+"A multiline string can be indented to match the surrounding code.\n"
+"The whitespace before the closing quotation marks (`\"\"\"`)\n"
+"tells Swift what whitespace to ignore before all of the other lines.\n"
+"However, if you write whitespace at the beginning of a line\n"
+"in addition to what's before the closing quotation marks,\n"
+"that whitespace *is* included."
+msgstr "一个多行字符串字面量能够缩进来匹配周围的代码。关闭引号（`\"\"\"`）之前的空白字符串告诉 Swift 编译器其他各行多少空白字符串需要忽略。然而，如果你在某行的前面写的空白字符串超出了关闭引号（`\"\"\"`）之前的空白字符串，则超出部分将被包含在多行字符串字面量中。"
+
+#: LanguageGuide/StringsAndCharacters.md:217
+msgid ""
+"In the example above,\n"
+"even though the entire multiline string literal is indented,\n"
+"the first and last lines in the string don't begin with any whitespace.\n"
+"The middle line has more indentation than the closing quotation marks,\n"
+"so it starts with that extra four-space indentation."
+msgstr "在上面的例子中，尽管整个多行字符串字面量都是缩进的（源代码缩进），第一行和最后一行没有以空白字符串开始（实际的变量值）。中间一行的缩进用空白字符串（源代码缩进）比关闭引号（`\"\"\"`）之前的空白字符串多，所以，它的行首将有 4 个空格。"
+
+#: LanguageGuide/StringsAndCharacters.md:223
+msgid "### Special Characters in String Literals"
+msgstr "### 字符串字面量的特殊字符"
+
+#: LanguageGuide/StringsAndCharacters.md:225
+msgid "String literals can include the following special characters:"
+msgstr "字符串字面量可以包含以下特殊字符："
+
+#: LanguageGuide/StringsAndCharacters.md:227
+msgid ""
+"- The escaped special characters `\\0` (null character), `\\\\` (backslash),\n"
+"  `\\t` (horizontal tab), `\\n` (line feed), `\\r` (carriage return),\n"
+"  `\\\"` (double quotation mark) and `\\'` (single quotation mark)\n"
+"- An arbitrary Unicode scalar value, written as `\\u{`*n*`}`,\n"
+"  where *n* is a 1--8 digit hexadecimal number\n"
+"  (Unicode is discussed in <doc:StringsAndCharacters#Unicode> below)"
+msgstr ""
+"- 转义的特殊字符 `\\0`（空字符）、`\\\\`（反斜线）、`\\t`（水平制表符）、`\\n`（换行符）、`\\r`（回车符）、`\\\"`（双引号）和 `\\'`（单引号）\n"
+"- 任意的 Unicode 标量值，写作 `\\u{`*n*`}`，其中 *n* 为一到八位的十六进制数（下文 <doc:StringsAndCharacters#Unicode> 中会讨论 Unicode）"
+
+#: LanguageGuide/StringsAndCharacters.md:252
+msgid ""
+"The code below shows four examples of these special characters.\n"
+"The `wiseWords` constant contains two escaped double quotation marks.\n"
+"The `dollarSign`, `blackHeart`, and `sparklingHeart` constants\n"
+"demonstrate the Unicode scalar format:"
+msgstr "下面的代码为各种特殊字符的使用示例。 `wiseWords` 常量包含了两个双引号。 `dollarSign`、`blackHeart` 和 `sparklingHeart` 常量演示了三种不同格式的 Unicode 标量："
+
+#: LanguageGuide/StringsAndCharacters.md:281
+msgid ""
+"Because multiline string literals use three double quotation marks instead of just one,\n"
+"you can include a double quotation mark (`\"`) inside of a multiline string literal\n"
+"without escaping it.\n"
+"To include the text `\"\"\"` in a multiline string,\n"
+"escape at least one of the quotation marks.\n"
+"For example:"
+msgstr "由于多行字符串字面量使用了三个双引号，而不是一个，所以你可以在多行字符串字面量里直接使用双引号（`\"`）而不必加上转义符（`\\`）。要在多行字符串字面量中使用 `\"\"\"` 的话，就需要使用至少一个转义符（`\\`）："
+
+#: LanguageGuide/StringsAndCharacters.md:309
+msgid "### Extended String Delimiters"
+msgstr "### 扩展字符串分隔符"
+
+#: LanguageGuide/StringsAndCharacters.md:311
+msgid ""
+"You can place a string literal within *extended delimiters*\n"
+"to include special characters in a string\n"
+"without invoking their effect.\n"
+"You place your string within quotation marks (`\"`)\n"
+"and surround that with number signs (`#`).\n"
+"For example, printing the string literal `#\"Line 1\\nLine 2\"#`\n"
+"prints the line feed escape sequence (`\\n`)\n"
+"rather than printing the string across two lines."
+msgstr "你可以将字符串字面值置于扩展分隔符内，以便在字符串中包含特殊字符而不触发其转义效果。你将字符串置于双引号（`\"`）内，并在其周围加上井号（`#`）。例如，打印字符串字面值 `#\"Line 1\\nLine 2\"#` 会打印出换行符转义序列（`\\n`），而不是将字符串打印在两行上。"
+
+#: LanguageGuide/StringsAndCharacters.md:320
+msgid ""
+"If you need the special effects of a character in a string literal,\n"
+"match the number of number signs within the string\n"
+"following the escape character (`\\`).\n"
+"For example, if your string is `#\"Line 1\\nLine 2\"#`\n"
+"and you want to break the line,\n"
+"you can use `#\"Line 1\\#nLine 2\"#` instead.\n"
+"Similarly, `###\"Line1\\###nLine2\"###` also breaks the line."
+msgstr "在字符串字面值中，如果你需要某个字符的特殊效果，需使字符串中紧跟转义字符（`\\`）后的井号（`#`）数量相匹配。例如，如果你的字符串是 `#\"Line 1\\nLine 2\"#` 并且你想要换行，可以使用 `#\"Line 1\\#nLine 2\"#` 替代。同样，`###\"Line1\\###nLine2\"###` 也能实现换行效果。"
+
+#: LanguageGuide/StringsAndCharacters.md:328
+msgid ""
+"String literals created using extended delimiters can also be multiline string literals.\n"
+"You can use extended delimiters to include the text `\"\"\"` in a multiline string,\n"
+"overriding the default behavior that ends the literal. For example:"
+msgstr "扩展分隔符创建的字符串文字也可以是多行字符串文字。你可以使用扩展分隔符在多行字符串中包含文本 `\"\"\"`，覆盖原有的结束文字的默认行为。例如："
+
+#: LanguageGuide/StringsAndCharacters.md:350
+msgid "## Initializing an Empty String"
+msgstr "## 初始化空字符串"
+
+#: LanguageGuide/StringsAndCharacters.md:352
+msgid ""
+"To create an empty `String` value as the starting point\n"
+"for building a longer string,\n"
+"either assign an empty string literal to a variable\n"
+"or initialize a new `String` instance with initializer syntax:"
+msgstr "要创建一个空字符串 `String` 作为初始值，可以将空的字符串字面量赋值给变量，也可以初始化一个新的 `String` 实例："
+
+#: LanguageGuide/StringsAndCharacters.md:374
+msgid ""
+"Find out whether a `String` value is empty\n"
+"by checking its Boolean `isEmpty` property:"
+msgstr "通过检查 `String` 值的布尔型 `isEmpty` 属性，来确定它是否为空："
+
+#: LanguageGuide/StringsAndCharacters.md:399
+msgid "## String Mutability"
+msgstr "## 字符串可变性"
+
+#: LanguageGuide/StringsAndCharacters.md:401
+msgid ""
+"You indicate whether a particular `String` can be modified (or *mutated*)\n"
+"by assigning it to a variable (in which case it can be modified),\n"
+"or to a constant (in which case it can't be modified):"
+msgstr "你可以通过将一个特定的 `String` 赋值给变量（这种情况下可以被修改）或常量（这种情况下不能被修改），来指定它是否可以被修改（或者说*可变*）："
+
+#: LanguageGuide/StringsAndCharacters.md:447
+msgid ""
+"> Note: This approach is different from string mutation in Objective-C and Cocoa,\n"
+"> where you choose between two classes (`NSString` and `NSMutableString`)\n"
+"> to indicate whether a string can be mutated."
+msgstr "> 注意: 这种方式与 Objective-C 和 Cocoa 中的字符串可变性不同，在那里你需要在两个类（`NSString` 和 `NSMutableString`）之间进行选择，来指定字符串是否可以被修改。"
+
+#: LanguageGuide/StringsAndCharacters.md:451
+msgid "## Strings Are Value Types"
+msgstr "## 字符串是值类型"
+
+#: LanguageGuide/StringsAndCharacters.md:453
+msgid ""
+"Swift's `String` type is a *value type*.\n"
+"If you create a new `String` value,\n"
+"that `String` value is *copied* when it's passed to a function or method,\n"
+"or when it's assigned to a constant or variable.\n"
+"In each case, a new copy of the existing `String` value is created,\n"
+"and the new copy is passed or assigned, not the original version.\n"
+"Value types are described in <doc:ClassesAndStructures#Structures-and-Enumerations-Are-Value-Types>."
+msgstr "在 Swift 中 `String` 类型是值类型。如果你创建了一个新的字符串，那么当其进行常量、变量赋值操作，或在函数/方法中传递时，会进行值拷贝。在前述任一情况下，都会对已有字符串值创建新副本，并对该新副本而非原始字符串进行传递或赋值操作。值类型在<doc:ClassesAndStructures#结构体和枚举是值类型>中进行了详细描述。"
+
+#: LanguageGuide/StringsAndCharacters.md:461
+msgid ""
+"Swift's copy-by-default `String` behavior ensures that\n"
+"when a function or method passes you a `String` value,\n"
+"it's clear that you own that exact `String` value,\n"
+"regardless of where it came from.\n"
+"You can be confident that the string you are passed won't be modified\n"
+"unless you modify it yourself."
+msgstr "Swift 默认拷贝 `String` 的行为保证了在函数/方法向你传递的 `String` 所属权属于你，无论该值来自于哪里。你可以确信传递的 `String` 不会被修改，除非你自己去修改它。"
+
+#: LanguageGuide/StringsAndCharacters.md:468
+msgid ""
+"Behind the scenes, Swift's compiler optimizes string usage\n"
+"so that actual copying takes place only when absolutely necessary.\n"
+"This means you always get great performance\n"
+"when working with strings as value types."
+msgstr "在实际编译时，Swift 编译器会优化字符串的使用，使实际的复制只发生在绝对必要的情况下，这意味着你将字符串作为值类型的同时可以获得极高的性能。"
+
+#: LanguageGuide/StringsAndCharacters.md:473
+msgid "## Working with Characters"
+msgstr "## 使用字符"
+
+#: LanguageGuide/StringsAndCharacters.md:475
+msgid ""
+"You can access the individual `Character` values for a `String`\n"
+"by iterating over the string with a `for`-`in` loop:"
+msgstr "你可以使用 `for`-`in` 循环遍历字符串，来获取 `String` 中的每一个 `Character` 值："
+
+#: LanguageGuide/StringsAndCharacters.md:504
+msgid "The `for`-`in` loop is described in <doc:ControlFlow#For-In-Loops>."
+msgstr "`for`-`in` 循环在 <doc:ControlFlow#For-In-循环>中进行了详细描述。"
+
+#: LanguageGuide/StringsAndCharacters.md:506
+msgid ""
+"Alternatively, you can create a stand-alone `Character` constant or variable\n"
+"from a single-character string literal by providing a `Character` type annotation:"
+msgstr "另外, 当你有一个只包含一个字符的字符串字面量时，通过明确给出 `Character` 这种类型的标注，就能够将其转化为一个独立存在的 `Character` 类型的常量或者变量。"
+
+#: LanguageGuide/StringsAndCharacters.md:521
+msgid ""
+"`String` values can be constructed by passing an array of `Character` values\n"
+"as an argument to its initializer:"
+msgstr "`String` 值可以通过把一个 `Character` 值数组作为实参传递给它的构造器来创建："
+
+#: LanguageGuide/StringsAndCharacters.md:542
+msgid "## Concatenating Strings and Characters"
+msgstr "## 连接字符串和字符"
+
+#: LanguageGuide/StringsAndCharacters.md:544
+msgid ""
+"`String` values can be added together (or *concatenated*)\n"
+"with the addition operator (`+`) to create a new `String` value:"
+msgstr "`String` 值可以通过加法运算符（`+`）相加在一起（或者说*连接*），创建一个新的 `String` 值："
+
+#: LanguageGuide/StringsAndCharacters.md:566
+msgid ""
+"You can also append a `String` value to an existing `String` variable\n"
+"with the addition assignment operator (`+=`):"
+msgstr "你也可以通过加法赋值运算符（`+=`）将一个 `String` 值添加到一个已经存在的 `String` 变量上："
+
+#: LanguageGuide/StringsAndCharacters.md:586
+msgid ""
+"You can append a `Character` value to a `String` variable\n"
+"with the `String` type's `append()` method:"
+msgstr "你可以用 `String` 类型的 `append()` 方法将一个 `Character` 值附加到一个 `String` 变量的尾部："
+
+#: LanguageGuide/StringsAndCharacters.md:606
+msgid ""
+"> Note: You can't append a `String` or `Character` to an existing `Character` variable,\n"
+"> because a `Character` value must contain a single character only."
+msgstr "> 注意: 你不能将一个 `String` 或者 `Character` 添加到一个已经存在的 `Character` 变量上，因为 `Character` 值只能包含一个字符。"
+
+#: LanguageGuide/StringsAndCharacters.md:609
+msgid ""
+"If you're using multiline string literals\n"
+"to build up the lines of a longer string,\n"
+"you want every line in the string to end with a line break,\n"
+"including the last line.\n"
+"For example:"
+msgstr "如果你需要使用多行字符串字面量来拼接字符串，并且你需要字符串每一行都以换行符结尾，包括最后一行, 示例如下："
+
+#: LanguageGuide/StringsAndCharacters.md:669
+msgid ""
+"In the code above,\n"
+"concatenating `badStart` with `end`\n"
+"produces a two-line string,\n"
+"which isn't the desired result.\n"
+"Because the last line of `badStart`\n"
+"doesn't end with a line break,\n"
+"that line gets combined with the first line of `end`.\n"
+"In contrast,\n"
+"both lines of `goodStart` end with a line break,\n"
+"so when it's combined with `end`\n"
+"the result has three lines,\n"
+"as expected."
+msgstr "上面的代码，把 `badStart` 和 `end` 拼接起来的字符串非我们想要的结果。因为 `badStart` 最后一行没有换行符，它与 `end` 的第一行结合到了一起。相反的，`goodStart` 的每一行都以换行符结尾，所以它与 `end` 拼接的字符串总共有三行，正如我们期望的那样。"
+
+#: LanguageGuide/StringsAndCharacters.md:682
+msgid "## String Interpolation"
+msgstr "## 字符串插值"
+
+#: LanguageGuide/StringsAndCharacters.md:684
+msgid ""
+"*String interpolation* is a way to construct a new `String` value\n"
+"from a mix of constants, variables, literals, and expressions\n"
+"by including their values inside a string literal.\n"
+"You can use string interpolation\n"
+"in both single-line and multiline string literals.\n"
+"Each item that you insert into the string literal is wrapped in\n"
+"a pair of parentheses, prefixed by a backslash (`\\`):"
+msgstr "*字符串插值*是一种构建新 `String` 值的方式，它可以把常量、变量、字面量和表达式的值包含在字符串字面量中，从而将它们组合起来。单行和多行字符串字面量都可以使用字符串插值。你插入到字符串字面量中的每一项都包裹在一对以反斜线（`\\`）为前缀的圆括号中："
+
+#: LanguageGuide/StringsAndCharacters.md:709
+msgid ""
+"In the example above,\n"
+"the value of `multiplier` is inserted into a string literal as `\\(multiplier)`.\n"
+"This placeholder is replaced with the actual value of `multiplier`\n"
+"when the string interpolation is evaluated to create an actual string."
+msgstr "在上面的例子中，`multiplier` 的值以 `\\(multiplier)` 的形式被插入到一个字符串常量中。当创建字符串执行插值计算时此占位符会被替换为 `multiplier` 实际的值。"
+
+#: LanguageGuide/StringsAndCharacters.md:714
+msgid ""
+"The value of `multiplier` is also part of a larger expression later in the string.\n"
+"This expression calculates the value of `Double(multiplier) * 2.5`\n"
+"and inserts the result (`7.5`) into the string.\n"
+"In this case, the expression is written as `\\(Double(multiplier) * 2.5)`\n"
+"when it's included inside the string literal."
+msgstr "`multiplier` 的值也作为字符串中后面表达式的一部分。该表达式计算 `Double(multiplier) * 2.5` 的值并将结果（`7.5`）插入到字符串中。在这个例子中，表达式写为 `\\(Double(multiplier) * 2.5)` 并包含在字符串字面量中。"
+
+#: LanguageGuide/StringsAndCharacters.md:720
+msgid ""
+"You can use extended string delimiters to create strings containing\n"
+"characters that would otherwise be treated as a string interpolation.\n"
+"For example:"
+msgstr "你可以使用扩展字符串分隔符创建字符串，来包含不想作为字符串插值处理的字符。例如："
+
+#: LanguageGuide/StringsAndCharacters.md:738
+msgid ""
+"To use string interpolation\n"
+"inside a string that uses extended delimiters,\n"
+"match the number of number signs after the backslash\n"
+"to the number of number signs at the beginning and end of the string.\n"
+"For example:"
+msgstr "如果要在使用扩展字符串分隔符的字符串中使用字符串插值，需要在反斜杠后面添加与开头和结尾数量相同扩展字符串分隔符。例如："
+
+#: LanguageGuide/StringsAndCharacters.md:758
+msgid ""
+"> Note: The expressions you write inside parentheses within an interpolated string\n"
+"> can't contain an unescaped backslash (`\\`), a carriage return, or a line feed.\n"
+"> However, they can contain other string literals."
+msgstr ""
+"> 注意:\n"
+"> 插值字符串中写在括号中的表达式不能包含非转义反斜杠（`\\`），并且不能包含回车或换行符。不过，插值字符串可以包含其他字面量。"
+
+#: LanguageGuide/StringsAndCharacters.md:762
+msgid "## Unicode"
+msgstr "## Unicode"
+
+#: LanguageGuide/StringsAndCharacters.md:764
+msgid ""
+"*Unicode* is an international standard for\n"
+"encoding, representing, and processing text in different writing systems.\n"
+"It enables you to represent almost any character from any language in a standardized form,\n"
+"and to read and write those characters to and from an external source\n"
+"such as a text file or web page.\n"
+"Swift's `String` and `Character` types are fully Unicode-compliant,\n"
+"as described in this section."
+msgstr "`Unicode` 是一个用于在不同书写系统中对文本进行编码、表示和处理的国际标准。它使你可以用标准格式表示来自任意语言几乎所有的字符，并能够对文本文件或网页这样的外部资源中的字符进行读写操作。Swift 的 `String` 和 `Character` 类型是完全兼容 Unicode 标准的。"
+
+#: LanguageGuide/StringsAndCharacters.md:772
+msgid "### Unicode Scalar Values"
+msgstr "### Unicode 标量"
+
+#: LanguageGuide/StringsAndCharacters.md:774
+msgid ""
+"Behind the scenes,\n"
+"Swift's native `String` type is built from *Unicode scalar values*.\n"
+"A Unicode scalar value is a unique 21-bit number for a character or modifier,\n"
+"such as `U+0061` for `LATIN SMALL LETTER A` (`\"a\"`),\n"
+"or `U+1F425` for `FRONT-FACING BABY CHICK` (`\"🐥\"`)."
+msgstr "Swift 原生的 `String` 类型在底层是基于 *Unicode 标量*建立的。Unicode 标量是对应字符或者修饰符的唯一的 21 位数字，例如 `U+0061` 表示 `LATIN SMALL LETTER A`（`\"a\"`），`U+1F425` 表示 `FRONT-FACING BABY CHICK`（`\"🐥\"`）。"
+
+#: LanguageGuide/StringsAndCharacters.md:780
+msgid ""
+"Note that not all 21-bit Unicode scalar values are assigned to a character ---\n"
+"some scalars are reserved for future assignment or for use in UTF-16 encoding.\n"
+"Scalar values that have been assigned to a character typically also have a name,\n"
+"such as `LATIN SMALL LETTER A` and `FRONT-FACING BABY CHICK` in the examples above."
+msgstr "请注意，并非所有 21 位 Unicode 标量值都分配给字符，某些标量被保留用于将来分配或用于 UTF-16 编码。已分配的标量值通常也有一个名称，例如上面示例中的 `LATIN SMALL LETTER A` 和 `FRONT-FACING BABY CHICK`。"
+
+#: LanguageGuide/StringsAndCharacters.md:785
+msgid "### Extended Grapheme Clusters"
+msgstr "### 可扩展的字形群集"
+
+#: LanguageGuide/StringsAndCharacters.md:787
+msgid ""
+"Every instance of Swift's `Character` type represents\n"
+"a single *extended grapheme cluster*.\n"
+"An extended grapheme cluster is a sequence of one or more Unicode scalars\n"
+"that (when combined) produce a single human-readable character."
+msgstr "每一个 Swift 的 `Character` 类型代表一个 **可扩展的字形群**。而一个可扩展的字形群构成了人类可读的单个字符，它由一个或多个（当组合时） Unicode 标量的序列组成。"
+
+#: LanguageGuide/StringsAndCharacters.md:792
+msgid ""
+"Here's an example.\n"
+"The letter `é` can be represented as the single Unicode scalar `é`\n"
+"(`LATIN SMALL LETTER E WITH ACUTE`, or `U+00E9`).\n"
+"However, the same letter can also be represented as a *pair* of scalars ---\n"
+"a standard letter `e` (`LATIN SMALL LETTER E`, or `U+0065`),\n"
+"followed by the `COMBINING ACUTE ACCENT` scalar (`U+0301`).\n"
+"The `COMBINING ACUTE ACCENT` scalar is graphically applied to the scalar that precedes it,\n"
+"turning an `e` into an `é` when it's rendered by\n"
+"a Unicode-aware text-rendering system."
+msgstr "举个例子，字母 `é` 可以用单一的 Unicode 标量 `é`（`LATIN SMALL LETTER E WITH ACUTE`，或者 `U+00E9`）来表示。然而，同一个字母也可以用一*对*标量来表示——一个标准的字母 `e`（`LATIN SMALL LETTER E`，或者 `U+0065`），后面跟着 `COMBINING ACUTE ACCENT` 标量（`U+0301`）。`COMBINING ACUTE ACCENT` 标量会在图形上作用于它前面的标量，当支持 Unicode 的文本渲染系统渲染时，就会把 `e` 变成 `é`。"
+
+#: LanguageGuide/StringsAndCharacters.md:802
+msgid ""
+"In both cases, the letter `é` is represented as a single Swift `Character` value\n"
+"that represents an extended grapheme cluster.\n"
+"In the first case, the cluster contains a single scalar;\n"
+"in the second case, it's a cluster of two scalars:"
+msgstr "在这两种情况中，字母 `é` 代表了一个单一的 Swift 的 `Character` 值，同时代表了一个可扩展的字形群。在第一种情况，这个字形群包含一个单一标量；而在第二种情况，它是包含两个标量的字形群："
+
+#: LanguageGuide/StringsAndCharacters.md:827
+msgid ""
+"Extended grapheme clusters are a flexible way to represent\n"
+"many complex script characters as a single `Character` value.\n"
+"For example, Hangul syllables from the Korean alphabet\n"
+"can be represented as either a precomposed or decomposed sequence.\n"
+"Both of these representations qualify as a single `Character` value in Swift:"
+msgstr "可扩展的字形集是一个将许多复杂的脚本字符表示为单个字符值的灵活方式。例如，来自朝鲜语字母表的韩语音节能表示为组合或分解的有序排列。在 Swift 都会表示为同一个单一的 `Character` 值："
+
+#: LanguageGuide/StringsAndCharacters.md:852
+msgid ""
+"Extended grapheme clusters enable\n"
+"scalars for enclosing marks (such as `COMBINING ENCLOSING CIRCLE`, or `U+20DD`)\n"
+"to enclose other Unicode scalars as part of a single `Character` value:"
+msgstr "可拓展的字符群集可以使包围记号（例如 `COMBINING ENCLOSING CIRCLE` 或者 `U+20DD`）的标量包围其他 Unicode 标量，作为一个单一的 `Character` 值："
+
+#: LanguageGuide/StringsAndCharacters.md:872
+msgid ""
+"Unicode scalars for regional indicator symbols\n"
+"can be combined in pairs to make a single `Character` value,\n"
+"such as this combination of `REGIONAL INDICATOR SYMBOL LETTER U` (`U+1F1FA`)\n"
+"and `REGIONAL INDICATOR SYMBOL LETTER S` (`U+1F1F8`):"
+msgstr "地域性指示符号的 Unicode 标量可以组合成一个单一的 `Character` 值，例如 `REGIONAL INDICATOR SYMBOL LETTER U`(`U+1F1FA`)和 `REGIONAL INDICATOR SYMBOL LETTER S`(`U+1F1F8`)："
+
+#: LanguageGuide/StringsAndCharacters.md:893
+msgid "## Counting Characters"
+msgstr "## 计算字符数量"
+
+#: LanguageGuide/StringsAndCharacters.md:895
+msgid ""
+"To retrieve a count of the `Character` values in a string,\n"
+"use the `count` property of the string:"
+msgstr "如果想要获得一个字符串中 `Character` 值的数量，可以使用 `count` 属性："
+
+#: LanguageGuide/StringsAndCharacters.md:914
+msgid ""
+"Note that Swift's use of extended grapheme clusters for `Character` values\n"
+"means that string concatenation and modification may not always affect\n"
+"a string's character count."
+msgstr "注意在 Swift 中，使用可拓展的字符群集作为 `Character` 值来连接或改变字符串时，并不一定会更改字符串的字符数量。"
+
+#: LanguageGuide/StringsAndCharacters.md:918
+msgid ""
+"For example, if you initialize a new string with the four-character word `cafe`,\n"
+"and then append a `COMBINING ACUTE ACCENT` (`U+0301`) to the end of the string,\n"
+"the resulting string will still have a character count of `4`,\n"
+"with a fourth character of `é`, not `e`:"
+msgstr "例如，如果你用四个字符的单词 `cafe` 初始化一个新的字符串，然后在字符串末尾添加一个 `COMBINING ACUTE ACCENT`（`U+0301`），最终这个字符串的字符数量仍然是 `4`，第四个字符是 `é` 而不是 `e`："
+
+#: LanguageGuide/StringsAndCharacters.md:949
+msgid ""
+"> Note: Extended grapheme clusters can be composed of multiple Unicode scalars.\n"
+"> This means that different characters ---\n"
+"> and different representations of the same character ---\n"
+"> can require different amounts of memory to store.\n"
+"> Because of this, characters in Swift don't each take up\n"
+"> the same amount of memory within a string's representation.\n"
+"> As a result, the number of characters in a string can't be calculated\n"
+"> without iterating through the string to determine\n"
+"> its extended grapheme cluster boundaries.\n"
+"> If you are working with particularly long string values,\n"
+"> be aware that the `count` property\n"
+"> must iterate over the Unicode scalars in the entire string\n"
+"> in order to determine the characters for that string.\n"
+">\n"
+"> The count of the characters returned by the `count` property\n"
+"> isn't always the same as the `length` property of\n"
+"> an `NSString` that contains the same characters.\n"
+"> The length of an `NSString` is based on\n"
+"> the number of 16-bit code units within the string's UTF-16 representation\n"
+"> and not the number of Unicode extended grapheme clusters within the string."
+msgstr ""
+"> 注意:\n"
+"> 可扩展的字形群可以由多个 Unicode 标量组成。这意味着不同的字符以及相同字符的不同表示方式可能需要不同数量的内存空间来存储。所以 Swift 中的字符在一个字符串中并不一定占用相同的内存空间数量。因此在没有获取字符串的可扩展的字符群的范围时候，就不能计算出字符串的字符数量。如果你正在处理一个长字符串，需要注意 `count` 属性必须遍历全部的 Unicode 标量，来确定字符串的字符数量。\n"
+">\n"
+"> 另外需要注意的是通过 `count` 属性返回的字符数量并不总是与包含相同字符的 `NSString` 的 `length` 属性相同。`NSString` 的 `length` 属性是利用 UTF-16 表示的十六位代码单元数字，而不是 Unicode 扩展字形簇。"
+
+#: LanguageGuide/StringsAndCharacters.md:970
+msgid "## Accessing and Modifying a String"
+msgstr "## 访问和修改字符串"
+
+#: LanguageGuide/StringsAndCharacters.md:972
+msgid ""
+"You access and modify a string through its methods and properties,\n"
+"or by using subscript syntax."
+msgstr "你可以通过字符串的属性和方法来访问和修改它，当然也可以用下标语法完成。"
+
+#: LanguageGuide/StringsAndCharacters.md:975
+msgid "### String Indices"
+msgstr "### 字符串索引"
+
+#: LanguageGuide/StringsAndCharacters.md:977
+msgid ""
+"Each `String` value has an associated *index type*,\n"
+"`String.Index`,\n"
+"which corresponds to the position of each `Character` in the string."
+msgstr "每一个 `String` 值都有一个关联的索引（**index**）类型，`String.Index`，它对应着字符串中的每一个 `Character` 的位置。"
+
+#: LanguageGuide/StringsAndCharacters.md:981
+msgid ""
+"As mentioned above,\n"
+"different characters can require different amounts of memory to store,\n"
+"so in order to determine which `Character` is at a particular position,\n"
+"you must iterate over each Unicode scalar from the start or end of that `String`.\n"
+"For this reason, Swift strings can't be indexed by integer values."
+msgstr "前面提到，不同的字符可能会占用不同数量的内存空间，所以要知道 `Character` 的确定位置，就必须从 `String` 开头遍历每一个 Unicode 标量直到结尾。因此，Swift 的字符串不能用整数（integer）做索引。"
+
+#: LanguageGuide/StringsAndCharacters.md:987
+msgid ""
+"Use the `startIndex` property to access\n"
+"the position of the first `Character` of a `String`.\n"
+"The `endIndex` property is the position after the last character in a `String`.\n"
+"As a result,\n"
+"the `endIndex` property isn't a valid argument to a string's subscript.\n"
+"If a `String` is empty, `startIndex` and `endIndex` are equal."
+msgstr "使用 `startIndex` 属性可以获取一个 `String` 的第一个 `Character` 的索引。使用 `endIndex` 属性可以获取最后一个 `Character` 的后一个位置的索引。因此，`endIndex` 属性不能作为一个字符串的有效下标。如果 `String` 是空串，`startIndex` 和 `endIndex` 是相等的。"
+
+#: LanguageGuide/StringsAndCharacters.md:994
+msgid ""
+"You access the indices before and after a given index\n"
+"using the `index(before:)` and `index(after:)` methods of `String`.\n"
+"To access an index farther away from the given index,\n"
+"you can use the `index(_:offsetBy:)` method\n"
+"instead of calling one of these methods multiple times."
+msgstr "通过调用 `String` 的 `index(before:)` 或 `index(after:)` 方法，可以立即得到前面或后面的一个索引。你还可以通过调用 `index(_:offsetBy:)` 方法来获取对应偏移量的索引，这种方式可以避免多次调用 `index(before:)` 或 `index(after:)` 方法。"
+
+#: LanguageGuide/StringsAndCharacters.md:1000
+msgid ""
+"You can use subscript syntax to access\n"
+"the `Character` at a particular `String` index."
+msgstr "你可以使用下标语法来访问 `String` 特定索引的 `Character`。"
+
+#: LanguageGuide/StringsAndCharacters.md:1045
+msgid ""
+"Attempting to access an index outside of a string's range\n"
+"or a `Character` at an index outside of a string's range\n"
+"will trigger a runtime error."
+msgstr "试图获取越界索引对应的 `Character`，将引发一个运行时错误。"
+
+#: LanguageGuide/StringsAndCharacters.md:1070
+msgid ""
+"Use the `indices` property to access all of the\n"
+"indices of individual characters in a string."
+msgstr "使用 `indices` 属性会创建一个包含全部索引的范围（`Range`），用来在一个字符串中访问单个字符。"
+
+#: LanguageGuide/StringsAndCharacters.md:1097
+msgid ""
+"> Note: You can use the `startIndex` and `endIndex` properties\n"
+"> and the `index(before:)`, `index(after:)`, and `index(_:offsetBy:)` methods\n"
+"> on any type that conforms to the `Collection` protocol.\n"
+"> This includes `String`, as shown here,\n"
+"> as well as collection types such as `Array`, `Dictionary`, and `Set`."
+msgstr ""
+"> 注意:\n"
+"> 你可以在任意一个确认的并遵循 `Collection` 协议的类型里面使用 `startIndex` 和 `endIndex` 属性或者 `index(before:)` 、`index(after:)` 和 `index(_:offsetBy:)` 方法，如上文所示是使用在 `String` 中，你也可以使用在 `Array`、`Dictionary` 和 `Set` 中。"
+
+#: LanguageGuide/StringsAndCharacters.md:1103
+msgid "### Inserting and Removing"
+msgstr "### 插入和删除"
+
+#: LanguageGuide/StringsAndCharacters.md:1105
+msgid ""
+"To insert a single character into a string at a specified index,\n"
+"use the `insert(_:at:)` method,\n"
+"and to insert the contents of another string at a specified index,\n"
+"use the `insert(contentsOf:at:)` method."
+msgstr "调用 `insert(_:at:)` 方法可以在一个字符串的指定索引插入一个字符，调用 `insert(contentsOf:at:)` 方法可以在一个字符串的指定索引插入一段字符串。"
+
+#: LanguageGuide/StringsAndCharacters.md:1134
+msgid ""
+"To remove a single character from a string at a specified index,\n"
+"use the `remove(at:)` method,\n"
+"and to remove a substring at a specified range,\n"
+"use the `removeSubrange(_:)` method:"
+msgstr "调用 `remove(at:)` 方法可以在一个字符串的指定索引删除一个字符，调用 `removeSubrange(_:)` 方法可以在一个字符串的指定索引删除一个子字符串。"
+
+#: LanguageGuide/StringsAndCharacters.md:1167
+msgid ""
+"> Note: You can use the `insert(_:at:)`, `insert(contentsOf:at:)`,\n"
+"> `remove(at:)`, and `removeSubrange(_:)` methods\n"
+"> on any type that conforms to the `RangeReplaceableCollection` protocol.\n"
+"> This includes `String`, as shown here,\n"
+"> as well as collection types such as `Array`, `Dictionary`, and `Set`."
+msgstr "> 注意: 你可以在任意遵循 `RangeReplaceableCollection` 协议的类型上使用 `insert(_:at:)`、`insert(contentsOf:at:)`、`remove(at:)` 和 `removeSubrange(_:)` 方法。这包括这里所示的 `String`，以及 `Array`、`Dictionary` 和 `Set` 等集合类型。"
+
+#: LanguageGuide/StringsAndCharacters.md:1173
+msgid "## Substrings"
+msgstr "## 子字符串"
+
+#: LanguageGuide/StringsAndCharacters.md:1175
+msgid ""
+"When you get a substring from a string ---\n"
+"for example, using a subscript or a method like `prefix(_:)` ---\n"
+"the result is an instance\n"
+"of [`Substring`](https://developer.apple.com/documentation/swift/substring),\n"
+"not another string.\n"
+"Substrings in Swift have most of the same methods as strings,\n"
+"which means you can work with substrings\n"
+"the same way you work with strings.\n"
+"However, unlike strings,\n"
+"you use substrings for only a short amount of time\n"
+"while performing actions on a string.\n"
+"When you're ready to store the result for a longer time,\n"
+"you convert the substring to an instance of `String`.\n"
+"For example:"
+msgstr ""
+"当你从字符串中获取一个子字符串 —— 例如，使用下标或者 `prefix(_:)` 之类的方法 —— 就可以得到一个 [`Substring`](https://developer.apple.com/documentation/swift/substring) 的实例，而非另外一个 `String`。\n"
+"Swift 里的 `Substring` 绝大部分函数都跟 `String` 一样，意味着你可以使用同样的方式去操作 `Substring` 和 `String`。然而，跟 `String` 不同的是，你只有在短时间内需要操作字符串时，才会使用 `Substring`。当你需要长时间保存结果时，就把 `Substring` 转化为 `String`, 示例如下："
+
+#: LanguageGuide/StringsAndCharacters.md:1215
+msgid ""
+"Like strings, each substring has a region of memory\n"
+"where the characters that make up the substring are stored.\n"
+"The difference between strings and substrings\n"
+"is that, as a performance optimization,\n"
+"a substring can reuse part of the memory\n"
+"that's used to store the original string,\n"
+"or part of the memory that's used to store another substring.\n"
+"(Strings have a similar optimization,\n"
+"but if two strings share memory, they're equal.)\n"
+"This performance optimization means\n"
+"you don't have to pay the performance cost of copying memory\n"
+"until you modify either the string or substring.\n"
+"As mentioned above,\n"
+"substrings aren't suitable for long-term storage ---\n"
+"because they reuse the storage of the original string,\n"
+"the entire original string must be kept in memory\n"
+"as long as any of its substrings are being used."
+msgstr "就像 `String`，每一个 `Substring` 都会在内存里保存字符集。而 `String` 和 `Substring` 的区别在于性能优化上，`Substring` 可以重用原 `String` 的内存空间，或者另一个 `Substring` 的内存空间（`String` 也有同样的优化，但如果两个 `String` 共享内存的话，它们就会相等）。这一优化意味着你在修改 `String` 和 `Substring` 之前都不需要消耗性能去复制内存。就像前面说的那样，`Substring` 不适合长期存储 —— 因为它重用了原 `String` 的内存空间，原 `String` 的内存空间必须保留直到它的 `Substring` 不再被使用为止。"
+
+#: LanguageGuide/StringsAndCharacters.md:1233
+msgid ""
+"In the example above,\n"
+"`greeting` is a string,\n"
+"which means it has a region of memory\n"
+"where the characters that make up the string are stored.\n"
+"Because\n"
+"`beginning` is a substring of `greeting`,\n"
+"it reuses the memory that `greeting` uses.\n"
+"In contrast,\n"
+"`newString` is a string ---\n"
+"when it's created from the substring,\n"
+"it has its own storage.\n"
+"The figure below shows these relationships:"
+msgstr "上面的例子，`greeting` 是一个 `String`，意味着它在内存里有一片空间保存字符集。而由于 `beginning` 是 `greeting` 的 `Substring`，它重用了 `greeting` 的内存空间。相反，`newString` 是一个 `String` —— 它是使用 `Substring` 创建的，拥有一片自己的内存空间。下面的图展示了他们之间的关系："
+
+#: LanguageGuide/StringsAndCharacters.md:1253
+msgid ""
+"> Note: Both `String` and `Substring` conform to the\n"
+"> [`StringProtocol`](https://developer.apple.com/documentation/swift/stringprotocol) protocol,\n"
+"> which means it's often convenient for string-manipulation functions\n"
+"> to accept a `StringProtocol` value.\n"
+"> You can call such functions with either a `String` or `Substring` value."
+msgstr ""
+"> 注意:\n"
+"> `String` 和 `Substring` 都遵循\n"
+"> [`StringProtocol`](https://developer.apple.com/documentation/swift/stringprotocol)协议, 这意味着操作字符串的函数使用 `StringProtocol` 会更加方便。你可以传入 `String` 或 `Substring` 去调用函数。"
+
+#: LanguageGuide/StringsAndCharacters.md:1259
+msgid "## Comparing Strings"
+msgstr "## 比较字符串"
+
+#: LanguageGuide/StringsAndCharacters.md:1261
+msgid ""
+"Swift provides three ways to compare textual values:\n"
+"string and character equality, prefix equality, and suffix equality."
+msgstr "Swift 提供了三种方式来比较文本值：字符串字符相等、前缀相等和后缀相等。"
+
+#: LanguageGuide/StringsAndCharacters.md:1264
+msgid "### String and Character Equality"
+msgstr "### 字符串和字符相等"
+
+#: LanguageGuide/StringsAndCharacters.md:1266
+msgid ""
+"String and character equality is checked with the “equal to” operator (`==`)\n"
+"and the “not equal to” operator (`!=`),\n"
+"as described in <doc:BasicOperators#Comparison-Operators>:"
+msgstr "字符串/字符可以用等于操作符（`==`）和不等于操作符（`!=`），详细描述在 <doc:BasicOperators#比较运算符>:"
+
+#: LanguageGuide/StringsAndCharacters.md:1292
+msgid ""
+"Two `String` values (or two `Character` values) are considered equal if\n"
+"their extended grapheme clusters are *canonically equivalent*.\n"
+"Extended grapheme clusters are canonically equivalent if they have\n"
+"the same linguistic meaning and appearance,\n"
+"even if they're composed from different Unicode scalars behind the scenes."
+msgstr "如果两个 `String` 值（或两个 `Character` 值）的扩展字形簇在*规范上等价*，那么它们就被认为是相等的。扩展字形簇在规范上等价是指它们具有相同的语言意义和外观，即便它们在底层是由不同的 Unicode 标量组成的。"
+
+#: LanguageGuide/StringsAndCharacters.md:1328
+msgid ""
+"For example, `LATIN SMALL LETTER E WITH ACUTE` (`U+00E9`)\n"
+"is canonically equivalent to `LATIN SMALL LETTER E` (`U+0065`)\n"
+"followed by `COMBINING ACUTE ACCENT` (`U+0301`).\n"
+"Both of these extended grapheme clusters are valid ways to represent the character `é`,\n"
+"and so they're considered to be canonically equivalent:"
+msgstr "例如，`LATIN SMALL LETTER E WITH ACUTE`(`U+00E9`)就是标准相等于 `LATIN SMALL LETTER E`(`U+0065`)后面加上 `COMBINING ACUTE ACCENT`(`U+0301`)。这两个字符群集都是表示字符 `é` 的有效方式，所以它们被认为是标准相等的："
+
+#: LanguageGuide/StringsAndCharacters.md:1364
+msgid ""
+"Conversely, `LATIN CAPITAL LETTER A` (`U+0041`, or `\"A\"`),\n"
+"as used in English, is *not* equivalent to\n"
+"`CYRILLIC CAPITAL LETTER A` (`U+0410`, or `\"А\"`),\n"
+"as used in Russian.\n"
+"The characters are visually similar,\n"
+"but don't have the same linguistic meaning:"
+msgstr "相反，英语中使用的 `LATIN CAPITAL LETTER A`（`U+0041`，或者 `\"A\"`）*不*等价于俄语中使用的 `CYRILLIC CAPITAL LETTER A`（`U+0410`，或者 `\"А\"`）。这两个字符在视觉上相似，但语言意义却不同："
+
+#: LanguageGuide/StringsAndCharacters.md:1399
+msgid "> Note: String and character comparisons in Swift aren't locale-sensitive."
+msgstr "> 注意: 在 Swift 中，字符串和字符并不区分地域（not locale-sensitive）。"
+
+#: LanguageGuide/StringsAndCharacters.md:1407
+msgid "### Prefix and Suffix Equality"
+msgstr "### 前缀和后缀相等"
+
+#: LanguageGuide/StringsAndCharacters.md:1409
+msgid ""
+"To check whether a string has a particular string prefix or suffix,\n"
+"call the string's `hasPrefix(_:)` and `hasSuffix(_:)` methods,\n"
+"both of which take a single argument of type `String` and return a Boolean value."
+msgstr "通过调用字符串的 `hasPrefix(_:)` 或 `hasSuffix(_:)` 方法来检查字符串是否拥有特定前缀或后缀，两个方法均接收一个 `String` 类型的实参，并返回一个布尔值。"
+
+#: LanguageGuide/StringsAndCharacters.md:1453
+msgid ""
+"The examples below consider an array of strings representing\n"
+"the scene locations from the first two acts of Shakespeare's *Romeo and Juliet*:"
+msgstr "下面的例子以一个字符串数组表示莎士比亚话剧《罗密欧与朱丽叶》中前两场的场景位置："
+
+#: LanguageGuide/StringsAndCharacters.md:1492
+msgid ""
+"You can use the `hasPrefix(_:)` method with the `romeoAndJuliet` array\n"
+"to count the number of scenes in Act 1 of the play:"
+msgstr "你可以对 `romeoAndJuliet` 数组使用 `hasPrefix(_:)` 方法来计算话剧中第一幕的场景数："
+
+#: LanguageGuide/StringsAndCharacters.md:1521
+msgid ""
+"Similarly, use the `hasSuffix(_:)` method to count the number of scenes\n"
+"that take place in or around Capulet's mansion and Friar Lawrence's cell:"
+msgstr "相似地，你可以用 `hasSuffix(_:)` 方法来计算发生在不同地方的场景数："
+
+#: LanguageGuide/StringsAndCharacters.md:1556
+msgid ""
+"> Note: The `hasPrefix(_:)` and `hasSuffix(_:)` methods\n"
+"> perform a character-by-character canonical equivalence comparison between\n"
+"> the extended grapheme clusters in each string,\n"
+"> as described in <doc:StringsAndCharacters#String-and-Character-Equality>."
+msgstr "> 注意: `hasPrefix(_:)` 和 `hasSuffix(_:)` 方法会在每个字符串的扩展字形簇之间逐字符进行规范等价比较，详见 <doc:StringsAndCharacters#String-and-Character-Equality>。"
+
+#: LanguageGuide/StringsAndCharacters.md:1561
+msgid "## Unicode Representations of Strings"
+msgstr "## 字符串的 Unicode 表示形式"
+
+#: LanguageGuide/StringsAndCharacters.md:1563
+msgid ""
+"When a Unicode string is written to a text file or some other storage,\n"
+"the Unicode scalars in that string are encoded in one of\n"
+"several Unicode-defined *encoding forms*.\n"
+"Each form encodes the string in small chunks known as *code units*.\n"
+"These include the UTF-8 encoding form (which encodes a string as 8-bit code units),\n"
+"the UTF-16 encoding form (which encodes a string as 16-bit code units),\n"
+"and the UTF-32 encoding form (which encodes a string as 32-bit code units)."
+msgstr "当一个 Unicode 字符串被写进文本文件或者其他储存时，字符串中的 Unicode 标量会用 Unicode 定义的几种*编码格式*（encoding forms）编码。每一个字符串中的小块编码都被称为*代码单元*（code units）。这些包括 UTF-8 编码格式（编码字符串为 8 位的代码单元），UTF-16 编码格式（编码字符串为 16 位的代码单元），以及 UTF-32 编码格式（编码字符串为 32 位的代码单元）。"
+
+#: LanguageGuide/StringsAndCharacters.md:1571
+msgid ""
+"Swift provides several different ways to access Unicode representations of strings.\n"
+"You can iterate over the string with a `for`-`in` statement,\n"
+"to access its individual `Character` values as Unicode extended grapheme clusters.\n"
+"This process is described in <doc:StringsAndCharacters#Working-with-Characters>."
+msgstr "Swift 提供了几种不同的方式来访问字符串的 Unicode 表示形式。你可以利用 `for`-`in` 语句遍历字符串，以 Unicode 扩展字形簇的形式访问每一个 `Character` 值。该过程在 <doc:StringsAndCharacters#Working-with-Characters> 中进行了描述。"
+
+#: LanguageGuide/StringsAndCharacters.md:1576
+msgid ""
+"Alternatively, access a `String` value\n"
+"in one of three other Unicode-compliant representations:"
+msgstr "另外，也能够以其他三种 Unicode 兼容的表示形式之一来访问 `String` 值："
+
+#: LanguageGuide/StringsAndCharacters.md:1579
+msgid ""
+"- A collection of UTF-8 code units (accessed with the string's `utf8` property)\n"
+"- A collection of UTF-16 code units (accessed with the string's `utf16` property)\n"
+"- A collection of 21-bit Unicode scalar values,\n"
+"  equivalent to the string's UTF-32 encoding form\n"
+"  (accessed with the string's `unicodeScalars` property)"
+msgstr ""
+"- UTF-8 代码单元集合（利用字符串的 `utf8` 属性进行访问）\n"
+"- UTF-16 代码单元集合（利用字符串的 `utf16` 属性进行访问）\n"
+"- 21 位的 Unicode 标量值集合，也就是字符串的 UTF-32 编码格式（利用字符串的 `unicodeScalars` 属性进行访问）"
+
+#: LanguageGuide/StringsAndCharacters.md:1585
+msgid ""
+"Each example below shows a different representation of the following string,\n"
+"which is made up of the characters `D`, `o`, `g`,\n"
+"`‼` (`DOUBLE EXCLAMATION MARK`, or Unicode scalar `U+203C`),\n"
+"and the 🐶 character (`DOG FACE`, or Unicode scalar `U+1F436`):"
+msgstr "下面由 `D`,`o`,`g`,`‼`(`DOUBLE EXCLAMATION MARK`, Unicode 标量 `U+203C`)和 🐶(`DOG FACE`，Unicode 标量为 `U+1F436`)组成的字符串中的每一个字符代表着一种不同的表示："
+
+#: LanguageGuide/StringsAndCharacters.md:1602
+msgid "### UTF-8 Representation"
+msgstr "### UTF-8 表示"
+
+#: LanguageGuide/StringsAndCharacters.md:1604
+msgid ""
+"You can access a UTF-8 representation of a `String`\n"
+"by iterating over its `utf8` property.\n"
+"This property is of type `String.UTF8View`,\n"
+"which is a collection of unsigned 8-bit (`UInt8`) values,\n"
+"one for each byte in the string's UTF-8 representation:"
+msgstr "你可以通过遍历 `String` 的 `utf8` 属性来访问它的 `UTF-8` 表示。其为 `String.UTF8View` 类型的属性，`UTF8View` 是无符号 8 位（`UInt8`）值的集合，每一个 `UInt8` 值都是一个字符的 UTF-8 表示："
+
+#: LanguageGuide/StringsAndCharacters.md:1637
+msgid ""
+"In the example above, the first three decimal `codeUnit` values\n"
+"(`68`, `111`, `103`)\n"
+"represent the characters `D`, `o`, and `g`,\n"
+"whose UTF-8 representation is the same as their ASCII representation.\n"
+"The next three decimal `codeUnit` values\n"
+"(`226`, `128`, `188`)\n"
+"are a three-byte UTF-8 representation of the `DOUBLE EXCLAMATION MARK` character.\n"
+"The last four `codeUnit` values (`240`, `159`, `144`, `182`)\n"
+"are a four-byte UTF-8 representation of the `DOG FACE` character."
+msgstr "上面的例子中，前三个 10 进制 `codeUnit` 值（`68`、`111`、`103`）代表了字符 `D`、`o` 和 `g`，它们的 UTF-8 表示与 ASCII 表示相同。接下来的三个 10 进制 `codeUnit` 值（`226`、`128`、`188`）是 `DOUBLE EXCLAMATION MARK` 的3字节 UTF-8 表示。最后的四个 `codeUnit` 值（`240`、`159`、`144`、`182`）是 `DOG FACE` 的4字节 UTF-8 表示。"
+
+#: LanguageGuide/StringsAndCharacters.md:1656
+msgid "### UTF-16 Representation"
+msgstr "### UTF-16 表示"
+
+#: LanguageGuide/StringsAndCharacters.md:1658
+msgid ""
+"You can access a UTF-16 representation of a `String`\n"
+"by iterating over its `utf16` property.\n"
+"This property is of type `String.UTF16View`,\n"
+"which is a collection of unsigned 16-bit (`UInt16`) values,\n"
+"one for each 16-bit code unit in the string's UTF-16 representation:"
+msgstr "你可以通过遍历 `String` 的 `utf16` 属性来访问它的 `UTF-16` 表示。其为 `String.UTF16View` 类型的属性，`UTF16View` 是无符号16位（`UInt16`）值的集合，每一个 `UInt16` 都是一个字符的 UTF-16 表示："
+
+#: LanguageGuide/StringsAndCharacters.md:1691
+msgid ""
+"Again, the first three `codeUnit` values\n"
+"(`68`, `111`, `103`)\n"
+"represent the characters `D`, `o`, and `g`,\n"
+"whose UTF-16 code units have the same values as in the string's UTF-8 representation\n"
+"(because these Unicode scalars represent ASCII characters)."
+msgstr "同样，前三个 `codeUnit` 值（`68`、`111`、`103`）代表了字符 `D`、`o` 和 `g`，它们的 UTF-16 代码单元和 UTF-8 完全相同（因为这些 Unicode 标量表示 ASCII 字符）。"
+
+#: LanguageGuide/StringsAndCharacters.md:1697
+msgid ""
+"The fourth `codeUnit` value (`8252`) is a decimal equivalent of\n"
+"the hexadecimal value `203C`,\n"
+"which represents the Unicode scalar `U+203C`\n"
+"for the `DOUBLE EXCLAMATION MARK` character.\n"
+"This character can be represented as a single code unit in UTF-16."
+msgstr "第四个 `codeUnit` 值（`8252`）是一个等于十六进制 `203C` 的的十进制值。这个代表了 `DOUBLE EXCLAMATION MARK` 字符的 Unicode 标量值 `U+203C`。这个字符在 UTF-16 中可以用一个代码单元表示。"
+
+#: LanguageGuide/StringsAndCharacters.md:1703
+msgid ""
+"The fifth and sixth `codeUnit` values (`55357` and `56374`)\n"
+"are a UTF-16 surrogate pair representation of the `DOG FACE` character.\n"
+"These values are a high-surrogate value of `U+D83D` (decimal value `55357`)\n"
+"and a low-surrogate value of `U+DC36` (decimal value `56374`)."
+msgstr "第五和第六个 `codeUnit` 值（`55357` 和 `56374`）是 `DOG FACE` 字符的 UTF-16 表示。第一个值为 `U+D83D`(十进制值为 `55357`)，第二个值为 `U+DC36`(十进制值为 `56374`)。"
+
+#: LanguageGuide/StringsAndCharacters.md:1708
+msgid "### Unicode Scalar Representation"
+msgstr "### Unicode 标量表示"
+
+#: LanguageGuide/StringsAndCharacters.md:1710
+msgid ""
+"You can access a Unicode scalar representation of a `String` value\n"
+"by iterating over its `unicodeScalars` property.\n"
+"This property is of type `UnicodeScalarView`,\n"
+"which is a collection of values of type `UnicodeScalar`."
+msgstr "你可以通过遍历 `String` 值的 `unicodeScalars` 属性来访问它的 Unicode 标量表示。其为 `UnicodeScalarView` 类型的属性，`UnicodeScalarView` 是 `UnicodeScalar` 类型的值的集合。"
+
+#: LanguageGuide/StringsAndCharacters.md:1715
+msgid ""
+"Each `UnicodeScalar` has a `value` property that returns\n"
+"the scalar's 21-bit value, represented within a `UInt32` value:"
+msgstr "每一个 `UnicodeScalar` 拥有一个 `value` 属性，可以返回对应的 21 位数值，用 `UInt32` 来表示："
+
+#: LanguageGuide/StringsAndCharacters.md:1745
+msgid ""
+"The `value` properties for the first three `UnicodeScalar` values\n"
+"(`68`, `111`, `103`)\n"
+"once again represent the characters `D`, `o`, and `g`."
+msgstr "前三个 `UnicodeScalar` 值（`68`、`111`、`103`）的 `value` 属性仍然代表字符 `D`、`o` 和 `g`。"
+
+#: LanguageGuide/StringsAndCharacters.md:1749
+msgid ""
+"The fourth `codeUnit` value (`8252`) is again a decimal equivalent of\n"
+"the hexadecimal value `203C`,\n"
+"which represents the Unicode scalar `U+203C`\n"
+"for the `DOUBLE EXCLAMATION MARK` character."
+msgstr "第四个 `codeUnit` 值（`8252`）仍然是一个等于十六进制 `203C` 的十进制值。这个代表了 `DOUBLE EXCLAMATION MARK` 字符的 Unicode 标量 `U+203C`。"
+
+#: LanguageGuide/StringsAndCharacters.md:1754
+msgid ""
+"The `value` property of the fifth and final `UnicodeScalar`, `128054`,\n"
+"is a decimal equivalent of the hexadecimal value `1F436`,\n"
+"which represents the Unicode scalar `U+1F436` for the `DOG FACE` character."
+msgstr "第五个 `UnicodeScalar` 值的 `value` 属性，`128054`，是一个十六进制 `1F436` 的十进制表示。其等同于 `DOG FACE` 的 Unicode 标量 `U+1F436`。"
+
+#: LanguageGuide/StringsAndCharacters.md:1758
+msgid ""
+"As an alternative to querying their `value` properties,\n"
+"each `UnicodeScalar` value can also be used to construct a new `String` value,\n"
+"such as with string interpolation:"
+msgstr "作为查询它们的 `value` 属性的一种替代方法，每个 `UnicodeScalar` 值也可以用来构建一个新的 `String` 值，比如在字符串插值中使用："

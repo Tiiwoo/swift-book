@@ -1,0 +1,1083 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ReferenceManual/Types.md:1
+msgid "# Types"
+msgstr "# 类型"
+
+#: ReferenceManual/Types.md:3
+msgid "Use built-in named and compound types."
+msgstr "使用内置的命名类型和复合类型。"
+
+#: ReferenceManual/Types.md:5
+msgid ""
+"In Swift, there are two kinds of types: named types and compound types.\n"
+"A *named type* is a type that can be given a particular name when it's defined.\n"
+"Named types include classes, structures, enumerations, and protocols.\n"
+"For example,\n"
+"instances of a user-defined class named `MyClass` have the type `MyClass`.\n"
+"In addition to user-defined named types,\n"
+"the Swift standard library defines many commonly used named types,\n"
+"including those that represent arrays, dictionaries, and optional values."
+msgstr ""
+"在 Swift 中，有两种类型:命名类型和复合类型。\n"
+"*命名类型*是在定义时可以赋予特定名称的类型。\n"
+"命名类型包括类、结构体、枚举和协议。\n"
+"例如，用户定义的名为 `MyClass` 的类的实例的类型为 `MyClass`。\n"
+"除了用户自定义的命名类型，Swift 标准库还定义了许多常用的命名类型，包括表示数组、字典和可选值的类型。"
+
+#: ReferenceManual/Types.md:14
+msgid ""
+"Data types that are normally considered basic or primitive in other languages ---\n"
+"such as types that represent numbers, characters, and strings ---\n"
+"are actually named types,\n"
+"defined and implemented in the Swift standard library using structures.\n"
+"Because they're named types,\n"
+"you can extend their behavior to suit the needs of your program,\n"
+"using an extension declaration,\n"
+"discussed in <doc:Extensions> and <doc:Declarations#Extension-Declaration>."
+msgstr ""
+"在很多编程语言中通常被认为是基本或原始的数据类型——例如表示数字、字符和字符串的类型——实际上是使用结构体在 Swift 标准库中定义和实现的命名类型。\n"
+"因为这些基本数据类型是命名类型，所以你可以使用扩展声明(在<doc:Extensions>和<doc:Declarations#扩展声明>中讨论)来扩展它们的行为，以满足你程序的需求。"
+
+#: ReferenceManual/Types.md:23
+msgid ""
+"A *compound type* is a type without a name, defined in the Swift language itself.\n"
+"There are two compound types: function types and tuple types.\n"
+"A compound type may contain named types and other compound types.\n"
+"For example, the tuple type `(Int, (Int, Int))` contains two elements:\n"
+"The first is the named type `Int`,\n"
+"and the second is another compound type `(Int, Int)`."
+msgstr ""
+"复合类型指的是在 Swift 语言本身中定义的没有名称的类型。有两种复合类型:函数类型和元组类型。\n"
+"复合类型可能包含命名类型和其他复合类型。\n"
+"例如，元组类型 `(Int, (Int, Int))` 包含两个元素:第一个是命名类型 `Int`，第二个是另一个复合类型 `(Int, Int)`。"
+
+#: ReferenceManual/Types.md:30
+msgid ""
+"You can put parentheses around a named type or a compound type.\n"
+"However, adding parentheses around a type doesn't have any effect.\n"
+"For example, `(Int)` is equivalent to `Int`."
+msgstr ""
+"你可以在命名类型或复合类型周围加上括号。\n"
+"但是，在类型周围添加括号不会产生任何影响。\n"
+"例如，`(Int)` 等同于 `Int`。"
+
+#: ReferenceManual/Types.md:34
+msgid ""
+"This chapter discusses the types defined in the Swift language itself\n"
+"and describes the type inference behavior of Swift."
+msgstr "本章讨论了 Swift 语言本身定义的类型，并描述了 Swift 的类型推断行为。"
+
+#: ReferenceManual/Types.md:54
+msgid "## Type Annotation"
+msgstr "## 类型注解"
+
+#: ReferenceManual/Types.md:56
+msgid ""
+"A *type annotation* explicitly specifies the type of a variable or expression.\n"
+"Type annotations begin with a colon (`:`) and end with a type,\n"
+"as the following examples show:"
+msgstr ""
+"*类型注解*显式指定变量或表达式的类型。\n"
+"类型注解以冒号 (`:`) 开头，以类型结尾，如下例所示:"
+
+#: ReferenceManual/Types.md:74
+msgid ""
+"In the first example,\n"
+"the expression `someTuple` is specified to have the tuple type `(Double, Double)`.\n"
+"In the second example,\n"
+"the parameter `a` to the function `someFunction` is specified to have the type `Int`."
+msgstr ""
+"在第一个示例中，表达式 `someTuple` 被指定为元组类型 `(Double, Double)`。\n"
+"在第二个示例中，函数 `someFunction` 的参数 `a` 被指定为类型 `Int`。"
+
+#: ReferenceManual/Types.md:79
+msgid "Type annotations can contain an optional list of type attributes before the type."
+msgstr "类型注解可以在类型之前包含一个可选的类型属性列表。"
+
+#: ReferenceManual/Types.md:85
+msgid "## Type Identifier"
+msgstr "## 类型标识符"
+
+#: ReferenceManual/Types.md:87
+msgid ""
+"A *type identifier* refers to either a named type\n"
+"or a type alias of a named or compound type."
+msgstr "*类型标识符*指的是命名类型，或命名类型、复合类型的类型别名。"
+
+#: ReferenceManual/Types.md:90
+msgid ""
+"Most of the time, a type identifier directly refers to a named type\n"
+"with the same name as the identifier.\n"
+"For example, `Int` is a type identifier that directly refers to the named type `Int`,\n"
+"and the type identifier `Dictionary<String, Int>` directly refers\n"
+"to the named type `Dictionary<String, Int>`."
+msgstr ""
+"大多数情况下，类型标识符直接指的是与标识符同名的命名类型。\n"
+"例如，`Int` 是一个类型标识符，直接指的是命名类型 `Int`，类型标识符 `Dictionary<String, Int>` 直接指的是命名类型 `Dictionary<String, Int>`。"
+
+#: ReferenceManual/Types.md:96
+msgid ""
+"There are two cases in which a type identifier doesn't refer to a type with the same name.\n"
+"In the first case, a type identifier refers to a type alias of a named or compound type.\n"
+"For instance, in the example below,\n"
+"the use of `Point` in the type annotation refers to the tuple type `(Int, Int)`."
+msgstr ""
+"有两种情况，类型标识符不是指与其同名的类型。\n"
+"第一种情况，类型标识符指的是命名类型或复合类型的类型别名。\n"
+"例如，在下面的示例中，类型注解中使用的 `Point` 指的是元组类型 `(Int, Int)`。"
+
+#: ReferenceManual/Types.md:115
+msgid ""
+"In the second case, a type identifier uses dot (`.`) syntax to refer to named types\n"
+"declared in other modules or nested within other types.\n"
+"For example, the type identifier in the following code references the named type `MyType`\n"
+"that's declared in the `ExampleModule` module."
+msgstr "第二种情况，类型标识符使用点（`.`）语法来引用声明在其他模块中或嵌套在其他类型中的命名类型。例如，以下代码中的类型标识符引用了在 `ExampleModule` 模块中声明的命名类型 `MyType`。"
+
+#: ReferenceManual/Types.md:140
+msgid "## Tuple Type"
+msgstr "## 元组类型"
+
+#: ReferenceManual/Types.md:142
+msgid "A *tuple type* is a comma-separated list of types, enclosed in parentheses."
+msgstr "*元组类型*是由圆括号括起来的、以逗号分隔的类型列表。"
+
+#: ReferenceManual/Types.md:144
+msgid ""
+"You can use a tuple type as the return type of a function\n"
+"to enable the function to return a single tuple containing multiple values.\n"
+"You can also name the elements of a tuple type and use those names to refer to\n"
+"the values of the individual elements. An element name consists of an identifier\n"
+"followed immediately by a colon (:). For an example that demonstrates both of\n"
+"these features, see <doc:Functions#Functions-with-Multiple-Return-Values>."
+msgstr "你可以将元组类型用作函数的返回类型，使函数能够返回一个包含多个值的元组。你还可以为元组类型的元素命名，并使用这些名称来引用各个元素的值。元素名称由一个标识符紧跟一个冒号（:）组成。有关演示这两个特性的示例，请参阅 <doc:Functions#Functions-with-Multiple-Return-Values>。"
+
+#: ReferenceManual/Types.md:151
+msgid ""
+"When an element of a tuple type has a name,\n"
+"that name is part of the type."
+msgstr "当元组类型的某个元素有名称时，该名称是类型的一部分。"
+
+#: ReferenceManual/Types.md:175
+msgid ""
+"All tuple types contain two or more types,\n"
+"except for `Void` which is a type alias for the empty tuple type, `()`."
+msgstr "除了 `Void` 是空元组类型 `()` 的类型别名外，所有元组类型都包含两个或更多类型。"
+
+#: ReferenceManual/Types.md:185
+msgid "## Function Type"
+msgstr "## 函数类型"
+
+#: ReferenceManual/Types.md:187
+msgid ""
+"A *function type* represents the type of a function, method, or closure\n"
+"and consists of a parameter and return type separated by an arrow (`->`):"
+msgstr "*函数类型*表示函数、方法或闭包的类型，由参数类型和返回类型组成，二者用箭头（`->`）分隔："
+
+#: ReferenceManual/Types.md:194
+msgid ""
+"The *parameter type* is comma-separated list of types.\n"
+"Because the *return type* can be a tuple type,\n"
+"function types support functions and methods\n"
+"that return multiple values."
+msgstr "参数类型是一个用逗号分隔的类型列表。由于返回类型可以是元组类型，函数类型支持返回多个值的函数和方法。"
+
+#: ReferenceManual/Types.md:199
+msgid ""
+"A parameter of the function type `() -> T`\n"
+"(where `T` is any type)\n"
+"can apply the `autoclosure` attribute\n"
+"to implicitly create a closure at its call sites.\n"
+"This provides a syntactically convenient way\n"
+"to defer the evaluation of an expression\n"
+"without needing to write an explicit closure\n"
+"when you call the function.\n"
+"For an example of an autoclosure function type parameter,\n"
+"see <doc:Closures#Autoclosures>."
+msgstr "函数类型 `() -> T`（其中 `T` 是任意类型）的形参可以应用 `autoclosure` 特性，在调用处隐式创建闭包。这提供了一种语法上方便的方式，在调用函数时延迟表达式的求值，而无需编写显式闭包。有关自动闭包函数类型形参的示例，请参阅 <doc:Closures#Autoclosures>。"
+
+#: ReferenceManual/Types.md:210
+msgid ""
+"A function type can have variadic parameters in its *parameter type*.\n"
+"Syntactically,\n"
+"a variadic parameter consists of a base type name followed immediately by three dots (`...`),\n"
+"as in `Int...`. A variadic parameter is treated as an array that contains elements\n"
+"of the base type name. For instance, the variadic parameter `Int...` is treated\n"
+"as `[Int]`. For an example that uses a variadic parameter,\n"
+"see <doc:Functions#Variadic-Parameters>."
+msgstr "函数类型可以在其*参数类型*中包含可变参数。在语法上，可变参数由一个基础类型名紧跟三个点（`...`）组成，如 `Int...`。可变参数被视为包含该基础类型元素的数组。例如，可变参数 `Int...` 被视为 `[Int]`。有关使用可变参数的示例，请参阅 <doc:Functions#Variadic-Parameters>。"
+
+#: ReferenceManual/Types.md:218
+msgid ""
+"To specify an in-out parameter, prefix the parameter type with the `inout` keyword.\n"
+"You can't mark a variadic parameter or a return type with the `inout` keyword.\n"
+"In-out parameters are discussed in <doc:Functions#In-Out-Parameters>."
+msgstr "要指定一个输入输出参数，需要在参数类型前加上 `inout` 关键字。你不能在可变参数或返回类型上使用 `inout` 关键字。输入输出参数在 <doc:Functions#输入输出参数> 中有讨论。"
+
+#: ReferenceManual/Types.md:222
+msgid ""
+"If a function type has only one parameter\n"
+"and that parameter's type is a tuple type,\n"
+"then the tuple type must be parenthesized when writing the function's type.\n"
+"For example,\n"
+"`((Int, Int)) -> Void`\n"
+"is the type of a function that takes a single parameter\n"
+"of the tuple type `(Int, Int)`\n"
+"and doesn't return any value.\n"
+"In contrast, without parentheses,\n"
+"`(Int, Int) -> Void` is the type\n"
+"of a function that takes two `Int` parameters\n"
+"and doesn't return any value.\n"
+"Likewise, because `Void` is a type alias for `()`,\n"
+"the function type `(Void) -> Void`\n"
+"is the same as `(()) -> ()` ---\n"
+"a function that takes a single argument that's an empty tuple.\n"
+"These types aren't the same as `() -> ()` ---\n"
+"a function that takes no arguments."
+msgstr "如果函数类型只有一个参数，且参数类型为元组，则在写该函数类型时必须给元组加括号。例如，`((Int, Int)) -> Void` 是一个接受单个参数的函数类型，该参数的类型为 `(Int, Int)`，并且不返回任何值。相反，如果不加括号，`(Int, Int) -> Void` 是一个接受两个 `Int` 参数并且不返回任何值的函数类型。同样，因为 `Void` 是 `()` 的类型别名，所以函数类型 `(Void) -> Void` 与 `(()) -> ()` 相同 --- 一个接受单个参数为空元组的函数。这些类型与 `() -> ()` 不同 --- 一个不接受任何参数的函数。"
+
+#: ReferenceManual/Types.md:241
+msgid ""
+"Argument names in functions and methods\n"
+"aren't part of the corresponding function type.\n"
+"For example:"
+msgstr "函数和方法中的参数名不是相应函数类型的一部分。例如:"
+
+#: ReferenceManual/Types.md:303
+msgid ""
+"Because argument labels aren't part of a function's type,\n"
+"you omit them when writing a function type."
+msgstr "因为参数标签不是函数类型的一部分，所以在写函数类型时要省略它们。"
+
+#: ReferenceManual/Types.md:342
+msgid ""
+"If a function type includes more than a single arrow (`->`),\n"
+"the function types are grouped from right to left.\n"
+"For example,\n"
+"the function type `(Int) -> (Int) -> Int` is understood as `(Int) -> ((Int) -> Int)` ---\n"
+"that is, a function that takes an `Int` and returns\n"
+"another function that takes and returns an `Int`."
+msgstr "如果一个函数类型包含多个箭头(`->`)时，表示该函数类型实际上是一个高阶函数，它接受一些参数并返回另一个函数。在这种情况下，函数类型是从右向左进行分组的。例如，函数类型`(Int) -> (Int) -> Int`被理解为`(Int) -> ((Int) -> Int)` --- 即一个接受`Int`参数并返回另一个接受`Int`参数并返回`Int`结果的函数。"
+
+#: ReferenceManual/Types.md:349
+msgid ""
+"Function types for functions\n"
+"that can throw or rethrow an error must include the `throws` keyword.\n"
+"You can include a type after `throws` in parentheses\n"
+"to specify the type of error that the function throws.\n"
+"The throw error type must conform to the `Error` protocol.\n"
+"Writing `throws` without specifying a type\n"
+"is the same as writing `throws(any Error)`.\n"
+"Omitting `throws` is the same as writing `throws(Never)`.\n"
+"The error type that a function throws\n"
+"can be any type that conforms to `Error`,\n"
+"including generic types, boxed protocol types, and opaque types."
+msgstr "可能抛出或重新抛出错误的函数类型必须包含`throws`关键字。你可以在`throws`后面加上括号中的类型来指定函数抛出的错误类型。抛出的错误类型必须符合`Error`协议。写`throws`而不指定类型等同于写`throws(any Error)`。省略`throws`等同于写`throws(Never)`。函数抛出的错误类型可以是任何符合`Error`协议的类型，包括泛型类型、封装协议类型和不透明类型。"
+
+#: ReferenceManual/Types.md:361
+msgid ""
+"The type of error that a function throws is part of that function's type,\n"
+"and a subtype relationship between error types\n"
+"means the corresponding function types are also subtypes.\n"
+"For example, if you declare a custom `MyError` type,\n"
+"the relationship between some function types is as follows,\n"
+"from supertype to subtype:"
+msgstr "函数抛出的错误类型是该函数类型的一部分，错误类型之间的子类型关系意味着相应的函数类型也是子类型关系。例如，如果你声明了一个自定义的`MyError`类型，一些函数类型之间的关系如下，从超类型到子类型:"
+
+#: ReferenceManual/Types.md:368
+msgid ""
+"1. Functions that throw any error, marked `throws(any Error)`\n"
+"1. Functions that throw a specific error, marked `throws(MyError)`\n"
+"1. Functions that don't throw, marked `throws(Never)`"
+msgstr ""
+"1. 抛出任何错误的函数，标记为`throws(any Error)` \n"
+"2. 抛出特定错误的函数，标记为`throws(MyError)`\n"
+"3. 不抛出错误的函数，标记为`throws(Never)`"
+
+#: ReferenceManual/Types.md:372
+msgid "As a result of these subtype relationships:"
+msgstr "由于这些子类型关系:"
+
+#: ReferenceManual/Types.md:374
+msgid ""
+"- You can use a nonthrowing function\n"
+"  in the same places as a throwing function.\n"
+"- You can use a function that throws a concrete error type\n"
+"  in the same places as a throwing function.\n"
+"- You can use a function that throws a more specific error type\n"
+"  in the same places as a function that throws a more general error type."
+msgstr ""
+"- 你可以在需要抛出函数的地方使用不抛出函数。\n"
+"- 你可以在需要抛出函数的地方使用抛出具体错误类型的函数。\n"
+"- 你可以在需要抛出更一般错误类型的函数的地方使用抛出更特定错误类型的函数。"
+
+#: ReferenceManual/Types.md:381
+msgid ""
+"If you use an associated type or a generic type parameter\n"
+"as the thrown error type in a function type,\n"
+"then that associated type or generic type parameter\n"
+"is implicitly required to conform to the `Error` protocol."
+msgstr "如果使用关联类型或泛型类型参数指定抛出的错误类型，那么该关联类型或泛型类型参数隐式地需要符合`Error`协议。"
+
+#: ReferenceManual/Types.md:386
+msgid ""
+"Throwing and rethrowing functions are described in\n"
+"<doc:Declarations#Throwing-Functions-and-Methods>\n"
+"and <doc:Declarations#Rethrowing-Functions-and-Methods>."
+msgstr "抛出函数和重抛函数在 <doc:Declarations#Throwing-Functions-and-Methods> 和 <doc:Declarations#Rethrowing-Functions-and-Methods> 中有介绍。"
+
+#: ReferenceManual/Types.md:390
+msgid ""
+"Function types for asynchronous functions\n"
+"must be marked with the `async` keyword.\n"
+"The `async` keyword is part of a function's type,\n"
+"and synchronous functions are subtypes of asynchronous functions.\n"
+"As a result, you can use a synchronous function\n"
+"in the same places as an asynchronous one.\n"
+"For information about asynchronous functions,\n"
+"see <doc:Declarations#Asynchronous-Functions-and-Methods>."
+msgstr "异步函数的函数类型必须用 `async` 关键字标记。`async` 关键字是函数类型的一部分，同步函数是异步函数的子类型。因此，你可以在任何可以使用异步函数的地方使用同步函数。有关异步函数的信息，请参阅 <doc:Declarations#Asynchronous-Functions-and-Methods>。"
+
+#: ReferenceManual/Types.md:420
+msgid "### Restrictions for Nonescaping Closures"
+msgstr "### 非逃逸闭包的限制"
+
+#: ReferenceManual/Types.md:422
+msgid ""
+"A parameter that's a nonescaping function\n"
+"can't be stored in a property, variable, or constant of type `Any`,\n"
+"because that might allow the value to escape."
+msgstr "作为非逃逸函数的形参不能存储在 `Any` 类型的属性、变量或常量中，因为这可能会让值发生逃逸。"
+
+#: ReferenceManual/Types.md:437
+msgid ""
+"A parameter that's a nonescaping function\n"
+"can't be passed as an argument to another nonescaping function parameter.\n"
+"This restriction helps Swift perform\n"
+"more of its checks for conflicting access to memory\n"
+"at compile time instead of at runtime.\n"
+"For example:"
+msgstr "一个非逃逸函数不能作为另一个非逃逸函数的参数传入。这个限制有助于 Swift 在编译时而不是运行时执行更多对内存访问冲突的检查。例如:"
+
+#: ReferenceManual/Types.md:488
+msgid ""
+"In the code above,\n"
+"both of the parameters to `takesTwoFunctions(first:second:)` are functions.\n"
+"Neither parameter is marked `@escaping`,\n"
+"so they're both nonescaping as a result."
+msgstr "在上述代码中，`takesTwoFunctions(first:second:)` 的两个参数都是函数。由于它们都没有标记为 `@escaping`，因此它们都是非逃逸的。"
+
+#: ReferenceManual/Types.md:493
+msgid ""
+"The four function calls marked \"Error\" in the example above\n"
+"cause compiler errors.\n"
+"Because the `first` and `second` parameters\n"
+"are nonescaping functions,\n"
+"they can't be passed as arguments to another nonescaping function parameter.\n"
+"In contrast,\n"
+"the two function calls marked \"OK\" don't cause a compiler error.\n"
+"These function calls don't violate the restriction\n"
+"because `external` isn't one of the parameters of `takesTwoFunctions(first:second:)`."
+msgstr "上述代码中标记为\"错误\"的四个函数调用会导致编译器错误。因为 `first` 和 `second` 参数是非逃逸函数，所以它们不能被传递给另一个非逃逸函数参数。另一方面，标记为\"正确\"的两个函数调用不会导致编译器错误。这些函数调用没有违反限制，因为 `external` 不是 `takesTwoFunctions(first:second:)` 的参数之一。"
+
+#: ReferenceManual/Types.md:503
+msgid ""
+"If you need to avoid this restriction, mark one of the parameters as escaping,\n"
+"or temporarily convert one of the nonescaping function parameters to an escaping function\n"
+"by using the `withoutActuallyEscaping(_:do:)` function.\n"
+"For information about avoiding conflicting access to memory,\n"
+"see <doc:MemorySafety>."
+msgstr "如果你需要避免这个限制，可以将其中一个参数标记为逃逸的，或者使用 `withoutActuallyEscaping(_:do:)` 函数临时将其中一个非逃逸函数参数转换为逃逸函数。有关避免内存访问冲突的信息，请参阅 <doc:MemorySafety>。"
+
+#: ReferenceManual/Types.md:538
+msgid "## Array Type"
+msgstr "## 数组类型"
+
+#: ReferenceManual/Types.md:540
+msgid ""
+"The Swift language provides the following syntactic sugar for the Swift standard library\n"
+"`Array<Element>` type:"
+msgstr "Swift 语言为 Swift 标准库 `Array<Element>` 类型提供了以下语法糖:"
+
+#: ReferenceManual/Types.md:547 ReferenceManual/Types.md:610
+msgid "In other words, the following two declarations are equivalent:"
+msgstr "换句话说，以下两个声明是等价的:"
+
+#: ReferenceManual/Types.md:564
+msgid ""
+"In both cases, the constant `someArray`\n"
+"is declared as an array of strings. The elements of an array can be accessed\n"
+"through subscripting by specifying a valid index value in square brackets:\n"
+"`someArray[0]` refers to the element at index 0, `\"Alex\"`."
+msgstr ""
+"在这两种情况下，常量 `someArray` 都被声明为一个字符串数组。可以通过使用方括号指定有效的索引值来访问数组的元素:\n"
+"`someArray[0]` 指的是索引为 0 的元素 `\"Alex\"`。"
+
+#: ReferenceManual/Types.md:569
+msgid ""
+"You can create multidimensional arrays by nesting pairs of square brackets,\n"
+"where the name of the base type of the elements is contained in the innermost\n"
+"pair of square brackets.\n"
+"For example, you can create\n"
+"a three-dimensional array of integers using three sets of square brackets:"
+msgstr ""
+"你可以通过嵌套方括号对来创建多维数组，其中基本元素类型的名称包含在最内层的方括号对中。\n"
+"例如，你可以使用三组方括号创建一个三维整数数组:"
+
+#: ReferenceManual/Types.md:587
+msgid ""
+"When accessing the elements in a multidimensional array,\n"
+"the left-most subscript index refers to the element at that index in the outermost\n"
+"array. The next subscript index to the right refers to the element\n"
+"at that index in the array that's nested one level in. And so on. This means that in\n"
+"the example above, `array3D[0]` refers to `[[1, 2], [3, 4]]`,\n"
+"`array3D[0][1]` refers to `[3, 4]`, and `array3D[0][1][1]` refers to the value 4."
+msgstr "当访问多维数组的元素时，最左边的下标索引指的是最外层数组中该索引处的元素。下一个向右的下标索引指的是嵌套一层的数组中该索引处的元素。以此类推。这意味着在上面的示例中，`array3D[0]` 指的是 `[[1, 2], [3, 4]]`、`array3D[0][1]` 指的是 `[3, 4]`、`array3D[0][1][1]` 指的是值 4。"
+
+#: ReferenceManual/Types.md:594
+msgid ""
+"For a detailed discussion of the Swift standard library `Array` type,\n"
+"see <doc:CollectionTypes#Arrays>."
+msgstr "有关 Swift 标准库 `Array` 类型的详细讨论，请参阅 <doc:CollectionTypes#数组>。"
+
+#: ReferenceManual/Types.md:601
+msgid "## Dictionary Type"
+msgstr "## 字典类型"
+
+#: ReferenceManual/Types.md:603
+msgid ""
+"The Swift language provides the following syntactic sugar for the Swift standard library\n"
+"`Dictionary<Key, Value>` type:"
+msgstr "Swift 语言为 Swift 标准库 `Dictionary<Key, Value>` 类型提供了以下语法糖:"
+
+#: ReferenceManual/Types.md:627
+msgid ""
+"In both cases, the constant `someDictionary`\n"
+"is declared as a dictionary with strings as keys and integers as values."
+msgstr "在这两种情况下，常量 `someDictionary` 都被声明为一个以字符串作为键、整数作为值的字典。"
+
+#: ReferenceManual/Types.md:630
+msgid ""
+"The values of a dictionary can be accessed through subscripting\n"
+"by specifying the corresponding key in\n"
+"square brackets: `someDictionary[\"Alex\"]` refers to the value associated\n"
+"with the key `\"Alex\"`.\n"
+"The subscript returns an optional value of the dictionary's value type.\n"
+"If the specified key isn't contained in the dictionary,\n"
+"the subscript returns `nil`."
+msgstr ""
+"可以通过在方括号中指定相应的键来访问字典的值:`someDictionary[\"Alex\"]` 指的是与键 `\"Alex\"` 关联的值。\n"
+"下标返回字典值类型的可选值。\n"
+"如果指定的键不在字典中，下标将返回 `nil`。"
+
+#: ReferenceManual/Types.md:638
+msgid "The key type of a dictionary must conform to the Swift standard library `Hashable` protocol."
+msgstr "字典的键类型必须符合 Swift 标准库 `Hashable` 协议。"
+
+#: ReferenceManual/Types.md:645
+msgid ""
+"For a detailed discussion of the Swift standard library `Dictionary` type,\n"
+"see <doc:CollectionTypes#Dictionaries>."
+msgstr "有关 Swift 标准库 `Dictionary` 类型的详细讨论，请参阅 <doc:CollectionTypes#字典>。"
+
+#: ReferenceManual/Types.md:652
+msgid "## Optional Type"
+msgstr "## 可选类型"
+
+#: ReferenceManual/Types.md:654
+msgid ""
+"The Swift language defines the postfix `?` as syntactic sugar for\n"
+"the named type `Optional<Wrapped>`, which is defined in the Swift standard library.\n"
+"In other words, the following two declarations are equivalent:"
+msgstr "Swift 语言将后缀 `?` 定义为命名类型 `Optional<Wrapped>` 的语法糖，该类型定义在 Swift 标准库中。换句话说，以下两个声明是等价的:"
+
+#: ReferenceManual/Types.md:678
+msgid ""
+"In both cases, the variable `optionalInteger`\n"
+"is declared to have the type of an optional integer.\n"
+"Note that no whitespace may appear between the type and the `?`."
+msgstr "在这两种情况下，变量 `optionalInteger` 都被声明为可选整数类型。注意，类型和 `?` 之间不能有空格。"
+
+#: ReferenceManual/Types.md:682
+msgid ""
+"The type `Optional<Wrapped>` is an enumeration with two cases, `none` and `some(Wrapped)`,\n"
+"which are used to represent values that may or may not be present.\n"
+"Any type can be explicitly declared to be (or implicitly converted to) an optional type.\n"
+"If you don't provide an initial value when you declare an\n"
+"optional variable or property, its value automatically defaults to `nil`."
+msgstr "`Optional<Wrapped>` 类型是一个枚举，有两个成员 `none` 和 `some(Wrapped)`，用于表示可能存在也可能不存在的值。任何类型都可以被显式声明为（或隐式转换为）可选类型。如果在声明可选变量或属性时没有提供初始值，它的值会自动默认为 `nil`。"
+
+#: ReferenceManual/Types.md:693
+msgid ""
+"If an instance of an optional type contains a value,\n"
+"you can access that value using the postfix operator `!`, as shown below:"
+msgstr "如果一个可选类型的实例包含值，你可以使用后缀运算符 `!` 访问该值，如下所示："
+
+#: ReferenceManual/Types.md:718
+msgid ""
+"Using the `!` operator to unwrap an optional\n"
+"that has a value of `nil` results in a runtime error."
+msgstr "使用 `!` 运算符解包值为 `nil` 的可选值会导致运行时错误。"
+
+#: ReferenceManual/Types.md:721
+msgid ""
+"You can also use optional chaining and optional binding to conditionally perform an\n"
+"operation on an optional expression. If the value is `nil`,\n"
+"no operation is performed and therefore no runtime error is produced."
+msgstr "你也可以使用可选链和可选绑定来有条件地对可选表达式执行操作。如果值为 `nil`，则不执行任何操作，因此也不会产生运行时错误。"
+
+#: ReferenceManual/Types.md:725
+msgid ""
+"For more information and to see examples that show how to use optional types,\n"
+"see <doc:TheBasics#Optionals>."
+msgstr "有关可选类型的更多信息以及演示如何使用可选类型的示例，请参阅 <doc:TheBasics#Optionals>。"
+
+#: ReferenceManual/Types.md:732
+msgid "## Implicitly Unwrapped Optional Type"
+msgstr "## 隐式解包可选类型"
+
+#: ReferenceManual/Types.md:734
+msgid ""
+"The Swift language defines the postfix `!` as syntactic sugar for\n"
+"the named type `Optional<Wrapped>`, which is defined in the Swift standard library,\n"
+"with the additional behavior that\n"
+"it's automatically unwrapped when it's accessed.\n"
+"If you try to use an implicitly unwrapped optional that has a value of `nil`,\n"
+"you'll get a runtime error.\n"
+"With the exception of the implicit unwrapping behavior,\n"
+"the following two declarations are equivalent:"
+msgstr "Swift 语言将后缀 `!` 定义为命名类型 `Optional<Wrapped>` 的语法糖，该类型定义在 Swift 标准库中，附加行为是在访问时会自动解包。如果尝试使用值为 `nil` 的隐式解包可选值，你会得到一个运行时错误。除了隐式解包这一行为之外，以下两个声明是等价的："
+
+#: ReferenceManual/Types.md:748
+msgid "Note that no whitespace may appear between the type and the `!`."
+msgstr "注意，类型和 `!` 之间不能有空格。"
+
+#: ReferenceManual/Types.md:750
+msgid ""
+"Because implicit unwrapping\n"
+"changes the meaning of the declaration that contains that type,\n"
+"optional types that are nested inside a tuple type or a generic type\n"
+"--- such as the element types of a dictionary or array ---\n"
+"can't be marked as implicitly unwrapped.\n"
+"For example:"
+msgstr "由于隐式解包会改变包含该类型的声明的含义，嵌套在元组类型或泛型类型（例如字典或数组的元素类型）中的可选类型不能被标记为隐式解包。例如："
+
+#: ReferenceManual/Types.md:765
+msgid ""
+"Because implicitly unwrapped optionals\n"
+"have the same `Optional<Wrapped>` type as optional values,\n"
+"you can use implicitly unwrapped optionals\n"
+"in all the same places in your code\n"
+"that you can use optionals.\n"
+"For example, you can assign values of implicitly unwrapped\n"
+"optionals to variables, constants, and properties of optionals, and vice versa."
+msgstr "由于隐式解包可选值与可选值具有相同的 `Optional<Wrapped>` 类型，因此在任何可以使用可选值的地方，也可以使用隐式解包可选值。例如，你可以将隐式解包可选值赋值给可选变量、常量和属性，反之亦然。"
+
+#: ReferenceManual/Types.md:773
+msgid ""
+"As with optionals, if you don't provide an initial value when you declare an\n"
+"implicitly unwrapped optional variable or property,\n"
+"its value automatically defaults to `nil`."
+msgstr "与可选值一样，如果在声明隐式解包可选变量或属性时没有提供初始值，它的值会自动默认为 `nil`。"
+
+#: ReferenceManual/Types.md:777
+msgid ""
+"Use optional chaining to conditionally perform an\n"
+"operation on an implicitly unwrapped optional expression.\n"
+"If the value is `nil`,\n"
+"no operation is performed and therefore no runtime error is produced."
+msgstr "使用可选链来有条件地对隐式解包可选表达式执行操作。如果值为 `nil`，则不执行任何操作，因此也不会产生运行时错误。"
+
+#: ReferenceManual/Types.md:782
+msgid ""
+"For more information about implicitly unwrapped optional types,\n"
+"see <doc:TheBasics#Implicitly-Unwrapped-Optionals>."
+msgstr "有关隐式解包可选类型的更多信息，请参阅 <doc:TheBasics#隐式解析可选类型>。"
+
+#: ReferenceManual/Types.md:789
+msgid "## Protocol Composition Type"
+msgstr "## 协议组合类型"
+
+#: ReferenceManual/Types.md:791
+msgid ""
+"A *protocol composition type* defines a type that conforms to each protocol\n"
+"in a list of specified protocols,\n"
+"or a type that's a subclass of a given class\n"
+"and conforms to each protocol in a list of specified protocols.\n"
+"Protocol composition types may be used only when specifying a type\n"
+"in type annotations,\n"
+"in generic parameter clauses,\n"
+"and in generic `where` clauses."
+msgstr "*协议组合类型*定义了一种遵循指定协议列表中每个协议的类型，或者一种是给定类的子类并遵循指定协议列表中每个协议的类型。协议组合类型只能在类型注解、泛型形参子句和泛型 `where` 子句中指定类型时使用。"
+
+#: ReferenceManual/Types.md:805
+msgid "Protocol composition types have the following form:"
+msgstr "协议组合类型具有以下形式:"
+
+#: ReferenceManual/Types.md:811
+msgid ""
+"A protocol composition type allows you to specify a value whose type conforms to the requirements\n"
+"of multiple protocols without explicitly defining a new, named protocol\n"
+"that inherits from each protocol you want the type to conform to.\n"
+"For example,\n"
+"you can use the protocol composition type `ProtocolA & ProtocolB & ProtocolC`\n"
+"instead of declaring a new protocol\n"
+"that inherits from `ProtocolA`, `ProtocolB`, and `ProtocolC`.\n"
+"Likewise, you can use `SuperClass & ProtocolA`\n"
+"instead of declaring a new protocol\n"
+"that's a subclass of `SuperClass` and conforms to `ProtocolA`."
+msgstr "协议组合类型允许你指定一个值的类型符合多个协议的要求，而无需显式定义一个新的命名协议来继承你希望该类型符合的每个协议。你可以使用协议组合类型`ProtocolA & ProtocolB & ProtocolC`而不是声明一个新的协议继承自`ProtocolA`、`ProtocolB`和`ProtocolC`。同样，你可以使用`SuperClass & ProtocolA`而不是声明一个新的协议，该协议是`SuperClass`的子类并符合`ProtocolA`。"
+
+#: ReferenceManual/Types.md:822
+msgid ""
+"Each item in a protocol composition list is one of the following;\n"
+"the list can contain at most one class:"
+msgstr "协议组合列表中的每一项都是以下之一，列表最多可以包含一个类:"
+
+#: ReferenceManual/Types.md:825
+msgid ""
+"- The name of a class\n"
+"- The name of a protocol\n"
+"- A type alias whose underlying type\n"
+"  is a protocol composition type, a protocol, or a class."
+msgstr ""
+"- 类的名称\n"
+"- 协议的名称\n"
+"- 底层类型是协议组合类型、协议或类的类型别名"
+
+#: ReferenceManual/Types.md:830
+msgid ""
+"When a protocol composition type contains type aliases,\n"
+"it's possible for the same protocol to appear\n"
+"more than once in the definitions ---\n"
+"duplicates are ignored.\n"
+"For example,\n"
+"the definition of `PQR` in the code below\n"
+"is equivalent to `P & Q & R`."
+msgstr "当协议组合类型包含类型别名时，同一协议可能会在定义中出现多次，重复项会被忽略。例如，下面代码中`PQR`的定义等同于`P & Q & R`。"
+
+#: ReferenceManual/Types.md:860
+msgid "## Opaque Type"
+msgstr "## 不透明类型"
+
+#: ReferenceManual/Types.md:862
+msgid ""
+"An *opaque type* defines a type\n"
+"that conforms to a protocol or protocol composition,\n"
+"without specifying the underlying concrete type."
+msgstr "*不透明类型*定义了一种遵循某个协议或协议组合的类型，而不指定底层的具体类型。"
+
+#: ReferenceManual/Types.md:866
+msgid ""
+"Opaque types appear as the return type of a function or subscript,\n"
+"as the type of a parameter to a function, subscript, or initializer,\n"
+"or as the type of a property.\n"
+"Opaque types can't appear as part of a tuple type or a generic type,\n"
+"such as the element type of an array or the wrapped type of an optional."
+msgstr "不透明类型可以作为函数或下标的返回类型、函数、下标或构造器的形参类型，或者属性的类型出现。不透明类型不能作为元组类型或泛型类型的一部分出现，例如数组的元素类型或可选类型的被包装类型。"
+
+#: ReferenceManual/Types.md:872
+msgid "Opaque types have the following form:"
+msgstr "不透明类型具有以下形式："
+
+#: ReferenceManual/Types.md:878
+msgid ""
+"The *constraint* is a class type,\n"
+"protocol type,\n"
+"protocol composition type,\n"
+"or `Any`.\n"
+"A value can be used as an instance of the opaque type\n"
+"only if it's an instance of a type\n"
+"that conforms to the listed protocol or protocol composition,\n"
+"or inherits from the listed class.\n"
+"Code that interacts with an opaque value\n"
+"can use the value only in ways\n"
+"that are part of the interface defined by the *constraint*."
+msgstr "*约束*是类类型、协议类型、协议组合类型或 `Any`。只有当一个值是遵循所列协议或协议组合的类型的实例，或者继承自所列的类时，才能将该值用作不透明类型的实例。与不透明值交互的代码只能以*约束*所定义接口中的方式使用该值。"
+
+#: ReferenceManual/Types.md:896
+msgid ""
+"At compile time,\n"
+"a value whose type is opaque has a specific concrete type,\n"
+"and Swift can use that underlying type for optimizations.\n"
+"However,\n"
+"the opaque type forms a boundary\n"
+"that information about that underlying type can't cross."
+msgstr "*约束*是类类型、协议类型、协议组合类型或`Any`。只有当值是符合列出的协议或协议组合的类型实例，或者从列出的类继承时，才能将该值用作不透明类型的实例。与不透明值交互的代码只能以*约束*定义的接口中的方式使用该值。"
+
+#: ReferenceManual/Types.md:903
+msgid ""
+"Protocol declarations can't include opaque types.\n"
+"Classes can't use an opaque type as the return type of a nonfinal method."
+msgstr "协议声明不能包含不透明类型。类不能将不透明类型用作非 final 方法的返回类型。"
+
+#: ReferenceManual/Types.md:906
+msgid ""
+"A function that uses an opaque type as its return type\n"
+"must return values that share a single underlying type.\n"
+"The return type can include types\n"
+"that are part of the function's generic type parameters.\n"
+"For example, a function `someFunction<T>()`\n"
+"could return a value of type `T` or `Dictionary<String, T>`."
+msgstr "使用不透明类型作为返回类型的函数，必须返回共享同一个底层类型的值。返回类型可以包含作为函数泛型类型形参一部分的类型。例如，函数 `someFunction<T>()` 可以返回类型为 `T` 或 `Dictionary<String, T>` 的值。"
+
+#: ReferenceManual/Types.md:913
+msgid ""
+"Writing an opaque type for a parameter\n"
+"is syntactic sugar for using a generic type,\n"
+"without specifying a name for the generic type parameter.\n"
+"The implicit generic type parameter has a constraint\n"
+"that requires it to conform to the protocol named in the opaque type.\n"
+"If you write multiple opaque types,\n"
+"each one makes its own generic type parameter.\n"
+"For example, the following declarations are equivalent:"
+msgstr "为形参编写不透明类型，是使用泛型类型而不为泛型类型形参指定名称的语法糖。这个隐式的泛型类型形参带有一个约束，要求它遵循不透明类型中指定的协议。如果你编写了多个不透明类型，每一个都会生成各自的泛型类型形参。例如，以下声明是等价的："
+
+#: ReferenceManual/Types.md:927
+msgid ""
+"In the second declaration,\n"
+"because the generic type parameters `T1` and `T2` have names,\n"
+"you can refer use these types elsewhere in the code.\n"
+"In contrast,\n"
+"the generic type parameters in the first declaration\n"
+"don't have names and can't be referenced in other code."
+msgstr "在第二个声明中，由于泛型类型形参 `T1` 和 `T2` 有名称，你可以在代码的其他地方使用这些类型。相比之下，第一个声明中的泛型类型形参没有名称，无法在其他代码中引用。"
+
+#: ReferenceManual/Types.md:934
+msgid "You can't use an opaque type in the type of a variadic parameter."
+msgstr "不能在可变参数的类型中使用不透明类型。"
+
+#: ReferenceManual/Types.md:936
+msgid ""
+"You can't use an opaque type\n"
+"as a parameter to a function type being returned,\n"
+"or as a parameter in a parameter type that's a function type.\n"
+"In these positions,\n"
+"the function's caller would have to construct a value\n"
+"of that unknown type."
+msgstr "不能将不透明类型用作被返回的函数类型的形参，也不能用作函数类型形参中的形参。在这些位置上，函数的调用者将不得不构造一个未知类型的值。"
+
+#: ReferenceManual/Types.md:953
+msgid "## Boxed Protocol Type"
+msgstr "## 封装协议类型"
+
+#: ReferenceManual/Types.md:955
+msgid ""
+"A *boxed protocol type* defines a type\n"
+"that conforms to a protocol or protocol composition,\n"
+"with the ability for that conforming type\n"
+"to vary while the program is running."
+msgstr "*封装协议类型*定义了一种遵循某个协议或协议组合的类型，并且这个遵循类型可以在程序运行时变化。"
+
+#: ReferenceManual/Types.md:960
+msgid "Boxed protocol types have the following form:"
+msgstr "封装协议类型具有以下形式："
+
+#: ReferenceManual/Types.md:966
+msgid ""
+"The *constraint* is a protocol type,\n"
+"protocol composition type,\n"
+"a metatype of a protocol type,\n"
+"or a metatype of a protocol composition type."
+msgstr "*约束*是协议类型、协议组合类型、协议类型的元类型或协议组合类型的元类型。"
+
+#: ReferenceManual/Types.md:971
+msgid ""
+"At runtime,\n"
+"an instance of a boxed protocol type can contain a value\n"
+"of any type that satisfies the *constraint*.\n"
+"This behavior contrasts with how an opaque types work,\n"
+"where there is some specific conforming type known at compile time.\n"
+"The additional level of indirection that's used\n"
+"when working with a boxed protocol type is called *boxing*.\n"
+"Boxing typically requires a separate memory allocation for storage\n"
+"and an additional level of indirection for access,\n"
+"which incurs a performance cost at runtime."
+msgstr "在运行时，封装协议类型的实例可以包含满足*约束*的任意类型的值。这与不透明类型的工作方式形成对比，不透明类型在编译时就知道某个具体的遵循类型。使用封装协议类型时所用的额外间接层称为*装箱*（boxing）。装箱通常需要单独分配内存用于存储，并且访问时需要额外的间接层，这会在运行时产生性能开销。"
+
+#: ReferenceManual/Types.md:982
+msgid ""
+"Applying `any` to the `Any` or `AnyObject` types\n"
+"has no effect,\n"
+"because those types are already boxed protocol types."
+msgstr "对 `Any` 或 `AnyObject` 类型应用 `any` 没有任何效果，因为这些类型已经是封装协议类型。"
+
+#: ReferenceManual/Types.md:1022
+msgid "## Metatype Type"
+msgstr "## 元类型"
+
+#: ReferenceManual/Types.md:1024
+msgid ""
+"A *metatype type* refers to the type of any type,\n"
+"including class types, structure types, enumeration types, and protocol types."
+msgstr "元类型指的是描述一个类型本身的类型，包括类类型、结构体类型、枚举类型和协议类型。"
+
+#: ReferenceManual/Types.md:1027
+msgid ""
+"The metatype of a class, structure, or enumeration type is\n"
+"the name of that type followed by `.Type`.\n"
+"The metatype of a protocol type --- not the concrete type that\n"
+"conforms to the protocol at runtime ---\n"
+"is the name of that protocol followed by `.Protocol`.\n"
+"For example, the metatype of the class type `SomeClass` is `SomeClass.Type`\n"
+"and the metatype of the protocol `SomeProtocol` is `SomeProtocol.Protocol`."
+msgstr "类、结构体或枚举类型的元类型是该类型的名称后跟 `.Type`。协议类型的元类型（而不是运行时遵循该协议的具体类型）是该协议的名称后跟 `.Protocol`。例如，类类型 `SomeClass` 的元类型是 `SomeClass.Type`，协议 `SomeProtocol` 的元类型是 `SomeProtocol.Protocol`。"
+
+#: ReferenceManual/Types.md:1035
+msgid ""
+"You can use the postfix `self` expression to access a type as a value.\n"
+"For example, `SomeClass.self` returns `SomeClass` itself,\n"
+"not an instance of `SomeClass`.\n"
+"And `SomeProtocol.self` returns `SomeProtocol` itself,\n"
+"not an instance of a type that conforms to `SomeProtocol` at runtime.\n"
+"You can call the `type(of:)` function with an instance of a type\n"
+"to access that instance's dynamic, runtime type as a value,\n"
+"as the following example shows:"
+msgstr "你可以使用后缀 `self` 表达式以值的形式访问一个类型。例如，`SomeClass.self` 返回 `SomeClass` 本身，而不是 `SomeClass` 的实例。`SomeProtocol.self` 返回 `SomeProtocol` 本身，而不是运行时遵循 `SomeProtocol` 的某个类型的实例。你可以将一个类型的实例传给 `type(of:)` 函数，以值的形式访问该实例的动态运行时类型，如下例所示："
+
+#: ReferenceManual/Types.md:1084
+msgid ""
+"For more information,\n"
+"see [`type(of:)`](https://developer.apple.com/documentation/swift/type(of:))\n"
+"in the Swift standard library."
+msgstr "更多信息，请参阅 Swift 标准库中的 [`type(of:)`](https://developer.apple.com/documentation/swift/type(of:))。"
+
+#: ReferenceManual/Types.md:1088
+msgid ""
+"Use an initializer expression to construct an instance of a type\n"
+"from that type's metatype value.\n"
+"For class instances,\n"
+"the initializer that's called must be marked with the `required` keyword\n"
+"or the entire class marked with the `final` keyword."
+msgstr "使用构造器表达式可以通过类型的元类型值构造该类型的实例。对于类实例，被调用的构造器必须用 `required` 关键字标记，或者整个类用 `final` 关键字标记。"
+
+#: ReferenceManual/Types.md:1130
+msgid "## Any Type"
+msgstr "## Any 类型"
+
+#: ReferenceManual/Types.md:1132
+msgid ""
+"The `Any` type can contain values from all other types.\n"
+"`Any` can be used as the concrete type\n"
+"for an instance of any of the following types:"
+msgstr ""
+"`Any` 类型可以包含来自所有其他类型的值。\n"
+"`Any` 可以用作以下任何类型实例的具体类型:"
+
+#: ReferenceManual/Types.md:1136
+msgid ""
+"- A class, structure, or enumeration\n"
+"- A metatype, such as `Int.self`\n"
+"- A tuple with any types of components\n"
+"- A closure or function type"
+msgstr ""
+"- 类、结构或枚举\n"
+"- 元类型，如 `Int.self`\n"
+"- 具有任何类型组件的元组\n"
+"- 闭包或函数类型"
+
+#: ReferenceManual/Types.md:1153
+msgid ""
+"When you use `Any` as a concrete type for an instance,\n"
+"you need to cast the instance to a known type\n"
+"before you can access its properties or methods.\n"
+"Instances with a concrete type of `Any`\n"
+"maintain their original dynamic type\n"
+"and can be cast to that type using one of the type-cast operators ---\n"
+"`as`, `as?`, or `as!`.\n"
+"For example,\n"
+"use `as?` to conditionally downcast the first object in a heterogeneous array\n"
+"to a `String` as follows:"
+msgstr ""
+"当你使用 `Any` 作为实例的具体类型时，你需要在访问其属性或方法之前将实例转换为已知类型。\n"
+"具有 `Any` 具体类型的实例保持其原始动态类型，并且可以使用类型转换运算符 --- `as`、`as?` 或 `as!` 转换为该类型。\n"
+"例如，使用 `as?` 有条件地将异构数组中的第一个对象向下转换为 `String`，如下所示:"
+
+#: ReferenceManual/Types.md:1182
+msgid "For more information about casting, see <doc:TypeCasting>."
+msgstr "有关转换的更多信息，请参阅 <doc:TypeCasting>。"
+
+#: ReferenceManual/Types.md:1184
+msgid ""
+"The `AnyObject` protocol is similar to the `Any` type.\n"
+"All classes implicitly conform to `AnyObject`.\n"
+"Unlike `Any`,\n"
+"which is defined by the language,\n"
+"`AnyObject` is defined by the Swift standard library.\n"
+"For more information, see\n"
+"<doc:Protocols#Class-Only-Protocols>\n"
+"and [`AnyObject`](https://developer.apple.com/documentation/swift/anyobject)."
+msgstr ""
+"`AnyObject` 协议类似于 `Any` 类型。\n"
+"所有类型都隐式符合 `AnyObject`。\n"
+"与由语言定义的 `Any` 不同， `AnyObject` 由 Swift 标准库定义。\n"
+"有关更多信息，请参阅 <doc:Protocols#类专属协议> 和 [`AnyObject`](https://developer.apple.com/documentation/swift/anyobject)。"
+
+#: ReferenceManual/Types.md:1197
+msgid "## Self Type"
+msgstr "## Self 类型  "
+
+#: ReferenceManual/Types.md:1199
+msgid ""
+"The `Self` type isn't a specific type,\n"
+"but rather lets you conveniently refer to the current type\n"
+"without repeating or knowing that type's name."
+msgstr "`Self` 类型不是特定类型，而是让你方便地引用当前类型而无需重复或知道该类型的名称。"
+
+#: ReferenceManual/Types.md:1203
+msgid ""
+"In a protocol declaration or a protocol member declaration,\n"
+"the `Self` type refers to the eventual type that conforms to the protocol."
+msgstr "在协议声明或协议成员声明中， `Self` 类型指的是最终符合该协议的类型。"
+
+#: ReferenceManual/Types.md:1206
+msgid ""
+"In a structure, class, or enumeration declaration,\n"
+"the `Self` type refers to the type introduced by the declaration.\n"
+"Inside the declaration for a member of a type,\n"
+"the `Self` type refers to that type.\n"
+"In the members of a class declaration,\n"
+"`Self` can appear only as follows:"
+msgstr ""
+"在结构、类或枚举声明中， `Self` 类型指的是由声明引入的类型。\n"
+"在类型成员的声明中， `Self` 类型指的是该类型。\n"
+"在类声明的成员中， `Self` 只能出现在以下位置:"
+
+#: ReferenceManual/Types.md:1213
+msgid ""
+"- As the return type of a method\n"
+"- As the return type of a read-only subscript\n"
+"- As the type of a read-only computed property\n"
+"- In the body of a method"
+msgstr ""
+"- 作为方法的返回类型\n"
+"- 作为只读下标的返回类型\n"
+"- 作为只读计算属性的类型\n"
+"- 在方法体内"
+
+#: ReferenceManual/Types.md:1218
+msgid ""
+"For example,\n"
+"the code below shows an instance method `f`\n"
+"whose return type is `Self`."
+msgstr "例如，下面的代码显示了一个实例方法 `f`，其返回类型是 `Self`。"
+
+#: ReferenceManual/Types.md:1294
+msgid ""
+"The last part of the example above shows that\n"
+"`Self` refers to the runtime type `Subclass` of the value of `z`,\n"
+"not the compile-time type `Superclass` of the variable itself."
+msgstr "上面例子的最后一部分表明，`Self` 指的是 `z` 的值的运行时类型 `Subclass`，而不是变量本身的编译时类型 `Superclass`。"
+
+#: ReferenceManual/Types.md:1305
+msgid ""
+"Inside a nested type declaration,\n"
+"the `Self` type refers to the type\n"
+"introduced by the innermost type declaration."
+msgstr "在嵌套类型声明中，`Self` 类型指的是最内层类型声明所引入的类型。"
+
+#: ReferenceManual/Types.md:1309
+msgid ""
+"The `Self` type refers to the same type\n"
+"as the [`type(of:)`](https://developer.apple.com/documentation/swift/type(of:))\n"
+"function in the Swift standard library.\n"
+"Writing `Self.someStaticMember` to access a member of the current type\n"
+"is the same as writing `type(of: self).someStaticMember`."
+msgstr "`Self` 类型与 Swift 标准库中 [`type(of:)`](https://developer.apple.com/documentation/swift/type(of:)) 函数所指的类型相同。编写 `Self.someStaticMember` 来访问当前类型的成员，与编写 `type(of: self).someStaticMember` 是一样的。"
+
+#: ReferenceManual/Types.md:1319
+msgid "## Type Inheritance Clause"
+msgstr "## 类型继承子句"
+
+#: ReferenceManual/Types.md:1321
+msgid ""
+"A *type inheritance clause* is used to specify which class a named type inherits from\n"
+"and which protocols a named type conforms to.\n"
+"A type inheritance clause begins with a colon (`:`),\n"
+"followed by a list of type identifiers."
+msgstr "*类型继承子句* 用于指定命名类型继承自哪个类以及符合哪些协议。类型继承子句以冒号 (:) 开头，后跟一系列类型标识符。"
+
+#: ReferenceManual/Types.md:1326
+msgid ""
+"Class types can inherit from a single superclass and conform to any number of protocols.\n"
+"When defining a class,\n"
+"the name of the superclass must appear first in the list of type identifiers,\n"
+"followed by any number of protocols the class must conform to.\n"
+"If the class doesn't inherit from another class,\n"
+"the list can begin with a protocol instead.\n"
+"For an extended discussion and several examples of class inheritance,\n"
+"see <doc:Inheritance>."
+msgstr "类可以继承自单个超类并符合任意数量的协议。在定义类时，超类的名称必须出现在类型标识符列表的首位，后跟该类必须符合的任意数量的协议。如果该类不继承自其他类，则列表可以从协议开始。有关类继承的扩展讨论和几个示例，请参阅 <doc:Inheritance>。"
+
+#: ReferenceManual/Types.md:1335
+msgid ""
+"Other named types can only inherit from or conform to a list of protocols.\n"
+"Protocol types can inherit from any number of other protocols.\n"
+"When a protocol type inherits from other protocols,\n"
+"the set of requirements from those other protocols are aggregated together,\n"
+"and any type that inherits from the current protocol must conform to all of those requirements.\n"
+"Writing a tilde (`~`) in front of a protocol name in this list\n"
+"suppresses an implicit conformance to that protocol,\n"
+"as described in <doc:Protocols#Implicit-Conformance-to-a-Protocol>."
+msgstr "其他命名类型只能继承自或遵循一系列协议。协议类型可以继承自任意数量的其他协议。当一个协议类型继承自其他协议时，来自那些协议的要求会被聚合在一起，任何继承自当前协议的类型都必须满足所有这些要求。在此列表中的协议名称前面写波浪号（`~`）会抑制对该协议的隐式遵循，如 <doc:Protocols#Implicit-Conformance-to-a-Protocol> 中所述。"
+
+#: ReferenceManual/Types.md:1344
+msgid ""
+"A type inheritance clause in an enumeration definition can be either a list of protocols,\n"
+"or in the case of an enumeration that assigns raw values to its cases,\n"
+"a single, named type that specifies the type of those raw values.\n"
+"For an example of an enumeration definition that uses a type inheritance clause\n"
+"to specify the type of its raw values, see <doc:Enumerations#Raw-Values>."
+msgstr "对于为枚举案例分配原始值的枚举定义，类型继承子句可以是指定这些原始值类型的单个命名类型。有关使用类型继承子句指定其原始值类型的枚举定义示例，请参阅 <doc:Enumerations#原始值>。"
+
+#: ReferenceManual/Types.md:1355
+msgid "## Type Inference"
+msgstr "## 类型推断"
+
+#: ReferenceManual/Types.md:1357
+msgid ""
+"Swift uses *type inference* extensively,\n"
+"allowing you to omit the type or part of the type of many variables and expressions in your code.\n"
+"For example,\n"
+"instead of writing `var x: Int = 0`, you can write `var x = 0`,\n"
+"omitting the type completely ---\n"
+"the compiler correctly infers that `x` names a value of type `Int`.\n"
+"Similarly, you can omit part of a type when the full type can be inferred from context.\n"
+"For example, if you write `let dict: Dictionary = [\"A\": 1]`,\n"
+"the compiler infers that `dict` has the type `Dictionary<String, Int>`."
+msgstr "Swift 广泛使用*类型推断*，允许你在代码中省略许多变量和表达式的类型或部分类型。例如，你可以写 `var x = 0` 来代替 `var x: Int = 0`，完全省略类型——编译器会正确推断出 `x` 是 `Int` 类型的值。同样，当完整类型可以从上下文推断出来时，你可以省略部分类型。例如，如果你写 `let dict: Dictionary = [\"A\": 1]`，编译器会推断出 `dict` 的类型是 `Dictionary<String, Int>`。"
+
+#: ReferenceManual/Types.md:1367
+msgid ""
+"In both of the examples above,\n"
+"the type information is passed up from the leaves of the expression tree to its root.\n"
+"That is,\n"
+"the type of `x` in `var x: Int = 0` is inferred by first checking the type of `0`\n"
+"and then passing this type information up to the root (the variable `x`)."
+msgstr "在上面的两个示例中，类型信息从表达式树的叶子传递到根部。也就是说，`var x: Int = 0` 中 `x` 的类型是通过首先检查 `0` 的类型，然后将此类型信息传递至根 (变量 `x`) 来推断的。"
+
+#: ReferenceManual/Types.md:1373
+msgid ""
+"In Swift, type information can also flow in the opposite direction --- from the root down to the leaves.\n"
+"In the following example, for instance,\n"
+"the explicit type annotation (`: Float`) on the constant `eFloat`\n"
+"causes the numeric literal `2.71828` to have an inferred type of `Float` instead of `Double`."
+msgstr "在 Swift 中，类型信息也可以从根向下流向叶子节点。例如，在下面的例子中，常量 `eFloat` 使得数字字面量 (`: Float`) 导致数字字面量 `2.71828` 被推断为 `Float` 类型，而不是 `Double` 类型。"
+
+#: ReferenceManual/Types.md:1392
+msgid ""
+"Type inference in Swift operates at the level of a single expression or statement.\n"
+"This means that all of the information needed to infer an omitted type or part of a type\n"
+"in an expression must be accessible from type-checking\n"
+"the expression or one of its subexpressions."
+msgstr "Swift 的类型推断是在单个表达式或语句层级进行的。这意味着推断一个省略的类型或表达式中部分类型所需的所有信息，必须可从类型检查该表达式或其子表达式中获得。"

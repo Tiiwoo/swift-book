@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "zh-site",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd site && npx wrangler dev --port 8799 --assets dist"],
+      "port": 8799
+    }
+  ]
+}

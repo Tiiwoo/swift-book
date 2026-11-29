@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/NestedTypes.md:1
+msgid "# Nested Types"
+msgstr "# 嵌套类型"
+
+#: LanguageGuide/NestedTypes.md:3
+msgid "Define types inside the scope of another type."
+msgstr "在另一个类型的作用域内定义类型。"
+
+#: LanguageGuide/NestedTypes.md:5
+msgid ""
+"Enumerations are often created to support a specific class or structure's functionality.\n"
+"Similarly, it can be convenient to define utility structures\n"
+"purely for use within the context of a more complex type,\n"
+"and protocols that are normally used in conjunction with a specific type.\n"
+"To accomplish this, Swift enables you to define *nested types*,\n"
+"whereby you nest supporting types like enumerations, structures, and protocols\n"
+"within the definition of the type they support."
+msgstr "枚举常被创建以支持特定类或结构的功能。同样的，为了在更复杂类型的上下文中使用而定义纯工具性结构，以及通常与特定类型结合使用的协议，也显得十分便利。为了实现这一点，Swift 允许你定义 *嵌套类型*，即在支持的类型定义中嵌套枚举、结构和协议等辅助类型。"
+
+#: LanguageGuide/NestedTypes.md:13
+msgid ""
+"To nest a type within another type,\n"
+"write its definition within the outer braces of the type it supports.\n"
+"Types can be nested to as many levels as are required."
+msgstr "要在一个类型中嵌套另一个类型，只需将其定义写在外部类型的大括号内。类型可以根据需要嵌套到任意层次。"
+
+#: LanguageGuide/NestedTypes.md:17
+msgid "## Nested Types in Action"
+msgstr "## 使用嵌套类型"
+
+#: LanguageGuide/NestedTypes.md:19
+msgid ""
+"The example below defines a structure called `BlackjackCard`,\n"
+"which models a playing card as used in the game of Blackjack.\n"
+"The `BlackjackCard` structure contains two nested enumeration types\n"
+"called `Suit` and `Rank`."
+msgstr "下面的示例定义了一个名为`BlackjackCard` 的结构，用于模拟 Blackjack 游戏中的扑克牌。`BlackjackCard`结构包含两个嵌套的枚举类型，分别是 `Suit` 和`Rank`。"
+
+#: LanguageGuide/NestedTypes.md:24
+msgid ""
+"In Blackjack, the Ace cards have a value of either one or eleven.\n"
+"This feature is represented by a structure called `Values`,\n"
+"which is nested within the `Rank` enumeration:"
+msgstr "在 Blackjack 中，Ace 牌的值可以是 1 或 11。这个特性通过嵌套在 `Rank`枚举中的一个名为 `Values` 的结构表示："
+
+#: LanguageGuide/NestedTypes.md:110
+msgid ""
+"The `Suit` enumeration describes the four common playing card suits,\n"
+"together with a raw `Character` value to represent their symbol."
+msgstr "`Suit`枚举描述了四种常见的扑克牌花色，以及用于表示其符号的原始  `Character`  值。"
+
+#: LanguageGuide/NestedTypes.md:113
+msgid ""
+"The `Rank` enumeration describes the thirteen possible playing card ranks,\n"
+"together with a raw `Int` value to represent their face value.\n"
+"(This raw `Int` value isn't used for the Jack, Queen, King, and Ace cards.)"
+msgstr ""
+"`Rank` 枚举描述了十三种可能的扑克牌等级，以及用于表示其数值的原始 `Int` 值\n"
+"（这个原始的 `Int` 值不适用于杰克 (Jack)、皇后 (Queen)、国王 (King) 和王牌 (Ace) 牌。）"
+
+#: LanguageGuide/NestedTypes.md:117
+msgid ""
+"As mentioned above, the `Rank` enumeration defines\n"
+"a further nested structure of its own, called `Values`.\n"
+"This structure encapsulates the fact that most cards have one value,\n"
+"but the Ace card has two values.\n"
+"The `Values` structure defines two properties to represent this:"
+msgstr ""
+"正如上面提到的，`Rank` 枚举定义了一个它自己的进一步嵌套的结构，叫做 `Values`。\n"
+"这个结构封装了大多数牌只有一个值，而王牌 (Ace) 有两个值的事实。\n"
+"`Values` 结构定义了两个属性来表示这一点："
+
+#: LanguageGuide/NestedTypes.md:123
+msgid ""
+"- `first`, of type `Int`\n"
+"- `second`, of type `Int?`, or “optional `Int`”"
+msgstr ""
+"- `first`，类型为 `Int`\n"
+"- `second`，类型为 `Int?`，或“可选的 `Int`”"
+
+#: LanguageGuide/NestedTypes.md:126
+msgid ""
+"`Rank` also defines a computed property, `values`,\n"
+"which returns an instance of the `Values` structure.\n"
+"This computed property considers the rank of the card\n"
+"and initializes a new `Values` instance with appropriate values based on its rank.\n"
+"It uses special values for `jack`, `queen`, `king`, and `ace`.\n"
+"For the numeric cards, it uses the rank's raw `Int` value."
+msgstr "`Rank`还定义了一个计算属性`values`，它返回一个 `Values`结构的实例。 该计算属性会根据牌的等级 (rank) 生成一个新的`Values`实例，并为不同的等级分配合适的值。 对于`jack`、`queen`、`king`和`ace`，使用特殊的值。 对于数字牌，则使用等级的原始 `Int` 值。"
+
+#: LanguageGuide/NestedTypes.md:133
+msgid ""
+"The `BlackjackCard` structure itself has two properties --- `rank` and `suit`.\n"
+"It also defines a computed property called `description`,\n"
+"which uses the values stored in `rank` and `suit` to build\n"
+"a description of the name and value of the card.\n"
+"The `description` property uses optional binding to check whether there's\n"
+"a second value to display, and if so,\n"
+"inserts additional description detail for that second value."
+msgstr "`BlackjackCard` 结构本身有两个属性 —— `rank` 和 `suit`。它还定义了一个名为 `description` 的计算属性，该属性使用 `rank` 和 `suit` 中存储的值来构建牌的名称和数值的描述。`description` 属性使用可选绑定来检查是否存在第二个值，如果有，则为第二个值插入额外的描述信息。"
+
+#: LanguageGuide/NestedTypes.md:141
+msgid ""
+"Because `BlackjackCard` is a structure with no custom initializers,\n"
+"it has an implicit memberwise initializer,\n"
+"as described in <doc:Initialization#Memberwise-Initializers-for-Structure-Types>.\n"
+"You can use this initializer to initialize a new constant called `theAceOfSpades`:"
+msgstr "由于 `BlackjackCard` 是一个没有自定义初始化器的结构体，它具有一个隐式的成员逐一初始化器，正如在 [[doc:Initialization#Memberwise-Initializers-for-Structure-Types](doc:Initialization#Memberwise-Initializers-for-Structure-Types)]中所描述的那样。你可以使用这个初始化器来初始化一个名为 `theAceOfSpades` 的新常量："
+
+#: LanguageGuide/NestedTypes.md:162
+msgid ""
+"Even though `Rank` and `Suit` are nested within `BlackjackCard`,\n"
+"their type can be inferred from context,\n"
+"and so the initialization of this instance is able to refer to the enumeration cases\n"
+"by their case names (`.ace` and `.spades`) alone.\n"
+"In the example above, the `description` property correctly reports that\n"
+"the Ace of Spades has a value of `1` or `11`."
+msgstr ""
+"尽管 `Rank` 和 `Suit` 嵌套在 `BlackjackCard` 中，它们的类型可以从上下文中推断出来，因此在初始化这个实例时，可以仅通过它们的名称（如 `.ace` 和 `.spades`）来引用枚举的情况。\n"
+"在上面的示例中，`description` 属性正确地记录了黑桃 A 的值为 `1` 或 `11`。"
+
+#: LanguageGuide/NestedTypes.md:169
+msgid "## Referring to Nested Types"
+msgstr "## 访问嵌套类型"
+
+#: LanguageGuide/NestedTypes.md:171
+msgid ""
+"To use a nested type outside of its definition context,\n"
+"prefix its name with the name of the type it's nested within:"
+msgstr "要在定义上下文之外使用嵌套类型，需要在其名称前加上其外部类型的名称前缀："
+
+#: LanguageGuide/NestedTypes.md:189
+msgid ""
+"For the example above,\n"
+"this enables the names of `Suit`, `Rank`, and `Values` to be kept deliberately short,\n"
+"because their names are naturally qualified by the context in which they're defined."
+msgstr "在上面的例子中，这使得 `Suit`, `Rank`, 和 `Values`的名称可以故意保持简短，因为它们的名称由定义它们的上下文自然限定。"

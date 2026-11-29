@@ -1,0 +1,1455 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Swift Programming Language\n"
+"Language: zh_Hans\n"
+"Language-Team: zh-Hans\n"
+"Last-Translator: \n"
+"PO-Revision-Date: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LanguageGuide/Protocols.md:1
+msgid "# Protocols"
+msgstr "# 协议"
+
+#: LanguageGuide/Protocols.md:3
+msgid "Define requirements that conforming types must implement."
+msgstr "定义遵循协议的类型必须实现的要求。"
+
+#: LanguageGuide/Protocols.md:5
+msgid ""
+"A *protocol* defines a blueprint of\n"
+"methods, properties, and other requirements\n"
+"that suit a particular task or piece of functionality.\n"
+"The protocol can then be *adopted* by a class, structure, or enumeration\n"
+"to provide an actual implementation of those requirements.\n"
+"Any type that satisfies the requirements of a protocol is said to\n"
+"*conform* to that protocol."
+msgstr "**协议（Protocol）** 定义了满足特定任务或功能所需的方法、属性和其他要求的蓝图。类、结构体或枚举可以 **采用（adopt）** 该协议，并提供协议要求的具体实现。任何满足协议要求的类型都被称为 **遵循（conform）** 该协议。"
+
+#: LanguageGuide/Protocols.md:13
+msgid ""
+"In addition to specifying requirements that conforming types must implement,\n"
+"you can extend a protocol to implement some of these requirements\n"
+"or to implement additional functionality that conforming types can take advantage of."
+msgstr "除了声明所遵循类型必须实现的要求之外，你还可以通过对协议进行扩展来实现一部分要求或附加功能，这样遵循协议的类型就能够使用这些功能。"
+
+#: LanguageGuide/Protocols.md:28
+msgid "## Protocol Syntax"
+msgstr "## 协议语法"
+
+#: LanguageGuide/Protocols.md:30
+msgid "You define protocols in a very similar way to classes, structures, and enumerations:"
+msgstr "协议的定义方式与类、结构体和枚举的定义非常相似："
+
+#: LanguageGuide/Protocols.md:48
+msgid ""
+"Custom types state that they adopt a particular protocol\n"
+"by placing the protocol's name after the type's name,\n"
+"separated by a colon, as part of their definition.\n"
+"Multiple protocols can be listed, and are separated by commas:"
+msgstr "要让自定义类型遵循某个协议，在定义类型时，需要在类型名称后加上协议名称，中间以冒号（`:`）分隔。遵循多个协议时，各协议之间用逗号（`,`）分隔："
+
+#: LanguageGuide/Protocols.md:71
+msgid ""
+"If a class has a superclass, list the superclass name\n"
+"before any protocols it adopts, followed by a comma:"
+msgstr "如果一个类拥有父类，应该将父类名放在任何遵循的协议名之前，以逗号分隔："
+
+#: LanguageGuide/Protocols.md:91
+msgid ""
+"> Note: Because protocols are types,\n"
+"> begin their names with a capital letter\n"
+"> (such as `FullyNamed` and `RandomNumberGenerator`)\n"
+"> to match the names of other types in Swift\n"
+"> (such as `Int`, `String`, and `Double`)."
+msgstr "> 注意: 由于协议是类型，它们的名称应以大写字母开头（如 `FullyNamed` 和 `RandomNumberGenerator`），以与 Swift 中其他类型的命名规范（如 `Int`、`String` 和 `Double`）保持一致。"
+
+#: LanguageGuide/Protocols.md:97
+msgid "## Property Requirements"
+msgstr "## 属性要求"
+
+#: LanguageGuide/Protocols.md:99
+msgid ""
+"A protocol can require any conforming type to provide\n"
+"an instance property or type property with a particular name and type.\n"
+"The protocol doesn't specify whether the property should be\n"
+"a stored property or a computed property ---\n"
+"it only specifies the required property name and type.\n"
+"The protocol also specifies whether each property must be gettable\n"
+"or gettable *and* settable."
+msgstr "协议可以要求遵循协议的类型提供特定名称和类型的实例属性或类型属性。协议不指定属性是存储属性还是计算属性，它只指定属性的名称和类型。此外，协议还指定属性是可读的还是可**读写**的。"
+
+#: LanguageGuide/Protocols.md:107
+msgid ""
+"If a protocol requires a property to be gettable and settable,\n"
+"that property requirement can't be fulfilled by\n"
+"a constant stored property or a read-only computed property.\n"
+"If the protocol only requires a property to be gettable,\n"
+"the requirement can be satisfied by any kind of property,\n"
+"and it's valid for the property to be also settable\n"
+"if this is useful for your own code."
+msgstr "如果协议要求属性可读写，那么该属性不能是常量属性或只读的计算属性。如果协议只要求属性是可读的，那么该属性不仅可以是可读的，如果你自己的代码需要的话，还可以是可写的。"
+
+#: LanguageGuide/Protocols.md:115
+msgid ""
+"Property requirements are always declared as variable properties,\n"
+"prefixed with the `var` keyword.\n"
+"Gettable and settable properties are indicated by writing\n"
+"`{ get set }` after their type declaration,\n"
+"and gettable properties are indicated by writing `{ get }`."
+msgstr "属性要求总是声明为变量属性，用 `var` 关键字作为前缀。在类型声明后加上 `{ get set }` 来表示属性是可读可写的，可读属性则用 `{ get }` 来表示。"
+
+#: LanguageGuide/Protocols.md:139
+msgid ""
+"Always prefix type property requirements with the `static` keyword\n"
+"when you define them in a protocol.\n"
+"This rule pertains even though type property requirements can be prefixed with\n"
+"the `class` or `static` keyword when implemented by a class:"
+msgstr "在协议中定义类型属性时，总是使用 `static` 关键字作为前缀。当一个类遵循协议时，除了 `static` 关键字，还可以使用 `class` 关键字来声明类型属性："
+
+#: LanguageGuide/Protocols.md:160
+msgid "Here's an example of a protocol with a single instance property requirement:"
+msgstr "如下所示，这是一个只含有一个实例属性要求的协议："
+
+#: LanguageGuide/Protocols.md:178
+msgid ""
+"The `FullyNamed` protocol requires a conforming type to provide a fully qualified name.\n"
+"The protocol doesn't specify anything else about the nature of the conforming type ---\n"
+"it only specifies that the type must be able to provide a full name for itself.\n"
+"The protocol states that any `FullyNamed` type must have\n"
+"a gettable instance property called `fullName`, which is of type `String`."
+msgstr "`FullyNamed` 协议除了要求遵循协议的类型提供 `fullName` 属性外，并没有其他特别的要求。这个协议表示，任何遵循 `FullyNamed` 的类型，都必须有一个可读的 `String` 类型的实例属性 `fullName`。"
+
+#: LanguageGuide/Protocols.md:184
+msgid ""
+"Here's an example of a simple structure that adopts and conforms to\n"
+"the `FullyNamed` protocol:"
+msgstr "下面是一个遵循 `FullyNamed` 协议的简单结构体："
+
+#: LanguageGuide/Protocols.md:208
+msgid ""
+"This example defines a structure called `Person`,\n"
+"which represents a specific named person.\n"
+"It states that it adopts the `FullyNamed` protocol\n"
+"as part of the first line of its definition."
+msgstr "这个例子中定义了一个叫做 `Person` 的结构体，用来表示一个具有名字的人。它在定义的第一行声明了它遵循 `FullyNamed` 协议。"
+
+#: LanguageGuide/Protocols.md:213
+msgid ""
+"Each instance of `Person` has a single stored property called `fullName`,\n"
+"which is of type `String`.\n"
+"This matches the single requirement of the `FullyNamed` protocol,\n"
+"and means that `Person` has correctly conformed to the protocol.\n"
+"(Swift reports an error at compile time if a protocol requirement isn't fulfilled.)"
+msgstr "每个 `Person` 实例都有一个 `String` 类型的存储属性 `fullName`。这正好满足了 `FullyNamed` 协议的要求，也就意味着 `Person` 结构体正确地遵循了协议。（如果协议要求未被完全满足，Swift 在编译时会报错。）"
+
+#: LanguageGuide/Protocols.md:219
+msgid "Here's a more complex class, which also adopts and conforms to the `FullyNamed` protocol:"
+msgstr "下面是一个更为复杂的类，它采用并遵循了 `FullyNamed` 协议："
+
+#: LanguageGuide/Protocols.md:258
+msgid ""
+"This class implements the `fullName` property requirement as\n"
+"a computed read-only property for a starship.\n"
+"Each `Starship` class instance stores a mandatory `name` and an optional `prefix`.\n"
+"The `fullName` property uses the `prefix` value if it exists,\n"
+"and prepends it to the beginning of `name` to create a full name for the starship."
+msgstr "`Starship` 类把 `fullName` 作为只读的计算属性来实现。每一个 `Starship` 类的实例都有一个名为 `name` 的非可选属性和一个名为 `prefix` 的可选属性。当 `prefix` 存在时，计算属性 `fullName` 会将 `prefix` 插入到 `name` 之前，从而得到一个带有 `prefix` 的 `fullName`。"
+
+#: LanguageGuide/Protocols.md:268
+msgid "## Method Requirements"
+msgstr "## 方法要求"
+
+#: LanguageGuide/Protocols.md:270
+msgid ""
+"Protocols can require specific instance methods and type methods\n"
+"to be implemented by conforming types.\n"
+"These methods are written as part of the protocol's definition\n"
+"in exactly the same way as for normal instance and type methods,\n"
+"but without curly braces or a method body.\n"
+"Variadic parameters are allowed, subject to the same rules as for normal methods.\n"
+"Default values, however, can't be specified for method parameters within a protocol's definition."
+msgstr "协议可以要求遵循协议的类型实现某些指定的实例方法和类方法。这些方法的编写方式与普通实例方法和类型方法完全相同，都写在协议定义的一部分中，但没有大括号或方法主体。协议允许使用可变参数，和普通方法的定义方式相同。但是，不能在协议定义中为方法参数指定默认值。"
+
+#: LanguageGuide/Protocols.md:278
+msgid ""
+"As with type property requirements,\n"
+"you always prefix type method requirements with the `static` keyword\n"
+"when they're defined in a protocol.\n"
+"This is true even though type method requirements are prefixed with\n"
+"the `class` or `static` keyword when implemented by a class:"
+msgstr "正如属性要求中所述，在协议中定义类方法的时候，总是使用 `static` 关键字作为前缀。即使在类中实现时，类方法要求使用 `class` 或 `static` 作为关键字前缀，这条规则仍然适用："
+
+#: LanguageGuide/Protocols.md:300
+msgid "The following example defines a protocol with a single instance method requirement:"
+msgstr "下面的例子定义了一个只含有一个实例方法的协议："
+
+#: LanguageGuide/Protocols.md:318
+msgid ""
+"This protocol, `RandomNumberGenerator`, requires any conforming type\n"
+"to have an instance method called `random`,\n"
+"which returns a `Double` value whenever it's called.\n"
+"Although it's not specified as part of the protocol,\n"
+"it's assumed that this value will be\n"
+"a number from `0.0` up to (but not including) `1.0`."
+msgstr "`RandomNumberGenerator` 协议要求遵循协议的类型必须拥有一个名为 `random`，返回值类型为 `Double` 的实例方法。尽管这里并未指明，但是我们假设返回值是从 `0.0` 到（但不包括）`1.0`。"
+
+#: LanguageGuide/Protocols.md:325
+msgid ""
+"The `RandomNumberGenerator` protocol doesn't make any assumptions\n"
+"about how each random number will be generated ---\n"
+"it simply requires the generator to provide a standard way\n"
+"to generate a new random number."
+msgstr "`RandomNumberGenerator` 协议并不关心每一个随机数是怎样生成的 —— 它只要求生成器提供一种标准的方式来生成新的随机数。"
+
+#: LanguageGuide/Protocols.md:330
+msgid ""
+"Here's an implementation of a class that adopts and conforms to\n"
+"the `RandomNumberGenerator` protocol.\n"
+"This class implements a pseudorandom number generator algorithm known as\n"
+"a *linear congruential generator*:"
+msgstr "这里有一个采用并遵循 `RandomNumberGenerator` 协议的类。该类实现了一个叫做 **线性同余生成器（linear congruential generator）** 的伪随机数算法。"
+
+#: LanguageGuide/Protocols.md:377
+msgid "## Mutating Method Requirements"
+msgstr "## 变值方法要求"
+
+#: LanguageGuide/Protocols.md:379
+msgid ""
+"It's sometimes necessary for a method to modify (or *mutate*) the instance it belongs to.\n"
+"For instance methods on value types (that is, structures and enumerations)\n"
+"you place the `mutating` keyword before a method's `func` keyword\n"
+"to indicate that the method is allowed to modify the instance it belongs to\n"
+"and any properties of that instance.\n"
+"This process is described in <doc:Methods#Modifying-Value-Types-from-Within-Instance-Methods>."
+msgstr "有时需要在方法中改变（或 **变值（mutate）** ）方法所属的实例。例如，在值类型（即结构体和枚举）的实例方法中，将 `mutating` 关键字作为方法的前缀，写在 `func` 关键字之前，表示可以在该方法中修改它所属的实例以及实例的任意属性的值。这一过程在 <doc:Methods#从实例方法内部修改值类型> 章节中有详细描述。"
+
+#: LanguageGuide/Protocols.md:386
+msgid ""
+"If you define a protocol instance method requirement\n"
+"that's intended to mutate instances of any type that adopts the protocol,\n"
+"mark the method with the `mutating` keyword\n"
+"as part of the protocol's definition.\n"
+"This enables structures and enumerations to adopt the protocol\n"
+"and satisfy that method requirement."
+msgstr "如果你在协议中定义了一个实例方法，该方法会改变遵循该协议的类型的实例，那么在定义协议时需要在方法前加 `mutating` 关键字。这使得结构体和枚举能够遵循此协议并满足此方法要求。"
+
+#: LanguageGuide/Protocols.md:393
+msgid ""
+"> Note: If you mark a protocol instance method requirement as `mutating`,\n"
+"> you don't need to write the `mutating` keyword when writing\n"
+"> an implementation of that method for a class.\n"
+"> The `mutating` keyword is only used by structures and enumerations."
+msgstr "> 注意: 实现协议中的 `mutating` 方法时，若是类类型，则不用写 `mutating` 关键字。`mutating` 关键字只用于结构体和枚举。"
+
+#: LanguageGuide/Protocols.md:398
+msgid ""
+"The example below defines a protocol called `Togglable`,\n"
+"which defines a single instance method requirement called `toggle`.\n"
+"As its name suggests, the `toggle()` method is intended to\n"
+"toggle or invert the state of any conforming type,\n"
+"typically by modifying a property of that type."
+msgstr "如下所示，`Togglable` 协议只定义了一个名为 `toggle` 的实例方法。顾名思义，`toggle()` 方法将改变实例属性，从而切换遵循该协议类型的实例的状态。"
+
+#: LanguageGuide/Protocols.md:404
+msgid ""
+"The `toggle()` method is marked with the `mutating` keyword\n"
+"as part of the `Togglable` protocol definition,\n"
+"to indicate that the method is expected to mutate the state of a conforming instance\n"
+"when it's called:"
+msgstr "`toggle()` 方法在 `Togglable` 协议的定义中使用 `mutating` 关键字标记，这表明该方法在被调用时预计会改变遵循协议的实例的状态："
+
+#: LanguageGuide/Protocols.md:425
+msgid ""
+"If you implement the `Togglable` protocol for a structure or enumeration,\n"
+"that structure or enumeration can conform to the protocol\n"
+"by providing an implementation of the `toggle()` method\n"
+"that's also marked as `mutating`."
+msgstr "当使用枚举或结构体来实现 `Togglable` 协议时，需要提供一个被标记为 `mutating` 的 `toggle()` 方法。"
+
+#: LanguageGuide/Protocols.md:430
+msgid ""
+"The example below defines an enumeration called `OnOffSwitch`.\n"
+"This enumeration toggles between two states,\n"
+"indicated by the enumeration cases `on` and `off`.\n"
+"The enumeration's `toggle` implementation is marked as `mutating`,\n"
+"to match the `Togglable` protocol's requirements:"
+msgstr "下面定义了一个名为 `OnOffSwitch` 的枚举。这个枚举在两种状态之间进行切换，用枚举成员 `on` 和 `off` 表示。枚举的 `toggle` 实现被标记为 `mutating`，以满足 `Togglable` 协议的要求："
+
+#: LanguageGuide/Protocols.md:474
+msgid "## Initializer Requirements"
+msgstr "## 构造器要求"
+
+#: LanguageGuide/Protocols.md:476
+msgid ""
+"Protocols can require specific initializers\n"
+"to be implemented by conforming types.\n"
+"You write these initializers as part of the protocol's definition\n"
+"in exactly the same way as for normal initializers,\n"
+"but without curly braces or an initializer body:"
+msgstr "协议可以要求遵循协议的类型实现指定的构造器。你可以像编写普通构造器那样，在协议的定义里写下构造器的声明，但不需要写花括号和构造器的实体："
+
+#: LanguageGuide/Protocols.md:498
+msgid "### Class Implementations of Protocol Initializer Requirements"
+msgstr "### 协议构造器要求的类实现"
+
+#: LanguageGuide/Protocols.md:500
+msgid ""
+"You can implement a protocol initializer requirement on a conforming class\n"
+"as either a designated initializer or a convenience initializer.\n"
+"In both cases,\n"
+"you must mark the initializer implementation with the `required` modifier:"
+msgstr "你可以在遵循协议的类中实现构造器，无论是作为指定构造器，还是作为便利构造器。无论哪种情况，你都必须为构造器实现标上 `required` 修饰符："
+
+#: LanguageGuide/Protocols.md:544
+msgid ""
+"The use of the `required` modifier ensures that\n"
+"you provide an explicit or inherited implementation of the initializer requirement\n"
+"on all subclasses of the conforming class,\n"
+"such that they also conform to the protocol."
+msgstr "使用 `required` 修饰符可以确保所有子类也必须提供此构造器实现，从而也能遵循协议。"
+
+#: LanguageGuide/Protocols.md:549
+msgid ""
+"For more information on required initializers,\n"
+"see <doc:Initialization#Required-Initializers>."
+msgstr "关于 `required` 构造器的更多内容，参考 <doc:Initialization#必要构造器>。"
+
+#: LanguageGuide/Protocols.md:598
+msgid ""
+"> Note: You don't need to mark protocol initializer implementations with the `required` modifier\n"
+"> on classes that are marked with the `final` modifier,\n"
+"> because final classes can't be subclassed.\n"
+"> For more about the `final` modifier, see <doc:Inheritance#Preventing-Overrides>."
+msgstr "> 注意: 如果类已经被标记为 `final`，那么不需要在协议构造器的实现中使用 `required` 修饰符，因为 `final` 类不能有子类。关于 `final` 修饰符的更多内容，参见 <doc:Inheritance#Preventing-Overrides>。"
+
+#: LanguageGuide/Protocols.md:619
+msgid ""
+"If a subclass overrides a designated initializer from a superclass,\n"
+"and also implements a matching initializer requirement from a protocol,\n"
+"mark the initializer implementation with both the `required` and `override` modifiers:"
+msgstr "如果一个子类重写了父类的指定构造器，并且该构造器满足了某个协议的构造器要求，那么该构造器的实现需要同时标注 `required` 和 `override` 修饰符："
+
+#: LanguageGuide/Protocols.md:665
+msgid "### Failable Initializer Requirements"
+msgstr "### 可失败构造器要求"
+
+#: LanguageGuide/Protocols.md:667
+msgid ""
+"Protocols can define failable initializer requirements for conforming types,\n"
+"as defined in <doc:Initialization#Failable-Initializers>."
+msgstr "协议还可以为遵循协议的类型定义可失败构造器要求，详见 <doc:Initialization#可失败构造器>。"
+
+#: LanguageGuide/Protocols.md:670
+msgid ""
+"A failable initializer requirement can be satisfied by\n"
+"a failable or nonfailable initializer on a conforming type.\n"
+"A nonfailable initializer requirement can be satisfied by\n"
+"a nonfailable initializer or an implicitly unwrapped failable initializer."
+msgstr "遵循协议的类型可以通过可失败构造器（`init?`）或非可失败构造器（`init`）来满足协议中定义的可失败构造器要求。协议中定义的非可失败构造器要求可以通过非可失败构造器（`init`）或隐式解包可失败构造器（`init!`）来满足。"
+
+#: LanguageGuide/Protocols.md:755
+msgid "## Protocols that Have Only Semantic Requirements"
+msgstr "## 仅有语义要求的协议"
+
+#: LanguageGuide/Protocols.md:757
+msgid ""
+"All of the example protocols above require some methods or properties,\n"
+"but a protocol declaration doesn't have to include any requirements.\n"
+"You can also use a protocol to describe *semantic* requirements ---\n"
+"that is, requirements about how values of those types behave\n"
+"and about operations that they support."
+msgstr "上面的所有示例协议都要求一些方法或属性，但协议声明不一定要包含任何要求。你还可以使用协议来描述*语义*要求——也就是关于这些类型的值如何行为以及它们支持哪些操作的要求。"
+
+#: LanguageGuide/Protocols.md:766
+msgid ""
+"The Swift standard library defines several protocols\n"
+"that don't have any required methods or properties:"
+msgstr "Swift 标准库定义了几个不包含任何必需方法或属性的协议："
+
+#: LanguageGuide/Protocols.md:769
+msgid ""
+"- [`Sendable`][] for values that can be shared across concurrency domains,\n"
+"  as discussed in <doc:Concurrency#Sendable-Types>.\n"
+"- [`Copyable`][] for values that Swift can copy\n"
+"  when you pass them to a function,\n"
+"  as discussed in <doc:Declarations#Borrowing-and-Consuming-Parameters>.\n"
+"- [`BitwiseCopyable`][] for values that can be copied, bit-by-bit."
+msgstr ""
+"- [`Sendable`][] 用于可以跨并发域共享的值，详见 <doc:Concurrency#Sendable-类型>。\n"
+"- [`Copyable`][] 用于 Swift 在传递给函数时可以复制的值，详见 <doc:Declarations#Borrowing-and-Consuming-Parameters>。\n"
+"- [`BitwiseCopyable`][] 用于可以按位复制的值。"
+
+#: LanguageGuide/Protocols.md:785
+msgid ""
+"For information about these protocols' requirements,\n"
+"see the overview in their documentation."
+msgstr "有关这些协议要求的信息，请参阅其文档中的概述。"
+
+#: LanguageGuide/Protocols.md:788
+msgid ""
+"You use the same syntax to adopt these protocols\n"
+"as you do to adopt other protocols.\n"
+"The only difference is that you don't include\n"
+"method or property declarations that implement the protocol's requirements.\n"
+"For example:"
+msgstr "你可以使用与遵循其他协议相同的语法来遵循这些协议。唯一的区别是你不需要包含实现协议要求的方法或属性声明。例如："
+
+#: LanguageGuide/Protocols.md:802
+msgid ""
+"The code above defines a new structure.\n"
+"Because `Copyable` has only semantic requirements,\n"
+"there isn't any code in the structure declaration to adopt the protocol.\n"
+"Similarly, because `BitwiseCopyable` has only semantic requirements,\n"
+"the extension that adopts that protocol has an empty body."
+msgstr "上面的代码定义了一个新的结构体。由于 `Copyable` 只有语义要求，因此结构体声明中不需要任何代码来遵循该协议。类似地，由于 `BitwiseCopyable` 只有语义要求，遵循该协议的扩展主体为空。"
+
+#: LanguageGuide/Protocols.md:808
+msgid ""
+"You usually don't need to write conformance to these protocols ---\n"
+"instead, Swift implicitly adds the conformance for you,\n"
+"as described in <doc:Protocols#Implicit-Conformance-to-a-Protocol>."
+msgstr "你通常不需要编写对这些协议的遵循——相反，Swift 会隐式地为你添加遵循，如 <doc:Protocols#对协议的隐式遵循> 中所述。"
+
+#: LanguageGuide/Protocols.md:814
+msgid "## Protocols as Types"
+msgstr "## 协议作为类型"
+
+#: LanguageGuide/Protocols.md:816
+msgid ""
+"Protocols don't actually implement any functionality themselves.\n"
+"Regardless, you can use a protocol as a type in your code."
+msgstr "协议本身并不实现任何功能。尽管如此，你仍然可以在代码中将协议用作类型。"
+
+#: LanguageGuide/Protocols.md:819
+msgid ""
+"The most common way to use a protocol as a type\n"
+"is to use a protocol as a generic constraint.\n"
+"Code with generic constraints can work with\n"
+"any type that conforms to the protocol,\n"
+"and the specific type is chosen by the code that uses the API.\n"
+"For example,\n"
+"when you call a function that takes an argument\n"
+"and that argument's type is generic,\n"
+"the caller chooses the type."
+msgstr "最常见的将协议用作类型的方式是将其用作泛型约束。具有泛型约束的代码可以与任何符合该协议的类型一起工作，具体的类型由使用该 API 的代码选择。例如，当你调用一个函数并传入一个参数，而该参数的类型是泛型时，调用者会选择具体的类型。"
+
+#: LanguageGuide/Protocols.md:829
+msgid ""
+"Code with an opaque type\n"
+"works with some type that conforms to the protocol.\n"
+"The underlying type is known at compile time,\n"
+"and the API implementation chooses that type,\n"
+"but that type's identity is hidden from clients of the API.\n"
+"Using an opaque type lets you prevent implementation details of an API\n"
+"from leaking through the layer of abstraction ---\n"
+"for example, by hiding the specific return type from a function,\n"
+"and only guaranteeing that the value conforms to a given protocol."
+msgstr "在代码中使用不透明类型时，可以与某个符合该协议的类型一起工作。底层类型在编译时是已知的，API 实现会选择该类型，但该类型的身份对 API 的使用方是隐藏的。使用不透明类型可以防止 API 的实现细节泄露到抽象层之外 —— 例如，通过隐藏函数的具体返回类型，并仅保证该值符合给定的协议。"
+
+#: LanguageGuide/Protocols.md:839
+msgid ""
+"Code with a boxed protocol type\n"
+"works with any type, chosen at runtime, that conforms to the protocol.\n"
+"To support this runtime flexibility,\n"
+"Swift adds a level of indirection when necessary ---\n"
+"known as a *box*,\n"
+"which has a performance cost.\n"
+"Because of this flexibility,\n"
+"Swift doesn't know the underlying type at compile time,\n"
+"which means you can access only the members\n"
+"that are required by the protocol.\n"
+"Accessing any other APIs on the underlying type\n"
+"requires casting at runtime."
+msgstr "代码使用装箱（boxed）的协议类型时，可以与任何在运行时选择的、符合该协议的类型一起工作。为了支持这种运行时的灵活性，Swift 在必要时会添加一个间接层 —— 称为 **箱子（box）**，这会带来性能开销。由于这种灵活性，Swift 在编译时无法知道底层类型，这意味着你只能访问协议所要求的成员。要访问底层类型的任何其他 API，都需要在运行时进行类型转换。"
+
+#: LanguageGuide/Protocols.md:852
+msgid ""
+"For information about using protocols as generic constraints,\n"
+"see <doc:Generics>.\n"
+"For information about opaque types, and boxed protocol types,\n"
+"see <doc:OpaqueTypes>."
+msgstr "关于使用协议作为泛型约束的信息，参考 <doc:Generics>。关于不透明类型和封装协议类型的信息，参考 <doc:OpaqueTypes>。"
+
+#: LanguageGuide/Protocols.md:870
+msgid "## Delegation"
+msgstr "## 代理"
+
+#: LanguageGuide/Protocols.md:872
+msgid ""
+"*Delegation* is a design pattern that enables\n"
+"a class or structure to hand off (or *delegate*)\n"
+"some of its responsibilities to an instance of another type.\n"
+"This design pattern is implemented by defining\n"
+"a protocol that encapsulates the delegated responsibilities,\n"
+"such that a conforming type (known as a delegate)\n"
+"is guaranteed to provide the functionality that has been delegated.\n"
+"Delegation can be used to respond to a particular action,\n"
+"or to retrieve data from an external source without needing to know\n"
+"the underlying type of that source."
+msgstr "**代理（Delegate）** 是一种设计模式，它允许类或结构体将一些需要它们负责的功能代理给其他类型的实例。代理模式的实现很简单：定义协议来封装那些需要被代理的功能，这样就能确保遵循协议的类型能提供这些功能。代理模式可以用来响应特定的动作，或者接收外部数据源提供的数据，而无需关心外部数据源的类型。"
+
+#: LanguageGuide/Protocols.md:883
+msgid ""
+"The example below defines a dice game\n"
+"and a nested protocol for a delegate\n"
+"that tracks the game's progress:"
+msgstr ""
+"下面的例子定义了两个基于骰子游戏的协议：\n"
+"以下示例定义了一个骰子游戏，以及一个用于跟踪游戏进度的嵌套协议："
+
+#: LanguageGuide/Protocols.md:925
+msgid ""
+"The `DiceGame` class implements a game where\n"
+"each player takes a turn rolling dice,\n"
+"and the player who rolls the highest number wins the round.\n"
+"It uses a linear congruential generator\n"
+"from the example earlier in the chapter,\n"
+"to generate random numbers for dice rolls."
+msgstr "`DiceGame` 类实现了一个游戏，每个玩家轮流掷骰子，掷出最高点数的玩家赢得该轮。它使用前文中示例中的线性同余生成器来生成骰子掷出的随机数。"
+
+#: LanguageGuide/Protocols.md:932
+msgid ""
+"The `DiceGame.Delegate` protocol can be adopted\n"
+"to track the progress of a dice game.\n"
+"Because the `DiceGame.Delegate` protocol\n"
+"is always used in the context of a dice game,\n"
+"it's nested inside of the `DiceGame` class.\n"
+"Protocols can be nested\n"
+"inside of type declarations like structures and classes,\n"
+"as long as the outer declaration isn't generic.\n"
+"For information about nesting types, see <doc:NestedTypes>."
+msgstr "`DiceGame.Delegate` 协议可用于跟踪骰子游戏的进度。由于 `DiceGame.Delegate` 协议总是在骰子游戏的上下文中使用，因此它被嵌套在 `DiceGame` 类内部。协议可以嵌套在类型声明（如结构体和类）内部，只要外部声明不是泛型。关于嵌套类型的更多信息，参见 <doc:NestedTypes>。"
+
+#: LanguageGuide/Protocols.md:942
+msgid ""
+"To prevent strong reference cycles,\n"
+"delegates are declared as weak references.\n"
+"For information about weak references,\n"
+"see <doc:AutomaticReferenceCounting#Strong-Reference-Cycles-Between-Class-Instances>.\n"
+"Marking the protocol as class-only\n"
+"lets the `DiceGame` class\n"
+"declare that its delegate must use a weak reference.\n"
+"A class-only protocol\n"
+"is marked by its inheritance from `AnyObject`,\n"
+"as discussed in <doc:Protocols#Class-Only-Protocols>."
+msgstr "为了防止强引用循环，代理被声明为弱引用。关于弱引用的更多信息，参见 <doc:AutomaticReferenceCounting#类实例之间的强引用循环>。将协议标记为 class-only 允许 `DiceGame` 类声明其代理必须使用弱引用。一个 class-only 协议通过继承自 `AnyObject` 来标记，如 <doc:Protocols#类专属的协议> 中所述。"
+
+#: LanguageGuide/Protocols.md:953
+msgid ""
+"`DiceGame.Delegate` provides three methods for tracking the progress of a game.\n"
+"These three methods are incorporated into the game logic\n"
+"in the `play(rounds:)` method above.\n"
+"The `DiceGame` class calls its delegate methods when\n"
+"a new game starts, a new turn begins, or the game ends."
+msgstr "`DiceGame.Delegate` 提供了三个方法来跟踪游戏的进度。这三个方法被整合到上面的 `play(rounds:)` 方法的游戏逻辑中。当新游戏开始、新回合开始或游戏结束时，`DiceGame` 类会调用它的代理方法。"
+
+#: LanguageGuide/Protocols.md:959
+msgid ""
+"Because the `delegate` property is an *optional* `DiceGame.Delegate`,\n"
+"the `play(rounds:)` method uses optional chaining each time it calls a method on the delegate,\n"
+"as discussed in <doc:OptionalChaining>.\n"
+"If the `delegate` property is nil,\n"
+"these delegate calls are ignored.\n"
+"If the `delegate` property is non-nil,\n"
+"the delegate methods are called,\n"
+"and are passed the `DiceGame` instance as a parameter."
+msgstr "因为 `delegate` 属性是 **可选的** `DiceGame.Delegate`，所以 `play(rounds:)` 方法在每次调用代理方法时都使用可选链，如 <doc:OptionalChaining> 中所述。如果 `delegate` 属性为 nil，这些代理调用将被忽略。如果 `delegate` 属性不为 nil，则会调用代理方法，并将 `DiceGame` 实例作为参数传递。"
+
+#: LanguageGuide/Protocols.md:968
+msgid ""
+"This next example shows a class called `DiceGameTracker`,\n"
+"which adopts the `DiceGame.Delegate` protocol:"
+msgstr "下一个示例展示了一个名为 `DiceGameTracker` 的类，它遵循了 `DiceGame.Delegate` 协议："
+
+#: LanguageGuide/Protocols.md:1003
+msgid ""
+"The `DiceGameTracker` class implements all three methods\n"
+"that are required by the `DiceGame.Delegate` protocol.\n"
+"It uses these methods to zero out both players' scores\n"
+"at the start of a new game,\n"
+"to update their scores at the end of each round,\n"
+"and to announce a winner at the end of the game."
+msgstr "`DiceGameTracker` 类实现了 `DiceGame.Delegate` 协议要求的所有三个方法。它通过这些方法在新游戏开始时将两个玩家的分数清零，在每轮结束时更新他们的分数，以及在游戏结束时宣布获胜者。"
+
+#: LanguageGuide/Protocols.md:1010
+msgid "Here's how `DiceGame` and `DiceGameTracker` look in action:"
+msgstr "以下是 `DiceGame` 和 `DiceGameTracker` 的实际运行情况:"
+
+#: LanguageGuide/Protocols.md:1024
+msgid "## Adding Protocol Conformance with an Extension"
+msgstr "## 在扩展里添加协议遵循"
+
+#: LanguageGuide/Protocols.md:1026
+msgid ""
+"You can extend an existing type to adopt and conform to a new protocol,\n"
+"even if you don't have access to the source code for the existing type.\n"
+"Extensions can add new properties, methods, and subscripts to an existing type,\n"
+"and are therefore able to add any requirements that a protocol may demand.\n"
+"For more about extensions, see <doc:Extensions>."
+msgstr "即便无法修改源代码，你依然可以通过扩展令已有类型采用并遵循协议。扩展可以为已有类型添加属性、方法、下标以及构造器，因此可以符合协议中可能需要的任意要求。关于扩展的更多详情，参见 <doc:Extensions>。"
+
+#: LanguageGuide/Protocols.md:1032
+msgid ""
+"> Note: Existing instances of a type automatically adopt and conform to a protocol\n"
+"> when that conformance is added to the instance's type in an extension."
+msgstr "> 注意: 当一个协议的遵循被添加到实例类型的扩展中时，现有的实例会自动采用并遵循该协议。"
+
+#: LanguageGuide/Protocols.md:1035
+msgid ""
+"For example, this protocol, called `TextRepresentable`, can be implemented by\n"
+"any type that has a way to be represented as text.\n"
+"This might be a description of itself, or a text version of its current state:"
+msgstr "例如下面这个 `TextRepresentable` 协议，任何想要通过文本表示一些内容的类型都可以实现该协议。这些想要表示的内容可以是实例本身的描述，也可以是实例当前状态的文本描述："
+
+#: LanguageGuide/Protocols.md:1055
+msgid "The `Dice` class from above can be extended to adopt and conform to `TextRepresentable`:"
+msgstr "上面提到的 `Dice` 类可以被扩展以采用并遵循 `TextRepresentable` 协议："
+
+#: LanguageGuide/Protocols.md:1083
+msgid ""
+"This extension adopts the new protocol in exactly the same way\n"
+"as if `Dice` had provided it in its original implementation.\n"
+"The protocol name is provided after the type name, separated by a colon,\n"
+"and an implementation of all requirements of the protocol\n"
+"is provided within the extension's curly braces."
+msgstr "这个扩展遵循新协议的方式，与 `Dice` 在原始实现中遵循协议的效果完全相同。协议名称写在类型名之后，以冒号隔开，然后在扩展的大括号内实现协议的所有要求。"
+
+#: LanguageGuide/Protocols.md:1089
+msgid "Any `Dice` instance can now be treated as `TextRepresentable`:"
+msgstr "现在所有 `Dice` 的实例都可以被看做 `TextRepresentable` 类型："
+
+#: LanguageGuide/Protocols.md:1107
+msgid ""
+"Similarly, the `SnakesAndLadders` game class can be extended to\n"
+"adopt and conform to the `TextRepresentable` protocol:"
+msgstr "同样，`SnakesAndLadders` 类也可以通过扩展来适配和遵循 `TextRepresentable` 协议："
+
+#: LanguageGuide/Protocols.md:1134
+msgid "### Conditionally Conforming to a Protocol"
+msgstr "### 有条件地遵循协议"
+
+#: LanguageGuide/Protocols.md:1136
+msgid ""
+"A generic type may be able to satisfy the requirements of a protocol\n"
+"only under certain conditions,\n"
+"such as when the type's generic parameter conforms to the protocol.\n"
+"You can make a generic type conditionally conform to a protocol\n"
+"by listing constraints when extending the type.\n"
+"Write these constraints after the name of the protocol you're adopting\n"
+"by writing a generic `where` clause.\n"
+"For more about generic `where` clauses, see <doc:Generics#Generic-Where-Clauses>."
+msgstr "泛型类型可能只在某些情况下满足一个协议的要求，比如当类型的泛型形式参数遵循对应协议时。你可以通过在扩展类型时列出限制让泛型类型有条件地遵循某协议。在你采用协议的名字后面写泛型 `where` 分句。更多关于泛型 `where` 分句，参见 <doc:Generics#泛型-Where-语句>。"
+
+#: LanguageGuide/Protocols.md:1145
+msgid ""
+"The following extension\n"
+"makes `Array` instances conform to the `TextRepresentable` protocol\n"
+"whenever they store elements of a type that conforms to `TextRepresentable`."
+msgstr "下面的扩展让 `Array` 类型只要在存储遵循 `TextRepresentable` 协议的元素时，就遵循 `TextRepresentable` 协议。"
+
+#: LanguageGuide/Protocols.md:1177
+msgid "### Declaring Protocol Adoption with an Extension"
+msgstr "### 在扩展里声明协议遵循"
+
+#: LanguageGuide/Protocols.md:1179
+msgid ""
+"If a type already conforms to all of the requirements of a protocol,\n"
+"but hasn't yet stated that it adopts that protocol,\n"
+"you can make it adopt the protocol with an empty extension:"
+msgstr "当一个类型已经遵循了某个协议中的所有要求，却还没有声明遵循该协议时，可以通过空的扩展来让它遵循该协议："
+
+#: LanguageGuide/Protocols.md:1207
+msgid "Instances of `Hamster` can now be used wherever `TextRepresentable` is the required type:"
+msgstr "从现在起，`Hamster` 的实例可以作为 `TextRepresentable` 类型使用："
+
+#: LanguageGuide/Protocols.md:1227
+msgid ""
+"> Note: Types don't automatically adopt a protocol just by satisfying its requirements.\n"
+"> They must always explicitly declare their adoption of the protocol."
+msgstr "> 注意: 即使满足了协议的所有要求，类型也不会自动遵循协议，必须显式地遵循协议。"
+
+#: LanguageGuide/Protocols.md:1230
+msgid "## Adopting a Protocol Using a Synthesized Implementation"
+msgstr "## 使用合成实现来遵循协议"
+
+#: LanguageGuide/Protocols.md:1232
+msgid ""
+"Swift can automatically provide the protocol conformance\n"
+"for `Equatable`, `Hashable`, and `Comparable`\n"
+"in many simple cases.\n"
+"Using this synthesized implementation\n"
+"means you don't have to write repetitive boilerplate code\n"
+"to implement the protocol requirements yourself."
+msgstr "Swift 可以在很多简单场景下自动提供遵循 `Equatable`、`Hashable` 和 `Comparable` 协议的实现。在使用这些合成实现之后，无需再编写重复的样板代码来实现这些协议所要求的方法。"
+
+#: LanguageGuide/Protocols.md:1262
+msgid ""
+"Swift provides a synthesized implementation of `Equatable`\n"
+"for the following kinds of custom types:"
+msgstr "Swift 为以下几种自定义类型提供了 `Equatable` 协议的合成实现："
+
+#: LanguageGuide/Protocols.md:1265
+msgid ""
+"- Structures that have only stored properties that conform to the `Equatable` protocol\n"
+"- Enumerations that have only associated types that conform to the `Equatable` protocol\n"
+"- Enumerations that have no associated types"
+msgstr ""
+"- 只包含遵循 `Equatable` 协议的存储属性的结构体\n"
+"- 只包含遵循 `Equatable` 协议的关联类型的枚举\n"
+"- 没有任何关联类型的枚举"
+
+#: LanguageGuide/Protocols.md:1269
+msgid ""
+"To receive a synthesized implementation of `==`,\n"
+"declare conformance to `Equatable`\n"
+"in the file that contains the original declaration,\n"
+"without implementing an `==` operator yourself.\n"
+"The `Equatable` protocol provides a default implementation of `!=`."
+msgstr "在包含类型原始声明的文件中声明对 `Equatable` 协议的遵循，可以得到 `==` 操作符的合成实现，且无需自己编写任何关于 `==` 的实现代码。`Equatable` 协议同时包含 `!=` 操作符的默认实现。"
+
+#: LanguageGuide/Protocols.md:1275
+msgid ""
+"The example below defines a `Vector3D` structure\n"
+"for a three-dimensional position vector `(x, y, z)`,\n"
+"similar to the `Vector2D` structure.\n"
+"Because the `x`, `y`, and `z` properties are all of an `Equatable` type,\n"
+"`Vector3D` receives synthesized implementations\n"
+"of the equivalence operators."
+msgstr "下面的例子中定义了一个 `Vector3D` 结构体来表示一个类似 `Vector2D` 的三维向量 `(x, y, z)`。由于 `x`、`y` 和 `z` 都是满足 `Equatable` 的类型，`Vector3D` 可以得到等价运算符的合成实现。"
+
+#: LanguageGuide/Protocols.md:1321
+msgid ""
+"Swift provides a synthesized implementation of `Hashable`\n"
+"for the following kinds of custom types:"
+msgstr "Swift 为以下几种自定义类型提供了 `Hashable` 协议的合成实现："
+
+#: LanguageGuide/Protocols.md:1324
+msgid ""
+"- Structures that have only stored properties that conform to the `Hashable` protocol\n"
+"- Enumerations that have only associated types that conform to the `Hashable` protocol\n"
+"- Enumerations that have no associated types"
+msgstr ""
+"- 只包含遵循 `Hashable` 协议的存储属性的结构体\n"
+"- 只包含遵循 `Hashable` 协议的关联类型的枚举\n"
+"- 没有任何关联类型的枚举"
+
+#: LanguageGuide/Protocols.md:1328
+msgid ""
+"To receive a synthesized implementation of `hash(into:)`,\n"
+"declare conformance to `Hashable`\n"
+"in the file that contains the original declaration,\n"
+"without implementing a `hash(into:)` method yourself."
+msgstr "在包含类型原始声明的文件中声明对 `Hashable` 协议的遵循，可以得到 `hash(into:)` 的合成实现，且无需自己编写任何关于 `hash(into:)` 的实现代码。"
+
+#: LanguageGuide/Protocols.md:1333
+msgid ""
+"Swift provides a synthesized implementation of `Comparable`\n"
+"for enumerations that don't have a raw value.\n"
+"If the enumeration has associated types,\n"
+"they must all conform to the `Comparable` protocol.\n"
+"To receive a synthesized implementation of `<`,\n"
+"declare conformance to `Comparable`\n"
+"in the file that contains the original enumeration declaration,\n"
+"without implementing a `<` operator yourself.\n"
+"The `Comparable` protocol's default implementation\n"
+"of `<=`, `>`, and `>=` provides the remaining comparison operators."
+msgstr "Swift 为没有原始值的枚举类型提供了 `Comparable` 协议的合成实现。如果枚举类型包含关联类型，那这些关联类型也必须同时遵循 `Comparable` 协议。在包含原始枚举类型声明的文件中声明其对 `Comparable` 协议的遵循，可以得到 `<` 操作符的合成实现，且无需自己编写任何关于 `<` 的实现代码。`Comparable` 协议同时包含 `<=`、`>` 和 `>=` 操作符的默认实现。"
+
+#: LanguageGuide/Protocols.md:1344
+msgid ""
+"The example below defines a `SkillLevel` enumeration\n"
+"with cases for beginners, intermediates, and experts.\n"
+"Experts are additionally ranked by the number of stars they have."
+msgstr "下面的例子中定义了 `SkillLevel` 枚举类型，其中定义了 beginner（初学者）、intermediate（中级）和 expert（专家）三种类型，专家类型会由额外的 stars（星级）数量来进行排名。"
+
+#: LanguageGuide/Protocols.md:1430
+msgid "## Implicit Conformance to a Protocol"
+msgstr "## 对协议的隐式遵循"
+
+#: LanguageGuide/Protocols.md:1432
+msgid ""
+"Some protocols are so common that you would write them\n"
+"almost every time you declare a new type.\n"
+"For the following protocols,\n"
+"Swift automatically infers the conformance\n"
+"when you define a type that implements the protocol's requirements,\n"
+"so you don't have to write them yourself:"
+msgstr "有些协议非常常见，以至于你几乎在每次声明新类型时都会编写它们。对于以下协议，当你定义一个实现协议要求的类型时，Swift 会自动推断其遵循性，因此你不必自己编写："
+
+#: LanguageGuide/Protocols.md:1448
+msgid ""
+"You can still write the conformance explicitly,\n"
+"but it doesn't change how your code behaves.\n"
+"To suppress an implicit conformance,\n"
+"write a tilde (`~`) before the protocol name in the conformance list:"
+msgstr "你仍然可以显式编写遵循声明，但这不会改变代码的行为方式。要抑制隐式遵循，在遵循列表中的协议名称前写一个波浪号（`~`）："
+
+#: LanguageGuide/Protocols.md:1467
+msgid ""
+"The code above shows part of a wrapper around POSIX file descriptors.\n"
+"The `FileDescriptor` structure\n"
+"satisfies all of the requirements of the `Sendable` protocol,\n"
+"which normally makes it sendable.\n"
+"However,\n"
+"writing `~Sendable` suppresses this implicit conformance.\n"
+"Even though file descriptors use integers\n"
+"to identify and interact with open files,\n"
+"and integer values are sendable,\n"
+"making it nonsendable can help avoid certain kinds of bugs."
+msgstr "上面的代码显示了 POSIX 文件描述符包装器的一部分。`FileDescriptor` 结构体满足 `Sendable` 协议的所有要求，这通常会使其可发送。然而，编写 `~Sendable` 会抑制这种隐式遵循。即使文件描述符使用整数来标识和与打开的文件交互，并且整数值是可发送的，使其不可发送可以帮助避免某些类型的错误。"
+
+#: LanguageGuide/Protocols.md:1478
+msgid ""
+"Another way to suppress implicit conformance\n"
+"is with an extension that you mark as unavailable:"
+msgstr "抑制隐式遵循的另一种方式是使用标记为不可用的扩展："
+
+#: LanguageGuide/Protocols.md:1504
+msgid ""
+"When you write `~Sendable` in one place in your code,\n"
+"as in the previous example,\n"
+"code elsewhere in your program can still\n"
+"extend the `FileDescriptor` type to add `Sendable` conformance.\n"
+"In contrast,\n"
+"the unavailable extension in this example\n"
+"suppresses the implicit conformance to `Sendable`\n"
+"and also prevents any extensions elsewhere in your code\n"
+"from adding `Sendable` conformance to the type."
+msgstr "当你在代码中的某处编写 `~Sendable` 时（如前面的示例所示），代码的其他地方仍然可以扩展 `FileDescriptor` 类型以添加 `Sendable` 遵循。相反，此示例中的不可用扩展会抑制对 `Sendable` 的隐式遵循，并且还会阻止代码中其他任何地方的扩展向该类型添加 `Sendable` 遵循。"
+
+#: LanguageGuide/Protocols.md:1514
+msgid ""
+"> Note:\n"
+"> In addition to the protocols discussed above,\n"
+"> distributed actors implicitly conform to the [`Codable`][] protocol."
+msgstr "> 注意: 除了上面讨论的协议之外，分布式 actor 还隐式遵循 [`Codable`][] 协议。"
+
+#: LanguageGuide/Protocols.md:1520
+msgid "## Collections of Protocol Types"
+msgstr "## 协议类型的集合"
+
+#: LanguageGuide/Protocols.md:1522
+msgid ""
+"A protocol can be used as the type to be stored in\n"
+"a collection such as an array or a dictionary,\n"
+"as mentioned in <doc:Protocols#Protocols-as-Types>.\n"
+"This example creates an array of `TextRepresentable` things:"
+msgstr "协议类型可以在数组或者字典这样的集合中使用，在 <doc:Protocols#协议作为类型> 提到了这样的用法。下面的例子创建了一个元素类型为 `TextRepresentable` 的数组："
+
+#: LanguageGuide/Protocols.md:1539
+msgid ""
+"It's now possible to iterate over the items in the array,\n"
+"and print each item's textual description:"
+msgstr "现在可以遍历 `things` 数组，并打印每个元素的文本表示："
+
+#: LanguageGuide/Protocols.md:1564
+msgid ""
+"Note that the `thing` constant is of type `TextRepresentable`.\n"
+"It's not of type `Dice`, or `DiceGame`, or `Hamster`,\n"
+"even if the actual instance behind the scenes is of one of those types.\n"
+"Nonetheless, because it's of type `TextRepresentable`,\n"
+"and anything that's `TextRepresentable` is known to have a `textualDescription` property,\n"
+"it's safe to access `thing.textualDescription` each time through the loop."
+msgstr "注意 `thing` 常量是 `TextRepresentable` 类型而不是 `Dice`，`DiceGame`，`Hamster` 等类型，即使实例在幕后确实是这些类型中的一种。由于 `thing` 是 `TextRepresentable` 类型，任何 `TextRepresentable` 的实例都有一个 `textualDescription` 属性，所以在每次循环中可以安全地访问 `thing.textualDescription`。"
+
+#: LanguageGuide/Protocols.md:1571
+msgid "## Protocol Inheritance"
+msgstr "## 协议的继承"
+
+#: LanguageGuide/Protocols.md:1573
+msgid ""
+"A protocol can *inherit* one or more other protocols\n"
+"and can add further requirements on top of the requirements it inherits.\n"
+"The syntax for protocol inheritance is similar to the syntax for class inheritance,\n"
+"but with the option to list multiple inherited protocols, separated by commas:"
+msgstr "协议能够 **继承（inherit）** 一个或多个其他协议，可以在继承的协议的基础上增加新的要求。协议的继承语法与类的继承相似，多个被继承的协议间用逗号分隔："
+
+#: LanguageGuide/Protocols.md:1596
+msgid ""
+"Here's an example of a protocol that inherits\n"
+"the `TextRepresentable` protocol from above:"
+msgstr "如下所示，`PrettyTextRepresentable` 协议继承了上面提到的 `TextRepresentable` 协议："
+
+#: LanguageGuide/Protocols.md:1615
+msgid ""
+"This example defines a new protocol, `PrettyTextRepresentable`,\n"
+"which inherits from `TextRepresentable`.\n"
+"Anything that adopts `PrettyTextRepresentable` must satisfy all of the requirements\n"
+"enforced by `TextRepresentable`,\n"
+"*plus* the additional requirements enforced by `PrettyTextRepresentable`.\n"
+"In this example, `PrettyTextRepresentable` adds a single requirement\n"
+"to provide a gettable property called `prettyTextualDescription` that returns a `String`."
+msgstr "例子中定义了一个新的协议 `PrettyTextRepresentable`，它继承自 `TextRepresentable` 协议。任何遵循 `PrettyTextRepresentable` 协议的类型，除了必须满足 `TextRepresentable` 协议的要求，**还要** 额外满足 `PrettyTextRepresentable` 协议的要求。在这个例子中，`PrettyTextRepresentable` 协议额外要求遵循协议的类型提供一个返回值为 `String` 类型的 `prettyTextualDescription` 属性。"
+
+#: LanguageGuide/Protocols.md:1623
+msgid "The `SnakesAndLadders` class can be extended to adopt and conform to `PrettyTextRepresentable`:"
+msgstr "如下所示，扩展 `SnakesAndLadders`，使其采用并遵循 `PrettyTextRepresentable` 协议："
+
+#: LanguageGuide/Protocols.md:1667
+msgid ""
+"This extension states that it adopts the `PrettyTextRepresentable` protocol\n"
+"and provides an implementation of the `prettyTextualDescription` property\n"
+"for the `SnakesAndLadders` type.\n"
+"Anything that's `PrettyTextRepresentable` must also be `TextRepresentable`,\n"
+"and so the implementation of `prettyTextualDescription` starts\n"
+"by accessing the `textualDescription` property\n"
+"from the `TextRepresentable` protocol to begin an output string.\n"
+"It appends a colon and a line break,\n"
+"and uses this as the start of its pretty text representation.\n"
+"It then iterates through the array of board squares,\n"
+"and appends a geometric shape to represent the contents of each square:"
+msgstr "上述扩展令 `SnakesAndLadders` 遵循了 `PrettyTextRepresentable` 协议，并提供了协议要求的 `prettyTextualDescription` 属性。每个 `PrettyTextRepresentable` 类型同时也是 `TextRepresentable` 类型，所以在 `prettyTextualDescription` 的实现中，可以访问 `textualDescription` 属性，然后拼接上冒号和换行符，接着遍历数组中的元素，拼接一个几何图形来表示每个棋盘方格的内容："
+
+#: LanguageGuide/Protocols.md:1679
+msgid ""
+"- If the square's value is greater than `0`, it's the base of a ladder,\n"
+"  and is represented by `▲`.\n"
+"- If the square's value is less than `0`, it's the head of a snake,\n"
+"  and is represented by `▼`.\n"
+"- Otherwise, the square's value is `0`, and it's a “free” square,\n"
+"  represented by `○`."
+msgstr ""
+"- 当从数组中取出的元素的值大于 `0` 时，用 `▲` 表示。\n"
+"- 当从数组中取出的元素的值小于 `0` 时，用 `▼` 表示。\n"
+"- 当从数组中取出的元素的值等于 `0` 时，用 `○` 表示。"
+
+#: LanguageGuide/Protocols.md:1686
+msgid ""
+"The `prettyTextualDescription` property can now be used to print a pretty text description\n"
+"of any `SnakesAndLadders` instance:"
+msgstr "现在可以使用 `prettyTextualDescription` 属性来打印任意 `SnakesAndLadders` 实例的漂亮文本描述："
+
+#: LanguageGuide/Protocols.md:1705
+msgid "## Class-Only Protocols"
+msgstr "## 类专属的协议"
+
+#: LanguageGuide/Protocols.md:1707
+msgid ""
+"You can limit protocol adoption to class types (and not structures or enumerations)\n"
+"by adding the `AnyObject` protocol to a protocol's inheritance list."
+msgstr "你通过添加 `AnyObject` 关键字到协议的继承列表，就可以限制协议只能被类类型遵循（而不能是结构体类型或者枚举类型）。"
+
+#: LanguageGuide/Protocols.md:1727
+msgid ""
+"In the example above, `SomeClassOnlyProtocol` can only be adopted by class types.\n"
+"It's a compile-time error to write a structure or enumeration definition\n"
+"that tries to adopt `SomeClassOnlyProtocol`."
+msgstr "在以上例子中，协议 `SomeClassOnlyProtocol` 只能被类类型遵循。如果尝试让结构体或枚举类型遵循 `SomeClassOnlyProtocol`，则会导致编译时错误。"
+
+#: LanguageGuide/Protocols.md:1731
+msgid ""
+"> Note: Use a class-only protocol when the behavior defined by that protocol's requirements\n"
+"> assumes or requires that a conforming type has\n"
+"> reference semantics rather than value semantics.\n"
+"> For more about reference and value semantics,\n"
+"> see <doc:ClassesAndStructures#Structures-and-Enumerations-Are-Value-Types>\n"
+"> and <doc:ClassesAndStructures#Classes-Are-Reference-Types>."
+msgstr "> 注意: 当协议定义的要求需要遵循协议的类型必须是引用语义而非值语义时，应该使用类类型专属协议。关于引用语义和值语义的更多内容，参见 <doc:ClassesAndStructures#结构体和枚举是值类型> 和 <doc:ClassesAndStructures#类是引用类型>。"
+
+#: LanguageGuide/Protocols.md:1753
+msgid ""
+"You can also name a specific class in a protocol's inheritance list\n"
+"to require that all conforming types are subclasses of that class."
+msgstr "你也可以在协议的继承列表中指定一个具体的类，以要求所有遵循该协议的类型都是这个类的子类。"
+
+#: LanguageGuide/Protocols.md:1818
+msgid ""
+"In the example above, `Widget` can only be adopted by subclasses of `Renderer`.\n"
+"Because the protocol guarantees that every conforming type is a `Renderer` subclass,\n"
+"the `Widget` protocol extension can call `render(_:)` directly.\n"
+"A superclass requirement is more restrictive than using `AnyObject`:\n"
+"it limits conformance to a specific class hierarchy,\n"
+"not just any class type.\n"
+"Use this when the protocol's implementation\n"
+"depends on the concrete behavior of a particular base class."
+msgstr "在上面的例子中，`Widget` 只能被 `Renderer` 的子类采纳。因为协议保证了每个遵循它的类型都是 `Renderer` 的子类，所以 `Widget` 的协议扩展可以直接调用 `render(_:)`。父类要求比使用 `AnyObject` 的限制更严格：它把遵循限定在一个特定的类层次结构中，而不仅仅是任意类类型。当协议的实现依赖于某个特定基类的具体行为时，就使用这种方式。"
+
+#: LanguageGuide/Protocols.md:1827
+msgid "## Protocol Composition"
+msgstr "## 协议组合"
+
+#: LanguageGuide/Protocols.md:1829
+msgid ""
+"It can be useful to require a type to conform to multiple protocols at the same time.\n"
+"You can combine multiple protocols into a single requirement\n"
+"with a *protocol composition*.\n"
+"Protocol compositions behave as if you\n"
+"defined a temporary local protocol that has the combined requirements\n"
+"of all protocols in the composition.\n"
+"Protocol compositions don't define any new protocol types."
+msgstr "要求一个类型同时遵循多个协议是很有用的。你可以使用 **协议组合** 来组合多个协议到一个要求里。协议组合的行为就和你定义的临时局部协议一样，拥有组合中所有协议的需求。协议组合不定义任何新的协议类型。"
+
+#: LanguageGuide/Protocols.md:1837
+msgid ""
+"Protocol compositions have the form `SomeProtocol & AnotherProtocol`.\n"
+"You can list as many protocols as you need,\n"
+"separating them with ampersands (`&`).\n"
+"In addition to its list of protocols,\n"
+"a protocol composition can also contain one class type,\n"
+"which you can use to specify a required superclass."
+msgstr "协议组合使用 `SomeProtocol & AnotherProtocol` 的形式。你可以列举任意数量的协议，用和符号（`&`）分开。除了协议列表，协议组合也能包含类类型，这允许你标明一个需要的父类。"
+
+#: LanguageGuide/Protocols.md:1844
+msgid ""
+"Here's an example that combines two protocols called `Named` and `Aged`\n"
+"into a single protocol composition requirement on a function parameter:"
+msgstr "下面的例子中，将 `Named` 和 `Aged` 两个协议按照上述语法组合成一个协议，作为函数参数的类型："
+
+#: LanguageGuide/Protocols.md:1889
+msgid ""
+"In this example,\n"
+"the `Named` protocol\n"
+"has a single requirement for a gettable `String` property called `name`.\n"
+"The `Aged` protocol\n"
+"has a single requirement for a gettable `Int` property called `age`.\n"
+"Both protocols are adopted by a structure called `Person`."
+msgstr "在这个例子中，`Named` 协议包含 `String` 类型的 `name` 属性。`Aged` 协议包含 `Int` 类型的 `age` 属性。`Person` 结构体遵循了这两个协议。"
+
+#: LanguageGuide/Protocols.md:1896
+msgid ""
+"The example also defines a `wishHappyBirthday(to:)` function.\n"
+"The type of the `celebrator` parameter is `Named & Aged`,\n"
+"which means “any type that conforms to both the `Named` and `Aged` protocols.”\n"
+"It doesn't matter which specific type is passed to the function,\n"
+"as long as it conforms to both of the required protocols."
+msgstr "这个例子中也定义了一个 `wishHappyBirthday(to:)` 函数，其形参 `celebrator` 的类型为 `Named & Aged`，这意味着“任何同时遵循 `Named` 和 `Aged` 协议的类型”。它不关心传入函数的具体类型，只要该类型遵循这两个协议即可。"
+
+#: LanguageGuide/Protocols.md:1902
+msgid ""
+"The example then creates a new `Person` instance called `birthdayPerson`\n"
+"and passes this new instance to the `wishHappyBirthday(to:)` function.\n"
+"Because `Person` conforms to both protocols, this call is valid,\n"
+"and the `wishHappyBirthday(to:)` function can print its birthday greeting."
+msgstr "这个例子随后创建了一个名为 `birthdayPerson` 的 `Person` 的实例，作为参数传递给了 `wishHappyBirthday(to:)` 函数。因为 `Person` 同时遵循这两个协议，所以这个参数合法，`wishHappyBirthday(to:)` 函数就能打印生日问候语。"
+
+#: LanguageGuide/Protocols.md:1907
+msgid ""
+"Here's an example that combines\n"
+"the `Named` protocol from the previous example\n"
+"with a `Location` class:"
+msgstr "这里有一个例子：将 `Location` 类和前面的 `Named` 协议进行组合："
+
+#: LanguageGuide/Protocols.md:1965
+msgid ""
+"The `beginConcert(in:)` function takes\n"
+"a parameter of type `Location & Named`,\n"
+"which means \"any type that's a subclass of `Location`\n"
+"and that conforms to the `Named` protocol.\"\n"
+"In this case, `City` satisfies both requirements."
+msgstr "`beginConcert(in:)` 函数接受一个类型为 `Location & Named` 的参数，这意味着“任何 `Location` 的子类，并且遵循 `Named` 协议”。在这个例子中，`City` 就满足这样的条件。"
+
+#: LanguageGuide/Protocols.md:1971
+msgid ""
+"Passing `birthdayPerson` to the `beginConcert(in:)` function\n"
+"is invalid because `Person` isn't a subclass of `Location`.\n"
+"Likewise,\n"
+"if you made a subclass of `Location`\n"
+"that didn't conform to the `Named` protocol,\n"
+"calling `beginConcert(in:)` with an instance of that type\n"
+"is also invalid."
+msgstr "将 `birthdayPerson` 传入 `beginConcert(in:)` 函数是不合法的，因为 `Person` 不是 `Location` 的子类。同理，如果你新建一个类继承于 `Location`，但是没有遵循 `Named` 协议，用这个类的实例去调用 `beginConcert(in:)` 函数也是不合法的。"
+
+#: LanguageGuide/Protocols.md:1979
+msgid "## Checking for Protocol Conformance"
+msgstr "## 检查是否遵循协议"
+
+#: LanguageGuide/Protocols.md:1981
+msgid ""
+"You can use the `is` and `as` operators described in <doc:TypeCasting>\n"
+"to check for protocol conformance, and to cast to a specific protocol.\n"
+"Checking for and casting to a protocol\n"
+"follows exactly the same syntax as checking for and casting to a type:"
+msgstr "你可以使用 <doc:TypeCasting> 中描述的 `is` 和 `as` 操作符来检查是否遵循某协议，并且可以类型转换到指定的协议。检查和转换协议的语法与检查和转换类型是完全一样的："
+
+#: LanguageGuide/Protocols.md:1986
+msgid ""
+"- The `is` operator returns `true` if an instance conforms to a protocol\n"
+"  and returns `false` if it doesn't.\n"
+"- The `as?` version of the downcast operator returns\n"
+"  an optional value of the protocol's type,\n"
+"  and this value is `nil` if the instance doesn't conform to that protocol.\n"
+"- The `as!` version of the downcast operator forces the downcast to the protocol type\n"
+"  and triggers a runtime error if the downcast doesn't succeed."
+msgstr ""
+"- `is` 用来检查实例是否遵循某个协议，若遵循则返回 `true`，否则返回 `false`。\n"
+"- `as?` 返回一个可选值，当实例遵循某个协议时，返回类型为协议类型的可选值，否则返回 `nil`。\n"
+"- `as!` 将实例强制向下转换到某个协议类型，如果强转失败，将触发运行时错误。"
+
+#: LanguageGuide/Protocols.md:1994
+msgid ""
+"This example defines a protocol called `HasArea`,\n"
+"with a single property requirement of a gettable `Double` property called `area`:"
+msgstr "下面的例子定义了一个 `HasArea` 协议，该协议定义了一个 `Double` 类型的可读属性 `area`："
+
+#: LanguageGuide/Protocols.md:2013
+msgid ""
+"Here are two classes, `Circle` and `Country`,\n"
+"both of which conform to the `HasArea` protocol:"
+msgstr "如下所示，`Circle` 类和 `Country` 类都遵循了 `HasArea` 协议："
+
+#: LanguageGuide/Protocols.md:2046
+msgid ""
+"The `Circle` class implements the `area` property requirement\n"
+"as a computed property, based on a stored `radius` property.\n"
+"The `Country` class implements the `area` requirement directly as a stored property.\n"
+"Both classes correctly conform to the `HasArea` protocol."
+msgstr "`Circle` 类把 `area` 属性实现为基于存储型属性 `radius` 的计算型属性。`Country` 类则把 `area` 属性实现为存储型属性。这两个类都正确地遵循了 `HasArea` 协议。"
+
+#: LanguageGuide/Protocols.md:2051
+msgid "Here's a class called `Animal`, which doesn't conform to the `HasArea` protocol:"
+msgstr "如下所示，`Animal` 是一个未遵循 `HasArea` 协议的类："
+
+#: LanguageGuide/Protocols.md:2071
+msgid ""
+"The `Circle`, `Country` and `Animal` classes don't have a shared base class.\n"
+"Nonetheless, they're all classes, and so instances of all three types\n"
+"can be used to initialize an array that stores values of type `AnyObject`:"
+msgstr "`Circle`，`Country`，`Animal` 并没有一个共同的基类，尽管如此，它们都是类，它们的实例都可以作为 `AnyObject` 类型的值，存储在同一个数组中："
+
+#: LanguageGuide/Protocols.md:2095
+msgid ""
+"The `objects` array is initialized with an array literal containing\n"
+"a `Circle` instance with a radius of 2 units;\n"
+"a `Country` instance initialized with\n"
+"the surface area of the United Kingdom in square kilometers;\n"
+"and an `Animal` instance with four legs."
+msgstr "`objects` 数组使用字面量初始化，数组包含一个 `radius` 为 `2` 的 `Circle` 的实例，一个保存了英国国土面积的 `Country` 实例和一个 `legs` 为 `4` 的 `Animal` 实例。"
+
+#: LanguageGuide/Protocols.md:2101
+msgid ""
+"The `objects` array can now be iterated,\n"
+"and each object in the array can be checked to see if\n"
+"it conforms to the `HasArea` protocol:"
+msgstr "如下所示，`objects` 数组可以被迭代，并对迭代出的每一个元素进行检查，看它是否遵循 `HasArea` 协议："
+
+#: LanguageGuide/Protocols.md:2135
+msgid ""
+"Whenever an object in the array conforms to the `HasArea` protocol,\n"
+"the optional value returned by the `as?` operator is unwrapped with optional binding\n"
+"into a constant called `objectWithArea`.\n"
+"The `objectWithArea` constant is known to be of type `HasArea`,\n"
+"and so its `area` property can be accessed and printed in a type-safe way."
+msgstr "当迭代出的元素遵循 `HasArea` 协议时，将 `as?` 操作符返回的可选值通过可选绑定，绑定到 `objectWithArea` 常量上。`objectWithArea` 是 `HasArea` 协议类型的常量，因此 `area` 属性可以类型安全地被访问和打印。"
+
+#: LanguageGuide/Protocols.md:2141
+msgid ""
+"Note that the underlying objects aren't changed by the casting process.\n"
+"They continue to be a `Circle`, a `Country` and an `Animal`.\n"
+"However, at the point that they're stored in the `objectWithArea` constant,\n"
+"they're only known to be of type `HasArea`,\n"
+"and so only their `area` property can be accessed."
+msgstr "`objects` 数组中实际的元素的类型并不会因为强转而丢失类型信息，它们仍然是 `Circle`，`Country`，`Animal` 类型。然而，当它们被赋值给 `objectWithArea` 常量时，只被视为 `HasArea` 类型，因此只有 `area` 属性能够被访问。"
+
+#: LanguageGuide/Protocols.md:2163
+msgid "## Optional Protocol Requirements"
+msgstr "## 可选协议要求"
+
+#: LanguageGuide/Protocols.md:2178
+msgid ""
+"You can define *optional requirements* for protocols.\n"
+"These requirements don't have to be implemented by types that conform to the protocol.\n"
+"Optional requirements are prefixed by the `optional` modifier\n"
+"as part of the protocol's definition.\n"
+"Optional requirements are available so that you can write code\n"
+"that interoperates with Objective-C.\n"
+"Both the protocol and the optional requirement\n"
+"must be marked with the `@objc` attribute.\n"
+"Note that `@objc` protocols can be adopted only by classes,\n"
+"not by structures or enumerations."
+msgstr "协议可以定义 **可选要求（optional requirements）**，遵循协议的类型可以选择是否实现这些要求。在协议中使用 `optional` 关键字作为前缀来定义可选要求。可选要求用在你需要和 Objective-C 打交道的代码中。协议和可选要求都必须带上 `@objc` 属性。注意被标记为 `@objc` 的协议只能被类遵循，不能被结构体和枚举遵循。"
+
+#: LanguageGuide/Protocols.md:2189
+msgid ""
+"When you use a method or property in an optional requirement,\n"
+"its type automatically becomes an optional.\n"
+"For example,\n"
+"a method of type `(Int) -> String` becomes `((Int) -> String)?`.\n"
+"Note that the entire function type\n"
+"is wrapped in the optional,\n"
+"not the method's return value."
+msgstr "使用可选要求中的方法或者属性时，它们的类型会自动变成可选的。比如，一个类型为 `(Int) -> String` 的方法会变成 `((Int) -> String)?`。需要注意的是整个函数类型是可选的，而不是函数的返回值。"
+
+#: LanguageGuide/Protocols.md:2197
+msgid ""
+"An optional protocol requirement can be called with optional chaining,\n"
+"to account for the possibility that the requirement was not implemented\n"
+"by a type that conforms to the protocol.\n"
+"You check for an implementation of an optional method\n"
+"by writing a question mark after the name of the method when it's called,\n"
+"such as `someOptionalMethod?(someArgument)`.\n"
+"For information on optional chaining, see <doc:OptionalChaining>."
+msgstr "协议中的可选要求可通过可选链式调用来使用，因为遵循协议的类型可能没有实现这些可选要求。类似 `someOptionalMethod?(someArgument)` 这样，你可以在可选方法名称后加上 `?` 来调用可选方法。和可选链式有关的详细内容，可参见 <doc:OptionalChaining>。"
+
+#: LanguageGuide/Protocols.md:2205
+msgid ""
+"The following example defines an integer-counting class called `Counter`,\n"
+"which uses an external data source to provide its increment amount.\n"
+"This data source is defined by the `CounterDataSource` protocol,\n"
+"which has two optional requirements:"
+msgstr "下面的例子定义了一个名为 `Counter` 的用于整数计数的类，它使用外部的数据源来提供每次的增量。数据源由 `CounterDataSource` 协议定义，它包含两个可选要求："
+
+#: LanguageGuide/Protocols.md:2229
+msgid ""
+"The `CounterDataSource` protocol defines\n"
+"an optional method requirement called `increment(forCount:)`\n"
+"and an optional property requirement called `fixedIncrement`.\n"
+"These requirements define two different ways for data sources to provide\n"
+"an appropriate increment amount for a `Counter` instance."
+msgstr "`CounterDataSource` 协议定义了一个名为 `increment(forCount:)` 的可选方法要求和一个名为 `fixedIncrement` 的可选属性要求。这两个要求定义了数据源为 `Counter` 实例提供适当增量的两种不同方式。"
+
+#: LanguageGuide/Protocols.md:2235
+msgid ""
+"> Note: Strictly speaking, you can write a custom class\n"
+"> that conforms to `CounterDataSource` without implementing\n"
+"> *either* protocol requirement.\n"
+"> They're both optional, after all.\n"
+"> Although technically allowed, this wouldn't make for a very good data source."
+msgstr "> 注意: 严格来讲，`CounterDataSource` 协议中的方法和属性都是可选的，因此遵循协议的类可以不实现这些要求，尽管技术上允许这样做，不过作为一个数据源，最好不要这样写。"
+
+#: LanguageGuide/Protocols.md:2241
+msgid ""
+"The `Counter` class, defined below,\n"
+"has an optional `dataSource` property of type `CounterDataSource?`:"
+msgstr "下面定义的 `Counter` 类含有 `CounterDataSource?` 类型的可选属性 `dataSource`，如下所示："
+
+#: LanguageGuide/Protocols.md:2276
+msgid ""
+"The `Counter` class stores its current value in a variable property called `count`.\n"
+"The `Counter` class also defines a method called `increment`,\n"
+"which increments the `count` property every time the method is called."
+msgstr "`Counter` 类使用变量属性 `count` 来存储当前值。该类还定义了一个 `increment` 方法，每次调用该方法的时候，将会增加 `count` 的值。"
+
+#: LanguageGuide/Protocols.md:2280
+msgid ""
+"The `increment()` method first tries to retrieve an increment amount\n"
+"by looking for an implementation of the `increment(forCount:)` method on its data source.\n"
+"The `increment()` method uses optional chaining to try to call `increment(forCount:)`,\n"
+"and passes the current `count` value as the method's single argument."
+msgstr "`increment()` 方法首先尝试使用其数据源的 `increment(forCount:)` 方法实现来得到每次的增量。`increment()` 方法使用可选链式调用来尝试调用 `increment(forCount:)`，并将当前的 `count` 值作为参数传入。"
+
+#: LanguageGuide/Protocols.md:2285
+msgid ""
+"Note that *two* levels of optional chaining are at play here.\n"
+"First, it's possible that `dataSource` may be `nil`,\n"
+"and so `dataSource` has a question mark after its name to indicate that\n"
+"`increment(forCount:)` should be called only if `dataSource` isn't `nil`.\n"
+"Second, even if `dataSource` *does* exist,\n"
+"there's no guarantee that it implements `increment(forCount:)`,\n"
+"because it's an optional requirement.\n"
+"Here, the possibility that `increment(forCount:)` might not be implemented\n"
+"is also handled by optional chaining.\n"
+"The call to `increment(forCount:)` happens\n"
+"only if `increment(forCount:)` exists ---\n"
+"that is, if it isn't `nil`.\n"
+"This is why `increment(forCount:)` is also written with a question mark after its name."
+msgstr "这里使用了 **两** 层可选链式调用。首先，由于 `dataSource` 可能为 `nil`，因此在 `dataSource` 后边加上了 `?`，以此表明只在 `dataSource` 非空时才去调用 `increment(forCount:)` 方法。其次，即使 `dataSource` **确实**存在 ，也无法保证其是否实现了 `increment(forCount:)` 方法，因为这个方法是可选的。在这里，`increment(forCount:)` 可能没有被实现的可能性，也通过可选链被处理了。只有当 `increment(forCount:)` 存在时——也就是说，如果它不是 `nil` ——才会调用 `increment(forCount:)`。这就是为什么 `increment(forCount:)` 也在名称后面写有一个问号。"
+
+#: LanguageGuide/Protocols.md:2299
+msgid ""
+"Because the call to `increment(forCount:)` can fail for either of these two reasons,\n"
+"the call returns an *optional* `Int` value.\n"
+"This is true even though `increment(forCount:)` is defined as returning\n"
+"a non-optional `Int` value in the definition of `CounterDataSource`.\n"
+"Even though there are two optional chaining operations,\n"
+"one after another,\n"
+"the result is still wrapped in a single optional.\n"
+"For more information about using multiple optional chaining operations,\n"
+"see <doc:OptionalChaining#Linking-Multiple-Levels-of-Chaining>."
+msgstr "调用 `increment(forCount:)` 方法在上述两种情形下都有可能失败，所以返回值为 `Int?` **可选** 类型，即使在 `CounterDataSource` 协议中，`increment(forCount:)` 的返回值类型是非可选 `Int`。另外，即使这里使用了两层可选链式调用，最后的返回结果依旧是单层的可选类型。关于使用多层可选链式调用的更多信息，参见 <doc:OptionalChaining#连接多层可选链式调用>。"
+
+#: LanguageGuide/Protocols.md:2309
+msgid ""
+"After calling `increment(forCount:)`, the optional `Int` that it returns\n"
+"is unwrapped into a constant called `amount`, using optional binding.\n"
+"If the optional `Int` does contain a value ---\n"
+"that is, if the delegate and method both exist,\n"
+"and the method returned a value ---\n"
+"the unwrapped `amount` is added onto the stored `count` property,\n"
+"and incrementation is complete."
+msgstr "在调用 `increment(forCount:)` 方法后，可选 `Int` 型的返回值通过可选绑定解包并赋值给常量 `amount`。如果可选值确实包含一个数值，也就是说，数据源和方法都存在，并且数据源方法返回了一个有效值，就会将解包后的 `amount` 加到 `count` 上，增量操作就完成了。"
+
+#: LanguageGuide/Protocols.md:2317
+msgid ""
+"If it's *not* possible to retrieve a value from the `increment(forCount:)` method ---\n"
+"either because `dataSource` is nil,\n"
+"or because the data source doesn't implement `increment(forCount:)` ---\n"
+"then the `increment()` method tries to retrieve a value\n"
+"from the data source's `fixedIncrement` property instead.\n"
+"The `fixedIncrement` property is also an optional requirement,\n"
+"so its value is an optional `Int` value,\n"
+"even though `fixedIncrement` is defined as a non-optional `Int` property\n"
+"as part of the `CounterDataSource` protocol definition."
+msgstr "如果 **没有** 从 `increment(forCount:)` 方法获取到值，可能由于 `dataSource` 为 `nil`，或者它并没有实现 `increment(forCount:)` 方法，那么 `increment()` 方法将试图从数据源的 `fixedIncrement` 属性中获取增量。`fixedIncrement` 是一个可选属性，因此属性值是一个可选 `Int` 值，即使该属性在 `CounterDataSource` 协议中的类型是非可选的 `Int`。"
+
+#: LanguageGuide/Protocols.md:2327
+msgid ""
+"Here's a simple `CounterDataSource` implementation where the data source\n"
+"returns a constant value of `3` every time it's queried.\n"
+"It does this by implementing the optional `fixedIncrement` property requirement:"
+msgstr "下面的例子展示了 `CounterDataSource` 的简单实现。`ThreeSource` 类遵循了 `CounterDataSource` 协议，它实现了可选属性 `fixedIncrement`，每次会返回 `3`："
+
+#: LanguageGuide/Protocols.md:2347
+msgid "You can use an instance of `ThreeSource` as the data source for a new `Counter` instance:"
+msgstr "你可以使用 `ThreeSource` 的实例作为新 `Counter` 实例的数据源："
+
+#: LanguageGuide/Protocols.md:2379
+msgid ""
+"The code above creates a new `Counter` instance;\n"
+"sets its data source to be a new `ThreeSource` instance;\n"
+"and calls the counter's `increment()` method four times.\n"
+"As expected, the counter's `count` property increases by three\n"
+"each time `increment()` is called."
+msgstr "上述代码新建了一个 `Counter` 实例，并将它的数据源设置为一个 `ThreeSource` 的实例，然后调用 `increment()` 方法 4 次。正如预期一样，每次调用都会将 `count` 的值增加 3."
+
+#: LanguageGuide/Protocols.md:2385
+msgid ""
+"Here's a more complex data source called `TowardsZeroSource`,\n"
+"which makes a `Counter` instance count up or down towards zero\n"
+"from its current `count` value:"
+msgstr "下面是一个更为复杂的数据源 `TowardsZeroSource`，它将使得 `Counter` 实例的 `count` 属性的值增加或减少，最终变为 0："
+
+#: LanguageGuide/Protocols.md:2421
+msgid ""
+"The `TowardsZeroSource` class implements\n"
+"the optional `increment(forCount:)` method from the `CounterDataSource` protocol\n"
+"and uses the `count` argument value to work out which direction to count in.\n"
+"If `count` is already zero, the method returns `0`\n"
+"to indicate that no further counting should take place."
+msgstr "`TowardsZeroSource` 实现了 `CounterDataSource` 协议中的 `increment(forCount:)` 可选方法，以 `count` 参数为依据，来确定计数的方向。如果 `count` 已经为 0，此方法将返回 `0`，以此表明之后不应再有计数操作发生。"
+
+#: LanguageGuide/Protocols.md:2427
+msgid ""
+"You can use an instance of `TowardsZeroSource` with the existing `Counter` instance\n"
+"to count from `-4` to zero.\n"
+"Once the counter reaches zero, no more counting takes place:"
+msgstr "你可以使用一个 `TowardsZeroSource` 实例将 `Counter` 实例来从 `-4` 数到 `0`。一旦达到 `0`，数值便不会再有变动："
+
+#: LanguageGuide/Protocols.md:2463
+msgid "## Protocol Extensions"
+msgstr "## 协议扩展"
+
+#: LanguageGuide/Protocols.md:2465
+msgid ""
+"Protocols can be extended to provide method,\n"
+"initializer, subscript, and computed property implementations\n"
+"to conforming types.\n"
+"This allows you to define behavior on protocols themselves,\n"
+"rather than in each type's individual conformance or in a global function."
+msgstr "协议可以通过扩展来为遵循协议的类型提供方法、初始化方法、下标以及计算属性的实现。通过这种方式，你可以基于协议本身来实现这些功能，而无需在每个遵循协议的类型中都重复同样的实现，也无需使用全局函数。"
+
+#: LanguageGuide/Protocols.md:2471
+msgid ""
+"For example, the `RandomNumberGenerator` protocol can be extended\n"
+"to provide a `randomBool()` method,\n"
+"which uses the result of the required `random()` method\n"
+"to return a random `Bool` value:"
+msgstr "例如，可以扩展 `RandomNumberGenerator` 协议来提供 `randomBool()` 方法。该方法使用协议中定义的 `random()` 方法来返回一个随机的 `Bool` 值："
+
+#: LanguageGuide/Protocols.md:2496
+msgid ""
+"By creating an extension on the protocol,\n"
+"all conforming types automatically gain this method implementation\n"
+"without any additional modification."
+msgstr "通过添加协议扩展，所有遵循协议的类型，都能自动获得这个扩展所增加的方法实现，而无需任何额外修改。"
+
+#: LanguageGuide/Protocols.md:2527
+msgid ""
+"Protocol extensions can add implementations to conforming types\n"
+"but can't make a protocol extend or inherit from another protocol.\n"
+"Protocol inheritance is always specified in the protocol declaration itself."
+msgstr "协议扩展可以为遵循协议的类型增加实现，但不能声明该协议继承自另一个协议。协议的继承只能在协议声明处进行指定。"
+
+#: LanguageGuide/Protocols.md:2531
+msgid "### Providing Default Implementations"
+msgstr "### 提供默认实现"
+
+#: LanguageGuide/Protocols.md:2533
+msgid ""
+"You can use protocol extensions to provide a default implementation\n"
+"to any method or computed property requirement of that protocol.\n"
+"If a conforming type provides its own implementation of a required method or property,\n"
+"that implementation will be used instead of the one provided by the extension."
+msgstr "你可以通过协议扩展来为协议要求的方法、计算属性提供默认的实现。如果遵循协议的类型为这些要求提供了自己的实现，那么这些自定义实现将会替代扩展中的默认实现被使用。"
+
+#: LanguageGuide/Protocols.md:2538
+msgid ""
+"> Note: Protocol requirements with default implementations provided by extensions\n"
+"> are distinct from optional protocol requirements.\n"
+"> Although conforming types don't have to provide their own implementation of either,\n"
+"> requirements with default implementations can be called without optional chaining."
+msgstr "> 注意: 通过协议扩展为协议要求提供的默认实现和可选的协议要求不同。虽然在这两种情况下，遵循协议的类型都无需自己实现这些要求，但是通过扩展提供的默认实现可以直接调用，而无需使用可选链式调用。"
+
+#: LanguageGuide/Protocols.md:2543
+msgid ""
+"For example, the `PrettyTextRepresentable` protocol,\n"
+"which inherits the `TextRepresentable` protocol\n"
+"can provide a default implementation of its required `prettyTextualDescription` property\n"
+"to simply return the result of accessing the `textualDescription` property:"
+msgstr "例如，`PrettyTextRepresentable` 协议继承自 `TextRepresentable` 协议，可以为其提供一个默认的 `prettyTextualDescription` 属性来简单地返回 `textualDescription` 属性的值："
+
+#: LanguageGuide/Protocols.md:2597
+msgid "### Adding Constraints to Protocol Extensions"
+msgstr "### 为协议扩展添加限制条件"
+
+#: LanguageGuide/Protocols.md:2599
+msgid ""
+"When you define a protocol extension,\n"
+"you can specify constraints that conforming types\n"
+"must satisfy before the methods and properties of the extension are available.\n"
+"You write these constraints after the name of the protocol you're extending\n"
+"by writing a generic `where` clause.\n"
+"For more about generic `where` clauses, see <doc:Generics#Generic-Where-Clauses>."
+msgstr "在扩展协议的时候，可以指定一些限制条件，只有遵循协议的类型满足这些限制条件时，才能获得协议扩展提供的默认实现。这些限制条件写在协议名之后，使用 `where` 子句来描述，更多和泛型 where 子句的内容，参见 <doc:Generics#泛型-Where-语句>。"
+
+#: LanguageGuide/Protocols.md:2606
+msgid ""
+"For example,\n"
+"you can define an extension to the `Collection` protocol\n"
+"that applies to any collection whose elements conform\n"
+"to the `Equatable` protocol.\n"
+"By constraining a collection's elements to the `Equatable` protocol,\n"
+"a part of the Swift standard library,\n"
+"you can use the `==` and `!=` operators to check for equality and inequality between two elements."
+msgstr "例如，你可以扩展 `Collection` 协议，适用于集合中的元素遵循了 `Equatable` 协议的情况。通过限制集合元素遵循 `Equatable` 协议（Swift 标准库的一部分）， 你可以使用 `==` 和 `!=` 操作符来检查两个元素的等价性和非等价性。"
+
+#: LanguageGuide/Protocols.md:2644
+msgid ""
+"The `allEqual()` method returns `true`\n"
+"only if all the elements in the collection are equal."
+msgstr "如果集合中的所有元素都一致，`allEqual()` 方法才返回 `true`。"
+
+#: LanguageGuide/Protocols.md:2647
+msgid ""
+"Consider two arrays of integers,\n"
+"one where all the elements are the same,\n"
+"and one where they aren't:"
+msgstr "例如两个整数数组，一个数组的所有元素都是一样的，另一个不一样："
+
+#: LanguageGuide/Protocols.md:2665
+msgid ""
+"Because arrays conform to `Collection`\n"
+"and integers conform to `Equatable`,\n"
+"`equalNumbers` and `differentNumbers` can use the `allEqual()` method:"
+msgstr "由于数组遵循 `Collection` 并且整数遵循 `Equatable`，`equalNumbers` 和 `differentNumbers` 都可以使用 `allEqual()` 方法："
+
+#: LanguageGuide/Protocols.md:2687
+msgid ""
+"> Note: If a conforming type satisfies the requirements for multiple constrained extensions\n"
+"> that provide implementations for the same method or property,\n"
+"> Swift uses the implementation corresponding to the most specialized constraints."
+msgstr "> 注意: 如果一个遵循类型满足了为同一方法或属性提供实现的多个有限制条件的协议扩展的要求，Swift 会使用最贴合限制的实现。"
+
+#~ msgid ""
+#~ "[`BitwiseCopyable`]: https://developer.apple.com/documentation/swift/bitwisecopyable\n"
+#~ "[`Copyable`]: https://developer.apple.com/documentation/swift/copyable\n"
+#~ "[`Sendable`]: https://developer.apple.com/documentation/swift/sendable"
+#~ msgstr ""
+#~ "[`BitwiseCopyable`]: https://developer.apple.com/documentation/swift/bitwisecopyable\n"
+#~ "[`Copyable`]: https://developer.apple.com/documentation/swift/copyable\n"
+#~ "[`Sendable`]: https://developer.apple.com/documentation/swift/sendable"
+
+#~ msgid "[`Codable`]: https://developer.apple.com/documentation/swift/codable"
+#~ msgstr "[`Codable`]: https://developer.apple.com/documentation/swift/codable"
