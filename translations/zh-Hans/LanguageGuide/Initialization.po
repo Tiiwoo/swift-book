@@ -11,9 +11,7 @@ msgstr ""
 
 #: LanguageGuide/Initialization.md:1
 msgid "# Initialization"
-msgstr ""
-"# 构造过程\n"
-"设置类型中存储属性的初始值并执行一次性构造过程。"
+msgstr "# 构造过程"
 
 #: LanguageGuide/Initialization.md:3
 msgid "Set the initial values for a type's stored properties and perform one-time setup."

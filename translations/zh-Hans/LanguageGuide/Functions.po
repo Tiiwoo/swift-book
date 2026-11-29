@@ -48,9 +48,7 @@ msgstr "Swift 中的每个函数都有一个类型，由函数的形参值类型
 
 #: LanguageGuide/Functions.md:25
 msgid "## Defining and Calling Functions"
-msgstr ""
-"## 定义和调用函数\n"
-"定义函数时，你可以定义一个或多个有名字和类型的值，作为函数的输入，即 **形参**。你还可以选择性地定义某种类型的值作为函数执行结束时的输出，即函数的 **返回类型**。"
+msgstr "## 定义和调用函数"
 
 #: LanguageGuide/Functions.md:27
 msgid ""
