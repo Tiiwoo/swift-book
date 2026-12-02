@@ -33,7 +33,7 @@ msgid ""
 "> Note: Optional chaining in Swift is similar to messaging `nil` in Objective-C,\n"
 "> but in a way that works for any type, and that can be checked for success or failure."
 msgstr ""
-"> 注意: 注意  \n"
+"> 注意: 注意\n"
 "> Swift 的可选链式调用和 Objective-C 中向 `nil` 发送消息有些相像，但是 Swift 的可选链式调用可以应用于任意类型，并且能检查调用是否成功。"
 
 #: LanguageGuide/OptionalChaining.md:16
@@ -87,7 +87,7 @@ msgid ""
 "`Residence` instances have a single `Int` property called `numberOfRooms`,\n"
 "with a default value of `1`.\n"
 "`Person` instances have an optional `residence` property of type `Residence?`."
-msgstr "`Residence` 有一个 `Int` 类型的属性 `numberOfRooms`，其默认值为 `1`。`Person` 具有一个可选的 `residence` 属性，其类型为 `Residence?`。  "
+msgstr "`Residence` 有一个 `Int` 类型的属性 `numberOfRooms`，其默认值为 `1`。`Person` 具有一个可选的 `residence` 属性，其类型为 `Residence?`。"
 
 #: LanguageGuide/OptionalChaining.md:74
 msgid ""
@@ -201,7 +201,7 @@ msgid ""
 "not a stored property.\n"
 "The computed `numberOfRooms` property simply returns\n"
 "the value of the `count` property from the `rooms` array."
-msgstr "现在 `Residence` 有了一个存储 `Room` 实例的数组，`numberOfRooms` 属性被实现为计算型属性，而不是存储型属性。`numberOfRooms` 属性简单地返回 `rooms` 数组的 `count`属 性的值。"
+msgstr "现在 `Residence` 有了一个存储 `Room` 实例的数组，`numberOfRooms` 属性被实现为计算属性，而不是存储属性。`numberOfRooms` 属性简单地返回 `rooms` 数组的 `count`属 性的值。"
 
 #: LanguageGuide/OptionalChaining.md:290
 msgid ""
@@ -370,7 +370,7 @@ msgid ""
 "> The optional chaining question mark always follows immediately after\n"
 "> the part of the expression that's optional."
 msgstr ""
-"> 注意: 注意  \n"
+"> 注意: 注意\n"
 "> 通过可选链式调用访问可选值的下标时，应该将问号放在下标方括号的前面而不是后面。可选链式调用的问号一般直接跟在可选表达式的后面。"
 
 #: LanguageGuide/OptionalChaining.md:584
@@ -548,5 +548,5 @@ msgid ""
 "> the `buildingIdentifier()` method's return value,\n"
 "> and not the `buildingIdentifier()` method itself."
 msgstr ""
-"> 注意: 注意  \n"
+"> 注意: 注意\n"
 "> 在上面的例子中，在方法的圆括号后面加上问号是因为你要在 `buildingIdentifier()` 方法的可选返回值上进行可选链式调用，而不是方法本身。"

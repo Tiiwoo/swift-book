@@ -24,7 +24,7 @@ msgid ""
 "Swift strings are represented by the `String` type.\n"
 "The contents of a `String` can be accessed in various ways,\n"
 "including as a collection of `Character` values."
-msgstr "**字符串** 是一系列字符的集合，例如 `\"hello, world\"`，`\"albatross\"`。Swift 的字符串通过 `String` 类型来表示。而 `String` 内容的访问方式有多种，例如以 `Character` 值的集合。"
+msgstr "*字符串* 是一系列字符的集合，例如 `\"hello, world\"`，`\"albatross\"`。Swift 的字符串通过 `String` 类型来表示。而 `String` 内容的访问方式有多种，例如以 `Character` 值的集合。"
 
 #: LanguageGuide/StringsAndCharacters.md:11
 msgid ""
@@ -469,7 +469,7 @@ msgid ""
 "a single *extended grapheme cluster*.\n"
 "An extended grapheme cluster is a sequence of one or more Unicode scalars\n"
 "that (when combined) produce a single human-readable character."
-msgstr "每一个 Swift 的 `Character` 类型代表一个 **可扩展的字形群**。而一个可扩展的字形群构成了人类可读的单个字符，它由一个或多个（当组合时） Unicode 标量的序列组成。"
+msgstr "每一个 Swift 的 `Character` 类型代表一个 *可扩展的字形群*。而一个可扩展的字形群构成了人类可读的单个字符，它由一个或多个（当组合时） Unicode 标量的序列组成。"
 
 #: LanguageGuide/StringsAndCharacters.md:792
 msgid ""
@@ -588,7 +588,7 @@ msgid ""
 "Each `String` value has an associated *index type*,\n"
 "`String.Index`,\n"
 "which corresponds to the position of each `Character` in the string."
-msgstr "每一个 `String` 值都有一个关联的索引（**index**）类型，`String.Index`，它对应着字符串中的每一个 `Character` 的位置。"
+msgstr "每一个 `String` 值都有一个关联的索引（*index*）类型，`String.Index`，它对应着字符串中的每一个 `Character` 的位置。"
 
 #: LanguageGuide/StringsAndCharacters.md:981
 msgid ""

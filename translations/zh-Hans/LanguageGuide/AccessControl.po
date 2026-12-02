@@ -23,7 +23,7 @@ msgid ""
 "from code in other source files and modules.\n"
 "This feature enables you to hide the implementation details of your code,\n"
 "and to specify a preferred interface through which that code can be accessed and used."
-msgstr "**访问控制**可以限制其它源文件或模块对你的代码的访问。这个特性让你能够隐藏代码的实现细节，并指定一个接口来让别人访问和使用你的代码。"
+msgstr "*访问控制*可以限制其它源文件或模块对你的代码的访问。这个特性让你能够隐藏代码的实现细节，并指定一个接口来让别人访问和使用你的代码。"
 
 #: LanguageGuide/AccessControl.md:10
 msgid ""
@@ -65,7 +65,7 @@ msgid ""
 "A *module* is a single unit of code distribution ---\n"
 "a framework or application that's built and shipped as a single unit\n"
 "and that can be imported by another module with Swift's `import` keyword."
-msgstr "**模块**是代码分发的独立单元，例如将一个框架或应用程序作为一个整体构建和发布，并且可以通过 Swift 的 `import` 关键字被其他模块导入。"
+msgstr "*模块*是代码分发的独立单元，例如将一个框架或应用程序作为一个整体构建和发布，并且可以通过 Swift 的 `import` 关键字被其他模块导入。"
 
 #: LanguageGuide/AccessControl.md:35
 msgid ""
@@ -84,7 +84,7 @@ msgid ""
 "(in effect, a single file within an app or framework).\n"
 "Although it's common to define individual types in separate source files,\n"
 "a single source file can contain definitions for multiple types, functions, and so on."
-msgstr "**源文件**是模块中的一个 Swift 源代码文件（实际上是应用程序或框架中的一个文件）。虽然通常会将不同的类型分别定义在不同的源文件中，但同一个源文件也可以包含多个类型、函数等的定义。"
+msgstr "*源文件*是模块中的一个 Swift 源代码文件（实际上是应用程序或框架中的一个文件）。虽然通常会将不同的类型分别定义在不同的源文件中，但同一个源文件也可以包含多个类型、函数等的定义。"
 
 #: LanguageGuide/AccessControl.md:48
 msgid ""
@@ -97,7 +97,7 @@ msgid ""
 "using APIs from the [PackageDescription][] module,\n"
 "and if you use Xcode, you specify the package name\n"
 "in the Package Access Identifier build setting."
-msgstr "**包**是一组模块的集合，这些模块作为一个整体进行开发。选择哪些模块来构成一个包，是在我们所使用的构建系统中配置的，而不是在 Swift 源代码中。例如，如果使用 Swift Package Manager 构建代码，你会在 `Package.swift` 文件中使用 [PackageDescription][] 模块的 API 来定义包；如果使用 Xcode，你会在“Package Access Identifier”构建设置中指定包名。"
+msgstr "*包*是一组模块的集合，这些模块作为一个整体进行开发。选择哪些模块来构成一个包，是在我们所使用的构建系统中配置的，而不是在 Swift 源代码中。例如，如果使用 Swift Package Manager 构建代码，你会在 `Package.swift` 文件中使用 [PackageDescription][] 模块的 API 来定义包；如果使用 Xcode，你会在“Package Access Identifier”构建设置中指定包名。"
 
 #: LanguageGuide/AccessControl.md:60
 msgid "## Access Levels"
@@ -109,7 +109,7 @@ msgid ""
 "These access levels are relative to the source file in which an entity is defined,\n"
 "the module that source file belongs to,\n"
 "and the package that the module belongs to."
-msgstr "Swift 为代码中的实体提供了六种不同的**访问级别**。这些访问级别取决于实体所在的源文件、源文件所属的模块，以及模块所属的包。"
+msgstr "Swift 为代码中的实体提供了六种不同的*访问级别*。这些访问级别取决于实体所在的源文件、源文件所属的模块，以及模块所属的包。"
 
 #: LanguageGuide/AccessControl.md:67
 msgid ""
@@ -174,7 +174,7 @@ msgid ""
 "Access levels in Swift follow an overall guiding principle:\n"
 "*No entity can be defined in terms of another entity that has\n"
 "a lower (more restrictive) access level.*"
-msgstr "Swift 的访问级别遵循一个指导原则：**实体的定义都不能依赖于访问级别更低（更严格）的其他实体**。"
+msgstr "Swift 的访问级别遵循一个指导原则：*实体的定义都不能依赖于访问级别更低（更严格）的其他实体*。"
 
 #: LanguageGuide/AccessControl.md:113
 msgid "For example:"
@@ -590,7 +590,7 @@ msgid ""
 "This restriction protects the implementation details of\n"
 "the `TrackedString` edit-tracking functionality,\n"
 "while still providing convenient access to an aspect of that functionality."
-msgstr "虽然你可以从其他源文件中查询 `numberOfEdits` 属性的当前值，但不能从其他源文件中**修改**该属性。这个限制保护了 `TrackedString` 的编辑跟踪功能的实现细节，同时还提供了该功能方便的访问方式。"
+msgstr "虽然你可以从其他源文件中查询 `numberOfEdits` 属性的当前值，但不能从其他源文件中*修改*该属性。这个限制保护了 `TrackedString` 的编辑跟踪功能的实现细节，同时还提供了该功能方便的访问方式。"
 
 #: LanguageGuide/AccessControl.md:896
 msgid ""
@@ -636,7 +636,7 @@ msgid ""
 "for any structure or base class\n"
 "that provides default values for all of its properties\n"
 "and doesn't provide at least one initializer itself."
-msgstr "如 <doc:Initialization#默认构造器> 中所述，Swift 会为结构体和类自动生成一个不带参数的**默认构造器**，只要它们为所有存储型属性设置了默认初始值，并且未提供自定义的构造器。"
+msgstr "如 <doc:Initialization#默认构造器> 中所述，Swift 会为结构体和类自动生成一个不带参数的*默认构造器*，只要它们为所有存储属性设置了默认初始值，并且未提供自定义的构造器。"
 
 #: LanguageGuide/AccessControl.md:1009
 msgid ""

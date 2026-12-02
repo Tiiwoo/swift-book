@@ -353,7 +353,7 @@ msgid ""
 "> and [`warning(_:)`](https://developer.apple.com/documentation/swift/warning(_:))."
 msgstr ""
 "> 注意:\n"
-"> 在 Swift 5.9 之前，以下关键字是保留字：`#column`、`#dsohandle`、`#error`、`#fileID`、`#filePath`、`#file`、`#function`、`#line` 和 `#warning`。  \n"
+"> 在 Swift 5.9 之前，以下关键字是保留字：`#column`、`#dsohandle`、`#error`、`#fileID`、`#filePath`、`#file`、`#function`、`#line` 和 `#warning`。\n"
 "> 它们现在已经在 Swift 标准库中实现为宏：[`column`](https://developer.apple.com/documentation/swift/column())、[`dsohandle`](https://developer.apple.com/documentation/swift/dsohandle())、[`error(_:)`](https://developer.apple.com/documentation/swift/error(_:))、[`fileID`](https://developer.apple.com/documentation/swift/fileID())、[`filePath`](https://developer.apple.com/documentation/swift/filePath())、[`file`](https://developer.apple.com/documentation/swift/file())、[`function`](https://developer.apple.com/documentation/swift/function())、[`line`](https://developer.apple.com/documentation/swift/line()) 以及 [`warning(_:)`](https://developer.apple.com/documentation/swift/warning(_:))。"
 
 #: ReferenceManual/LexicalStructure.md:464
@@ -877,7 +877,7 @@ msgid ""
 "> and the postfix operators `>`, `!`, and `?` are reserved.\n"
 "> These tokens can't be overloaded, nor can they be used as custom operators."
 msgstr ""
-"> 注意: 标记符号 `=`、`->`、`//`、`/*`、`*/`、`.`，以及前缀运算符 `<`、`&` 和 `?`，中缀运算符 `?`，后缀运算符 `>`、`!` 和 `?` 都是保留标记符号。  \n"
+"> 注意: 标记符号 `=`、`->`、`//`、`/*`、`*/`、`.`，以及前缀运算符 `<`、`&` 和 `?`，中缀运算符 `?`，后缀运算符 `>`、`!` 和 `?` 都是保留标记符号。\n"
 "> 这些标记符号不能被重载，也不能用作自定义运算符。"
 
 #: ReferenceManual/LexicalStructure.md:1238

@@ -24,7 +24,7 @@ msgid ""
 "whereas computed properties calculate (rather than store) a value.\n"
 "Computed properties are provided by classes, structures, and enumerations.\n"
 "Stored properties are provided only by classes and structures."
-msgstr "**属性**将值与特定的类、结构或枚举关联。存储属性将常量和变量值作为实例的一部分进行存储，而计算属性则计算（而不是存储）一个值。计算属性由类、结构和枚举提供。存储属性仅由类和结构体提供。"
+msgstr "*属性*将值与特定的类、结构或枚举关联。存储属性将常量和变量值作为实例的一部分进行存储，而计算属性则计算（而不是存储）一个值。计算属性由类、结构和枚举提供。存储属性仅由类和结构体提供。"
 
 #: LanguageGuide/Properties.md:22
 msgid ""
@@ -97,28 +97,28 @@ msgid ""
 "and assign that instance to a constant,\n"
 "you can't modify the instance's properties,\n"
 "even if they were declared as variable properties:"
-msgstr "如果创建了一个结构体实例并将其赋值给一个常量，则无法修改该实例的任何属性，即使它们被声明为可变属性："
+msgstr "如果创建了一个结构体实例并将其赋值给一个常量，则无法修改该实例的任何属性，即使它们被声明为变量属性："
 
 #: LanguageGuide/Properties.md:143
 msgid ""
 "Because `rangeOfFourItems` is declared as a constant (with the `let` keyword),\n"
 "it isn't possible to change its `firstValue` property,\n"
 "even though `firstValue` is a variable property."
-msgstr "因为 `rangeOfFourItems` 被声明为常量（使用 `let` 关键字），所以即使 `firstValue` 是一个可变属性，也无法再修改它了。"
+msgstr "因为 `rangeOfFourItems` 被声明为常量（使用 `let` 关键字），所以即使 `firstValue` 是一个变量属性，也无法再修改它了。"
 
 #: LanguageGuide/Properties.md:147
 msgid ""
 "This behavior is due to structures being *value types*.\n"
 "When an instance of a value type is marked as a constant,\n"
 "so are all of its properties."
-msgstr "这种行为是由于结构体属于**值类型**。当值类型的实例被声明为常量的时候，它的所有属性也就成了常量。"
+msgstr "这种行为是由于结构体属于*值类型*。当值类型的实例被声明为常量的时候，它的所有属性也就成了常量。"
 
 #: LanguageGuide/Properties.md:151
 msgid ""
 "The same isn't true for classes, which are *reference types*.\n"
 "If you assign an instance of a reference type to a constant,\n"
 "you can still change that instance's variable properties."
-msgstr "属于*引用类型*的类别则不一样，把一个引用类型的实例赋给一个常量后，依然可以修改该实例的可变属性。"
+msgstr "属于*引用类型*的类别则不一样，把一个引用类型的实例赋给一个常量后，依然可以修改该实例的变量属性。"
 
 #: LanguageGuide/Properties.md:159
 msgid "### Lazy Stored Properties"
@@ -448,9 +448,9 @@ msgid ""
 "> and <doc:Initialization#Initializer-Delegation-for-Class-Types>."
 msgstr ""
 "> 注意:\n"
-"> 父类属性的 `willSet` 和 `didSet` 观察器会在子类初始化器中设置属性时调用，此时父类的初始化器已经被调用。在构造器主体中为类的自有属性赋值时不会调用这些观察器。\n"
+"> 父类属性的 `willSet` 和 `didSet` 观察器会在子类构造器中设置属性时调用，此时父类的构造器已经被调用。在构造器主体中为类的自有属性赋值时不会调用这些观察器。\n"
 ">\n"
-"> 有关初始化器代理的更多信息，请参见 <doc:Initialization#值类型的构造器代理> 和 <doc:Initialization#类类型的构造器代理>。"
+"> 有关构造器代理的更多信息，请参见 <doc:Initialization#值类型的构造器代理> 和 <doc:Initialization#类类型的构造器代理>。"
 
 #: LanguageGuide/Properties.md:774
 msgid ""

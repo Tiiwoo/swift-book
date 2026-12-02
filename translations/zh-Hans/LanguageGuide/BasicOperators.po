@@ -134,9 +134,9 @@ msgid ""
 "- Multiplication (`*`)\n"
 "- Division (`/`)"
 msgstr ""
-"- 加法（`+`） \n"
-"- 减法（`-`） \n"
-"- 乘法（`*`） \n"
+"- 加法（`+`）\n"
+"- 减法（`-`）\n"
+"- 乘法（`*`）\n"
 "- 除法（`/`）"
 
 #: LanguageGuide/BasicOperators.md:181
@@ -312,7 +312,7 @@ msgstr ""
 "- 等于（`a == b`）\n"
 "- 不等于（`a != b`）\n"
 "- 大于（`a > b`）\n"
-"- 小于（`a < b`） \n"
+"- 小于（`a < b`）\n"
 "- 大于等于（`a >= b`）\n"
 "- 小于等于（`a <= b`）"
 
@@ -520,7 +520,7 @@ msgstr "Swift 包含几个*区间运算符*，这些是表达一个值范围的�
 
 #: LanguageGuide/BasicOperators.md:760
 msgid "### Closed Range Operator"
-msgstr "### 闭区间运算符  "
+msgstr "### 闭区间运算符"
 
 #: LanguageGuide/BasicOperators.md:762
 msgid ""
@@ -632,7 +632,7 @@ msgstr ""
 
 #: LanguageGuide/BasicOperators.md:1015
 msgid "## Logical Operators"
-msgstr "## 逻辑运算符  "
+msgstr "## 逻辑运算符"
 
 #: LanguageGuide/BasicOperators.md:1017
 msgid ""

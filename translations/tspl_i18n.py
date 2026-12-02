@@ -661,6 +661,7 @@ ASIDE_LABELS = {"Note": "注意", "Important": "重要", "Warning": "警告", "T
 
 def normalize_aside(en, zh):
     """把译文开头的提示框标签统一成 “> 注意: ” 这样的形式。"""
+
     m = ASIDE_RE.match(en)
     if not m or m.group(1) not in ASIDE_LABELS:
         return zh
@@ -713,6 +714,32 @@ def check_entry(rel, e, anchors, docs):
     ke, kz = block_kind(en), block_kind(zh)
     if ke != kz:
         probs.append(f"块类型不一致：英文 {ke}，译文 {kz}")
+
+    if ke in ("C", "X", "G", "D"):
+        return []
+    en_n, zh_n = norm(en), norm(zh)
+    # 英文原文整段残留在译文开头
+    head = en_n[:40]
+    # 标题允许“英文标题 + 中文”的写法（如书名、术语），只检查正文
+    if not ke.startswith("H") and len(head) >= 25 and zh_n.startswith(head) \
+            and re.search(r"[一-鿿]", zh_n[len(head):]):
+        probs.append("英文原文残留在译文开头")
+    # 译文结尾残留英文
+    tail = re.search(r"(?:[A-Za-z][\w'’-]*\s+){3,}[A-Za-z][\w'’-]*[.:]?$", zh_n)
+    if tail and re.search(r"[一-鿿]", zh_n):
+        probs.append("译文结尾残留英文")
+    # <doc:> 链接必须带尖括号
+    if re.search(r"(?<!<)doc:[A-Za-z]", zh):
+        probs.append("链接应写作 <doc:章节>")
+    # 术语统一（glossary.md）
+    for bad, good in (("存储型属性", "存储属性"), ("计算型属性", "计算属性"),
+                      ("反初始化器", "析构器"), ("初始化器", "构造器"), ("合规性", "遵循")):
+        if bad in zh:
+            probs.append(f"术语不规范：“{bad}”应写作“{good}”")
+    if re.search(r"\bvariable propert", en) and "可变属性" in zh:
+        probs.append("“variable property”指用 var 声明的属性，应译作“变量属性”")
+    if "**" in zh and "**" not in en:
+        probs.append("强调请用单个星号 *…*")
     if ke == "L" and list_items(en) != list_items(zh):
         probs.append(f"列表项数量不一致：{list_items(en)} / {list_items(zh)}")
     if ke == "T":
@@ -775,7 +802,9 @@ def cmd_check(args):
                 count += 1
                 ref = e.refs[0] if e.refs else rel
                 print(f"{ref}: {p}\n    {norm(e.msgid)[:90]}")
-    print(f"共 {count} 个问题")
+    fuzzy = sum(1 for t in tables.values() for e in t.values() if e.fuzzy)
+    note = f"（另有 {fuzzy} 段 fuzzy 未检查，见 stats / todo）" if fuzzy else ""
+    print(f"共 {count} 个问题{note}")
     sys.exit(1 if count else 0)
 
 

@@ -61,7 +61,7 @@ msgid ""
 "Specifically, it declares a `name` property of type `String`,\n"
 "and an `init(name:)` initializer.\n"
 "(It's assumed that all media items, including all movies and songs, will have a name.)"
-msgstr "第一个代码片段定义了一个新的名为 `MediaItem` 的基类。该类为数字媒体库中出现的任何类型项目提供基本功能。具体来说，它声明了一个 `String` 类型的 `name` 属性和一个 `init(name:)` 初始化器。（假设所有媒体项目，包括所有电影和歌曲，都有一个名称。）"
+msgstr "第一个代码片段定义了一个新的名为 `MediaItem` 的基类。该类为数字媒体库中出现的任何类型项目提供基本功能。具体来说，它声明了一个 `String` 类型的 `name` 属性和一个 `init(name:)` 构造器。（假设所有媒体项目，包括所有电影和歌曲，都有一个名称。）"
 
 #: LanguageGuide/TypeCasting.md:54
 msgid ""
@@ -71,7 +71,7 @@ msgid ""
 "with a corresponding initializer.\n"
 "The second subclass, `Song`, adds an `artist` property and initializer\n"
 "on top of the base class:"
-msgstr "下一个代码段定义了 `MediaItem` 的两个子类。第一个子类 `Movie` 封装了电影的附加信息。它在基础 `MediaItem` 类的基础上添加了一个 `director` 属性和一个相应的初始化器。第二个子类 `Song` 在基类的基础上添加了 `artist` 属性和初始化器："
+msgstr "下一个代码段定义了 `MediaItem` 的两个子类。第一个子类 `Movie` 封装了电影的附加信息。它在基础 `MediaItem` 类的基础上添加了一个 `director` 属性和一个相应的构造器。第二个子类 `Song` 在基类的基础上添加了 `artist` 属性和构造器："
 
 #: LanguageGuide/TypeCasting.md:101
 msgid ""

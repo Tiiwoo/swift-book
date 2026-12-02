@@ -25,7 +25,7 @@ msgid ""
 "Arrays are ordered collections of values.\n"
 "Sets are unordered collections of unique values.\n"
 "Dictionaries are unordered collections of key-value associations."
-msgstr "Swift 提供了三种主要的 **集合类型**，分别是数组、集合和字典，用于存储值集合。数组是有序的值集合。集合是无序的唯一值集合。字典是无序的键值对关联集合。"
+msgstr "Swift 提供了三种主要的 *集合类型*，分别是数组、集合和字典，用于存储值集合。数组是有序的值集合。集合是无序的唯一值集合。字典是无序的键值对关联集合。"
 
 #: LanguageGuide/CollectionTypes.md:14
 msgid ""
@@ -42,7 +42,7 @@ msgid ""
 "> Note: Swift's array, set, and dictionary types are implemented as *generic collections*.\n"
 "> For more about generic types and collections, see <doc:Generics>."
 msgstr ""
-"> 注意: Swift 的数组、集合和字典类型是作为 **泛型集合** 实现的。\n"
+"> 注意: Swift 的数组、集合和字典类型是作为 *泛型集合* 实现的。\n"
 "> 有关泛型类型和集合的更多信息，请参阅 <doc:Generics>."
 
 #: LanguageGuide/CollectionTypes.md:36
@@ -58,7 +58,7 @@ msgid ""
 "If you assign an array, a set, or a dictionary to a constant,\n"
 "that collection is *immutable*,\n"
 "and its size and contents can't be changed."
-msgstr "如果你创建一个数组、集合或字典，并将其赋值给一个变量，则创建的集合将是 **可变的**。这意味着，在创建集合后，你可以通过添加、删除或更改集合中的元素来改变（或称为 **变异**）集合。如果你将数组、集合或字典分配给常量，则该集合是 **不可变的**，并且其大小和内容无法更改。"
+msgstr "如果你创建一个数组、集合或字典，并将其赋值给一个变量，则创建的集合将是 *可变的*。这意味着，在创建集合后，你可以通过添加、删除或更改集合中的元素来改变（或称为 *变异*）集合。如果你将数组、集合或字典分配给常量，则该集合是 *不可变的*，并且其大小和内容无法更改。"
 
 #: LanguageGuide/CollectionTypes.md:46
 msgid ""
@@ -77,7 +77,7 @@ msgstr "## 数组"
 msgid ""
 "An *array* stores values of the same type in an ordered list.\n"
 "The same value can appear in an array multiple times at different positions."
-msgstr "**数组** 将相同类型的值存储在一个有序列表中。相同的值可以在数组中以不同位置多次出现。"
+msgstr "*数组* 将相同类型的值存储在一个有序列表中。相同的值可以在数组中以不同位置多次出现。"
 
 #: LanguageGuide/CollectionTypes.md:57
 msgid ""
@@ -125,7 +125,7 @@ msgid ""
 "by writing the element type in square brackets\n"
 "followed by parentheses ---\n"
 "for example, `[Int]()` in the following:"
-msgstr "或者，你可以使用显式的初始化器语法来创建某种特定类型的空数组，即在方括号中写入元素类型，后面再跟上一对圆括号——例如下面代码中的 `[Int]()`："
+msgstr "或者，你可以使用显式的构造器语法来创建某种特定类型的空数组，即在方括号中写入元素类型，后面再跟上一对圆括号——例如下面代码中的 `[Int]()`："
 
 #: LanguageGuide/CollectionTypes.md:108
 msgid ""
@@ -175,7 +175,7 @@ msgid ""
 "which is a shorthand way to write one or more values as an array collection.\n"
 "An array literal is written as a list of values, separated by commas,\n"
 "surrounded by a pair of square brackets:"
-msgstr "你还可以使用 **数组字面量** 来初始化数组，这是将一个或多个值写入数组集合的简写方法。数组字面量以值列表的形式写入，用逗号分隔，用一对方括号括起来："
+msgstr "你还可以使用 *数组字面量* 来初始化数组，这是将一个或多个值写入数组集合的简写方法。数组字面量以值列表的形式写入，用逗号分隔，用一对方括号括起来："
 
 #: LanguageGuide/CollectionTypes.md:210
 msgid "The example below creates an array called `shoppingList` to store `String` values:"
@@ -273,7 +273,7 @@ msgid ""
 "Retrieve a value from the array by using *subscript syntax*,\n"
 "passing the index of the value you want to retrieve within square brackets\n"
 "immediately after the name of the array:"
-msgstr "使用 **下标语法** 从数组中检索值，在数组名称后面的方括号内传递要检索的值的索引："
+msgstr "使用 *下标语法* 从数组中检索值，在数组名称后面的方括号内传递要检索的值的索引："
 
 #: LanguageGuide/CollectionTypes.md:386
 msgid ""
@@ -385,7 +385,7 @@ msgid ""
 "in a collection with no defined ordering.\n"
 "You can use a set instead of an array when the order of items isn't important,\n"
 "or when you need to ensure that an item only appears once."
-msgstr "**集合** 将相同类型的不同值存储在没有定义序列化的集合中。当项的顺序不重要，或者需要确保项只出现一次时，可以使用集合而不是数组。"
+msgstr "*集合* 将相同类型的不同值存储在没有定义序列化的集合中。当项的顺序不重要，或者需要确保项只出现一次时，可以使用集合而不是数组。"
 
 #: LanguageGuide/CollectionTypes.md:616
 msgid ""
@@ -409,7 +409,7 @@ msgid ""
 "A hash value is an `Int` value that's the same for all objects that compare equally,\n"
 "such that if `a == b`,\n"
 "the hash value of `a` is equal to the hash value of `b`."
-msgstr "一个类型必须是 **可哈希的** 才能存储在集合中---也就是说，该类型必须提供一种为自身计算 **哈希值** 的方法。哈希值是一个 `Int` 类型的值，对于所有相等的对象，它们的哈希值相同。也就是说，如果 `a == b`，那么 `a` 的哈希值必须等于 `b` 的哈希值。"
+msgstr "一个类型必须是 *可哈希的* 才能存储在集合中---也就是说，该类型必须提供一种为自身计算 *哈希值* 的方法。哈希值是一个 `Int` 类型的值，对于所有相等的对象，它们的哈希值相同。也就是说，如果 `a == b`，那么 `a` 的哈希值必须等于 `b` 的哈希值。"
 
 #: LanguageGuide/CollectionTypes.md:633
 msgid ""
@@ -486,7 +486,7 @@ msgid ""
 "it's *only* allowed to store `String` values.\n"
 "Here, the `favoriteGenres` set is initialized with three `String` values\n"
 "(`\"Rock\"`, `\"Classical\"`, and `\"Hip hop\"`), written within an array literal."
-msgstr "`favoriteGenres` 变量被声明为“`String` 值的集合”，写作 `Set<String>`。由于该集合指定了值类型为 `String`，因此它 **只能** 存储 `String` 值。在这里，`favoriteGenres` 集合通过数组字面量初始化了三个 `String` 值（`\"Rock\"`、`\"Classical\"` 和 `\"Hip hop\"`）。"
+msgstr "`favoriteGenres` 变量被声明为“`String` 值的集合”，写作 `Set<String>`。由于该集合指定了值类型为 `String`，因此它 *只能* 存储 `String` 值。在这里，`favoriteGenres` 集合通过数组字面量初始化了三个 `String` 值（`\"Rock\"`、`\"Classical\"` 和 `\"Hip hop\"`）。"
 
 #: LanguageGuide/CollectionTypes.md:727
 msgid ""
@@ -609,7 +609,7 @@ msgid ""
 "because all elements in `b` are also contained by `a`.\n"
 "Set `b` and set `c` are *disjoint* with one another,\n"
 "because they share no elements in common."
-msgstr "下图描述了三个集合 --- `a`、`b` 和 `c`，其中重叠区域表示集合间共享的元素。集合 `a` 是集合 `b` 的 **超集**，因为 `a` 包含了 `b` 中的所有元素。相反，集合 `b` 是集合 `a` 的 **子集**，因为 `b` 中的所有元素都包含在 `a` 中。集合 `b` 和集合 `c` 是 **不相交的**，因为它们没有任何共同的元素。"
+msgstr "下图描述了三个集合 --- `a`、`b` 和 `c`，其中重叠区域表示集合间共享的元素。集合 `a` 是集合 `b` 的 *超集*，因为 `a` 包含了 `b` 中的所有元素。相反，集合 `b` 是集合 `a` 的 *子集*，因为 `b` 中的所有元素都包含在 `a` 中。集合 `b` 和集合 `c` 是 *不相交的*，因为它们没有任何共同的元素。"
 
 #: LanguageGuide/CollectionTypes.md:1006
 msgid ""
@@ -640,7 +640,7 @@ msgid ""
 "You use a dictionary when you need to look up values based on their identifier,\n"
 "in much the same way that a real-world dictionary is used to look up\n"
 "the definition for a particular word."
-msgstr "**字典** 将相同类型的键与集合中相同类型的值之间的关联存储在集合中，没有定义顺序。每个值都与一个唯一键相关联，该 **键** 充当字典中该值的标识符。与数组中的元素不同，字典中的元素没有指定的顺序。当你需要根据值的标识符查找值时可以使用字典，其方式与使用实际字典查找特定单词的定义的方式大致相同。"
+msgstr "*字典* 将相同类型的键与集合中相同类型的值之间的关联存储在集合中，没有定义顺序。每个值都与一个唯一键相关联，该 *键* 充当字典中该值的标识符。与数组中的元素不同，字典中的元素没有指定的顺序。当你需要根据值的标识符查找值时可以使用字典，其方式与使用实际字典查找特定单词的定义的方式大致相同。"
 
 #: LanguageGuide/CollectionTypes.md:1065
 msgid ""
@@ -713,7 +713,7 @@ msgid ""
 "which has a similar syntax to the array literal seen earlier.\n"
 "A dictionary literal is a shorthand way to write\n"
 "one or more key-value pairs as a `Dictionary` collection."
-msgstr "你还可以使用 **字典字面量** 初始化字典，其语法与之前看到的数组字面量类似。字典字面量是一种简便方式，可以将一个或多个键值对写成 `Dictionary` 集合。"
+msgstr "你还可以使用 *字典字面量* 初始化字典，其语法与之前看到的数组字面量类似。字典字面量是一种简便方式，可以将一个或多个键值对写成 `Dictionary` 集合。"
 
 #: LanguageGuide/CollectionTypes.md:1138
 msgid ""
@@ -722,7 +722,7 @@ msgid ""
 "the key and value in each key-value pair are separated by a colon.\n"
 "The key-value pairs are written as a list, separated by commas,\n"
 "surrounded by a pair of square brackets:"
-msgstr "**键值对** 是键与值的组合。在字典字面量中，每个键值对中的键和值由冒号分隔。键值对以列表形式书写，用逗号分隔，并用一对方括号括起来："
+msgstr "*键值对* 是键与值的组合。在字典字面量中，每个键值对中的键和值由冒号分隔。键值对以列表形式书写，用逗号分隔，并用一对方括号括起来："
 
 #: LanguageGuide/CollectionTypes.md:1148
 msgid ""
@@ -823,7 +823,7 @@ msgid ""
 "Unlike a subscript, however,\n"
 "the `updateValue(_:forKey:)` method returns the *old* value after performing an update.\n"
 "This enables you to check whether or not an update took place."
-msgstr "作为下标的替代方法，请使用字典的 `updateValue(_:forKey:)` 方法来设置或更新特定键的值。与上面的下标示例一样，`updateValue(_:forKey:)` 方法会在键不存在时为该键设置一个值，或者在该键已存在时更新其值。但是，与下标不同的是，`updateValue(_:forKey:)` 方法在执行更新后返回 **旧** 值。这使你能够检查是否进行了更新。"
+msgstr "作为下标的替代方法，请使用字典的 `updateValue(_:forKey:)` 方法来设置或更新特定键的值。与上面的下标示例一样，`updateValue(_:forKey:)` 方法会在键不存在时为该键设置一个值，或者在该键已存在时更新其值。但是，与下标不同的是，`updateValue(_:forKey:)` 方法在执行更新后返回 *旧* 值。这使你能够检查是否进行了更新。"
 
 #: LanguageGuide/CollectionTypes.md:1309
 msgid ""

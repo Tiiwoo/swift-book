@@ -474,9 +474,7 @@ msgid ""
 "For information on using playground literals in Xcode,\n"
 "see [Add a color, file, or image literal](https://help.apple.com/xcode/mac/current/#/dev4c60242fc)\n"
 "in Xcode Help."
-msgstr ""
-"更多关于在 Xcode 中使用 playground 字面量的信息，请参阅[Add a color, file, or image literal](https://help.apple.com/xcode/mac/current/#/dev4c60242fc)\n"
-"in Xcode Help."
+msgstr "更多关于在 Xcode 中使用 playground 字面量的信息，请参阅 Xcode Help 中的 [Add a color, file, or image literal](https://help.apple.com/xcode/mac/current/#/dev4c60242fc)"
 
 #: ReferenceManual/Expressions.md:692
 msgid "### Self Expression"

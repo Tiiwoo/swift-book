@@ -24,7 +24,7 @@ msgid ""
 "Closures in Swift are similar\n"
 "to closures, anonymous functions, lambdas, and blocks\n"
 "in other programming languages."
-msgstr "**闭包** 是可以在你的代码中传递和使用的独立功能块。Swift 中的闭包类似于其他编程语言中的匿名函数、lambda 表达式和代码块。"
+msgstr "*闭包* 是可以在你的代码中传递和使用的独立功能块。Swift 中的闭包类似于其他编程语言中的匿名函数、lambda 表达式和代码块。"
 
 #: LanguageGuide/Closures.md:11
 msgid ""
@@ -32,7 +32,7 @@ msgid ""
 "from the context in which they're defined.\n"
 "This is known as *closing over* those constants and variables.\n"
 "Swift handles all of the memory management of capturing for you."
-msgstr "闭包可以捕获和存储其所在上下文中任意常量和变量的引用。这个过程可以看作是将这些常量和变量 **包含** 在闭包的作用域内。 Swift 会为你管理在捕获过程中涉及到的所有内存操作。"
+msgstr "闭包可以捕获和存储其所在上下文中任意常量和变量的引用。这个过程可以看作是将这些常量和变量 *包含* 在闭包的作用域内。 Swift 会为你管理在捕获过程中涉及到的所有内存操作。"
 
 #: LanguageGuide/Closures.md:16
 msgid ""
@@ -104,7 +104,7 @@ msgid ""
 "The closure expression examples below illustrate these optimizations\n"
 "by refining a single example of the `sorted(by:)` method over several iterations,\n"
 "each of which expresses the same functionality in a more succinct way."
-msgstr "**闭包表达式** 是一种以简短、集中的语法编写内联闭包的方法。在保证不丢失它语法清晰和意图的同时，闭包表达式提供了几种优化的语法简写形式。下面的闭包表达式通过对 `sorted(by:)` 这一示例的多次迭代来展示这个过程，每次迭代都使用了更加简洁的方式描述了相同功能。"
+msgstr "*闭包表达式* 是一种以简短、集中的语法编写内联闭包的方法。在保证不丢失它语法清晰和意图的同时，闭包表达式提供了几种优化的语法简写形式。下面的闭包表达式通过对 `sorted(by:)` 这一示例的多次迭代来展示这个过程，每次迭代都使用了更加简洁的方式描述了相同功能。"
 
 #: LanguageGuide/Closures.md:56
 msgid "### The Sorted Method"
@@ -187,7 +187,7 @@ msgid ""
 "but they can't have a default value.\n"
 "Variadic parameters can be used if you name the variadic parameter.\n"
 "Tuples can also be used as parameter types and return types."
-msgstr "闭包表达式语法中的 **参数** 可以是 in-out 参数，但不能具有默认值。如果你命名了可变参数，也可以使用可变参数。元组也可以用作参数类型和返回类型。"
+msgstr "闭包表达式语法中的 *参数* 可以是 in-out 参数，但不能具有默认值。如果你命名了可变参数，也可以使用可变参数。元组也可以用作参数类型和返回类型。"
 
 #: LanguageGuide/Closures.md:148
 msgid ""
@@ -203,7 +203,7 @@ msgid ""
 "However, for the inline closure expression,\n"
 "the parameters and return type are written *inside* the curly braces,\n"
 "not outside of them."
-msgstr "需要注意的是，内联闭包的参数和返回类型的声明与 `backward(_:_:)` 函数的声明相同。在这两种情况下，它都写为 `(s1: String, s2: String) -> Bool`。但是在内联闭包表达式中，参数和返回类型都写入 **大括号** 内，而不是大括号外。"
+msgstr "需要注意的是，内联闭包的参数和返回类型的声明与 `backward(_:_:)` 函数的声明相同。在这两种情况下，它都写为 `(s1: String, s2: String) -> Bool`。但是在内联闭包表达式中，参数和返回类型都写入 *大括号* 内，而不是大括号外。"
 
 #: LanguageGuide/Closures.md:175
 msgid ""
@@ -330,7 +330,7 @@ msgid ""
 "This exactly matches the method type needed by the `sorted(by:)` method.\n"
 "Therefore, you can simply pass in the greater-than operator,\n"
 "and Swift will infer that you want to use its string-specific implementation:"
-msgstr "实际上有一种 **更短** 的方法来编写上面的闭包表达式。Swift 的 `String` 类型定义了关于大于运算符 （ `>` ） 的字符串实现方法，该方法具有两个 `String` 类型的参数，并返回一个 `Bool` 类型的值。这正好符合 `sorted(by:)` 方法所需的函数类型。因此，你可以直接传入大于运算符，Swift 会推断出你想使用它的字符串特定实现："
+msgstr "实际上有一种 *更短* 的方法来编写上面的闭包表达式。Swift 的 `String` 类型定义了关于大于运算符 （ `>` ） 的字符串实现方法，该方法具有两个 `String` 类型的参数，并返回一个 `Bool` 类型的值。这正好符合 `sorted(by:)` 方法所需的函数类型。因此，你可以直接传入大于运算符，Swift 会推断出你想使用它的字符串特定实现："
 
 #: LanguageGuide/Closures.md:337
 msgid "For more about operator methods, see <doc:AdvancedOperators#Operator-Methods>."
@@ -352,7 +352,7 @@ msgid ""
 "as part of the function call.\n"
 "A function call can include multiple trailing closures;\n"
 "however, the first few examples below use a single trailing closure."
-msgstr "如果你需要将闭包表达式作为函数的最后一个参数传递给函数，并且闭包表达式很长，则将其编写为 **尾随闭包** 的形式可能会很有用。在函数调用的括号后编写一个尾随闭包，该尾随闭包仍然会作为该函数的一个参数。使用尾随闭包语法时，不用在函数调用过程中为第一个闭包声明参数名。函数调用可以包含多个尾随闭包；但是，下面的前几个示例只使用了单个尾随闭包。"
+msgstr "如果你需要将闭包表达式作为函数的最后一个参数传递给函数，并且闭包表达式很长，则将其编写为 *尾随闭包* 的形式可能会很有用。在函数调用的括号后编写一个尾随闭包，该尾随闭包仍然会作为该函数的一个参数。使用尾随闭包语法时，不用在函数调用过程中为第一个闭包声明参数名。函数调用可以包含多个尾随闭包；但是，下面的前几个示例只使用了单个尾随闭包。"
 
 #: LanguageGuide/Closures.md:392
 msgid ""
@@ -515,7 +515,7 @@ msgid ""
 "> especially when you have to nest multiple handlers.\n"
 "> An alternate approach is to use asynchronous code,\n"
 "> as described in <doc:Concurrency>."
-msgstr "> 注意: （完成处理）Completion handlers 可能会变得难以阅读，特别是当你需要嵌套多个处理时。一种替代方法是使用异步代码，详情请参阅 <doc:Concurrency>  章节。"
+msgstr "> 注意: 完成处理程序可能会变得难以阅读，特别是当你需要嵌套多个处理时。一种替代方法是使用异步代码，详情请参阅 <doc:Concurrency>  章节。"
 
 #: LanguageGuide/Closures.md:632
 msgid "## Capturing Values"
@@ -528,7 +528,7 @@ msgid ""
 "The closure can then refer to and modify\n"
 "the values of those constants and variables from within its body,\n"
 "even if the original scope that defined the constants and variables no longer exists."
-msgstr "闭包可以从定义它的环境上下文中 **捕获** 常量和变量。即使定义这些常量和变量的原作用域已经不存在，闭包仍然可以在闭包函数体内引用和修改这些值。"
+msgstr "闭包可以从定义它的环境上下文中 *捕获* 常量和变量。即使定义这些常量和变量的原作用域已经不存在，闭包仍然可以在闭包函数体内引用和修改这些值。"
 
 #: LanguageGuide/Closures.md:640
 msgid ""
@@ -558,7 +558,7 @@ msgid ""
 "and returns an `Int` value each time it's called.\n"
 "To learn how functions can return other functions,\n"
 "see <doc:Functions#Function-Types-as-Return-Types>."
-msgstr "`makeIncrementer` 的返回类型为 `() -> Int`。这意味着它返回一个 **函数**，而不是一个简单的值。它返回的函数没有参数，每次调用它时都返回一个 `Int` 值。要了解函数如何返回其他函数，请参阅  <doc:Functions#函数类型作为返回类型> 。"
+msgstr "`makeIncrementer` 的返回类型为 `() -> Int`。这意味着它返回一个 *函数*，而不是一个简单的值。它返回的函数没有参数，每次调用它时都返回一个 `Int` 值。要了解函数如何返回其他函数，请参阅  <doc:Functions#函数类型作为返回类型> 。"
 
 #: LanguageGuide/Closures.md:687
 msgid ""
@@ -607,7 +607,7 @@ msgid ""
 "> Swift also handles all memory management involved in disposing of\n"
 "> variables when they're no longer needed."
 msgstr ""
-"> 注意: 作为一项优化，如果值不会被闭包改变，并且该值在创建闭包后不会改变，那么 Swift 可能会捕获并存储该值的 **副本**。\n"
+"> 注意: 作为一项优化，如果值不会被闭包改变，并且该值在创建闭包后不会改变，那么 Swift 可能会捕获并存储该值的 *副本*。\n"
 ">\n"
 "> Swift 也会负责被捕获变量涉及的所有内存管理工作，包括释放不再需要的变量。"
 
@@ -643,7 +643,7 @@ msgid ""
 "> you will create a strong reference cycle between the closure and the instance.\n"
 "> Swift uses *capture lists* to break these strong reference cycles.\n"
 "> For more information, see <doc:AutomaticReferenceCounting#Strong-Reference-Cycles-for-Closures>."
-msgstr "> 注意: 如果将闭包赋值给类实例的属性，并且闭包通过引用实例或其成员来捕获该实例，则将在闭包和实例之间创建一个强循环引用。Swift 使用 **捕获列表** 来打破这些强循环引用。有关更多信息，请参阅 <doc:AutomaticReferenceCounting#闭包的强引用循环>."
+msgstr "> 注意: 如果将闭包赋值给类实例的属性，并且闭包通过引用实例或其成员来捕获该实例，则将在闭包和实例之间创建一个强循环引用。Swift 使用 *捕获列表* 来打破这些强循环引用。有关更多信息，请参阅 <doc:AutomaticReferenceCounting#闭包的强引用循环>."
 
 #: LanguageGuide/Closures.md:839
 msgid "## Closures Are Reference Types"
@@ -656,7 +656,7 @@ msgid ""
 "but the closures these constants refer to are still able to increment\n"
 "the `runningTotal` variables that they have captured.\n"
 "This is because functions and closures are *reference types*."
-msgstr "在上面的示例中，`incrementBySeven` 和 `incrementByTen` 是常量，但这些常量引用的闭包仍然能够递增它们捕获的 `runningTotal` 变量。这是因为函数和闭包是 **引用类型**。"
+msgstr "在上面的示例中，`incrementBySeven` 和 `incrementByTen` 是常量，但这些常量引用的闭包仍然能够递增它们捕获的 `runningTotal` 变量。这是因为函数和闭包是 *引用类型*。"
 
 #: LanguageGuide/Closures.md:847
 msgid ""
@@ -666,7 +666,7 @@ msgid ""
 "In the example above,\n"
 "it's the choice of closure that `incrementByTen` *refers to* that's constant,\n"
 "and not the contents of the closure itself."
-msgstr "每当你将函数或闭包赋值给一个常量或变量时，你实际上是在将该常量或变量设置为对函数或闭包的 **引用**。在上面的示例中，`incrementByTen` **引用** 的闭包选择是常量，而不是闭包本身的内容。"
+msgstr "每当你将函数或闭包赋值给一个常量或变量时，你实际上是在将该常量或变量设置为对函数或闭包的 *引用*。在上面的示例中，`incrementByTen` *引用* 的闭包选择是常量，而不是闭包本身的内容。"
 
 #: LanguageGuide/Closures.md:854
 msgid ""
@@ -694,7 +694,7 @@ msgid ""
 "When you declare a function that takes a closure as one of its parameters,\n"
 "you can write `@escaping` before the parameter's type\n"
 "to indicate that the closure is allowed to escape."
-msgstr "当闭包作为参数传递给函数，但是这个闭包在函数返回之后才被执行，该闭包被称为 **逃逸** 函数。当你声明一个将闭包作为其参数之一的函数时，你可以在参数的类型之前写入 `@escaping`，以表示这个闭包是允许逃逸的。"
+msgstr "当闭包作为参数传递给函数，但是这个闭包在函数返回之后才被执行，该闭包被称为 *逃逸* 函数。当你声明一个将闭包作为其参数之一的函数时，你可以在参数的类型之前写入 `@escaping`，以表示这个闭包是允许逃逸的。"
 
 #: LanguageGuide/Closures.md:897
 msgid ""
@@ -785,7 +785,7 @@ msgid ""
 "of the expression that's wrapped inside of it.\n"
 "This syntactic convenience lets you omit braces around a function's parameter\n"
 "by writing a normal expression instead of an explicit closure."
-msgstr "**自动闭包** 是一种自动创建的闭包，用于包装作为参数传递给函数的表达式。它不接受任何参数，当它被调用时，它返回包裹在其内部的表达式的值。这种便利语法让你能够省略闭包的大括号，用一个普通的表达式来代替显式的闭包。"
+msgstr "*自动闭包* 是一种自动创建的闭包，用于包装作为参数传递给函数的表达式。它不接受任何参数，当它被调用时，它返回包裹在其内部的表达式的值。这种便利语法让你能够省略闭包的大括号，用一个普通的表达式来代替显式的闭包。"
 
 #: LanguageGuide/Closures.md:1139
 msgid ""
@@ -796,7 +796,7 @@ msgid ""
 "takes an autoclosure for its `condition` and `message` parameters;\n"
 "its `condition` parameter is evaluated only in debug builds\n"
 "and its `message` parameter is evaluated only if `condition` is `false`."
-msgstr "我们经常会 **调用** 采用自动闭包的函数，但是很少去 **实现** 这样的函数。例如，`assert(condition:message:file:line:)` 函数接受自动闭包作为它的 `condition` 和 `message` 参数; 其 `condition` 参数仅在 Debug 版本中计算，而其 `message` 参数仅在 `condition` 为 `false` 时计算。"
+msgstr "我们经常会 *调用* 采用自动闭包的函数，但是很少去 *实现* 这样的函数。例如，`assert(condition:message:file:line:)` 函数接受自动闭包作为它的 `condition` 和 `message` 参数; 其 `condition` 参数仅在 Debug 版本中计算，而其 `message` 参数仅在 `condition` 为 `false` 时计算。"
 
 #: LanguageGuide/Closures.md:1147
 msgid ""

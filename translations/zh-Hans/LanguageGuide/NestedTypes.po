@@ -116,7 +116,7 @@ msgid ""
 "it has an implicit memberwise initializer,\n"
 "as described in <doc:Initialization#Memberwise-Initializers-for-Structure-Types>.\n"
 "You can use this initializer to initialize a new constant called `theAceOfSpades`:"
-msgstr "由于 `BlackjackCard` 是一个没有自定义初始化器的结构体，它具有一个隐式的成员逐一初始化器，正如在 [[doc:Initialization#Memberwise-Initializers-for-Structure-Types](doc:Initialization#Memberwise-Initializers-for-Structure-Types)]中所描述的那样。你可以使用这个初始化器来初始化一个名为 `theAceOfSpades` 的新常量："
+msgstr "由于 `BlackjackCard` 是一个没有自定义构造器的结构体，它具有一个隐式的成员逐一构造器，正如在 <doc:Initialization#Memberwise-Initializers-for-Structure-Types>中所描述的那样。你可以使用这个构造器来初始化一个名为 `theAceOfSpades` 的新常量："
 
 #: LanguageGuide/NestedTypes.md:162
 msgid ""

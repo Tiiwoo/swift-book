@@ -6,3 +6,6 @@
 /TSPL.docc/header.html
 /TSPL.docc/ReferenceManual/SummaryOfTheGrammar.md
 /swift-book
+
+# python
+__pycache__/

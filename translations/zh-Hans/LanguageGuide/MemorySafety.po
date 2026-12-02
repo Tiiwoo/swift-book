@@ -187,7 +187,7 @@ msgid ""
 "Most memory access is instantaneous.\n"
 "For example,\n"
 "all the read and write accesses in the code listing below are instantaneous:"
-msgstr "如果在一次内存访问的过程中没有任何其他代码可以在其开始后、结束前运行，则这次访问是**瞬时**完成的。其性质决定了两次瞬时访问不可能同时发生。大多数内存访问都是瞬时完成的。比如，下面这段代码中的所有读写操作都是瞬时完成的："
+msgstr "如果在一次内存访问的过程中没有任何其他代码可以在其开始后、结束前运行，则这次访问是*瞬时*完成的。其性质决定了两次瞬时访问不可能同时发生。大多数内存访问都是瞬时完成的。比如，下面这段代码中的所有读写操作都是瞬时完成的："
 
 #: LanguageGuide/MemorySafety.md:204
 msgid ""
@@ -201,7 +201,7 @@ msgid ""
 "which is called *overlap*.\n"
 "A long-term access can overlap\n"
 "with other long-term accesses and instantaneous accesses."
-msgstr "然而，也有其他被称作**长时访问**的内存访问 —— 它们的执行过程会「横跨」其它代码的执行。长时访问和瞬时访问的区别在于：前者执行开始后、结束前的这段时间内，其它的代码有可能会执行，我们称之为**重叠**。一次长时访问可以与其它的长时或瞬时访问重叠。"
+msgstr "然而，也有其他被称作*长时访问*的内存访问 —— 它们的执行过程会「横跨」其它代码的执行。长时访问和瞬时访问的区别在于：前者执行开始后、结束前的这段时间内，其它的代码有可能会执行，我们称之为*重叠*。一次长时访问可以与其它的长时或瞬时访问重叠。"
 
 #: LanguageGuide/MemorySafety.md:215
 msgid ""
@@ -345,7 +345,7 @@ msgid ""
 "they access different locations in memory.\n"
 "Even though the two write accesses overlap in time,\n"
 "they don't conflict."
-msgstr "在上面的例子中，通过调用 `shareHealth(with:)` 方法来将 Oscar 的生命值分享给 Maria 并不会造成冲突。因为 `oscar` 是变值方法中 `self` 所对应的值，所以方法执行过程存在对于 `oscar` 的写访问；在相同的时间窗口内，方法对于 `maria` 也会有写访问，因为 `maria` 是作为 in-out 参数传入的。尽管这两次写访问在时间上发生了重叠，它们并不冲突。 "
+msgstr "在上面的例子中，通过调用 `shareHealth(with:)` 方法来将 Oscar 的生命值分享给 Maria 并不会造成冲突。因为 `oscar` 是变值方法中 `self` 所对应的值，所以方法执行过程存在对于 `oscar` 的写访问；在相同的时间窗口内，方法对于 `maria` 也会有写访问，因为 `maria` 是作为 in-out 参数传入的。尽管这两次写访问在时间上发生了重叠，它们并不冲突。"
 
 #: LanguageGuide/MemorySafety.md:499
 msgid ""

@@ -810,7 +810,7 @@ msgid ""
 "Extending existing types to provide initializers that accept new types\n"
 "(including your own type definitions)\n"
 "is covered in <doc:Extensions>."
-msgstr "`SomeType(ofInitialValue)` 是调用 Swift 类型初始化器并赋予初始值的默认方式。在后台，`UInt16` 有一个接受 `UInt8` 值的初始化器，因此该初始化器用于从现有的 `UInt8` 生成一个新的 `UInt16`。但在这里不能使用*任意*类型，而必须是 `UInt16` 提供了初始化器的类型。扩展现有类型以提供接受新类型（包括你自己的类型定义）的初始化器，将在 <doc:Extensions> 中介绍。"
+msgstr "`SomeType(ofInitialValue)` 是调用 Swift 类型构造器并赋予初始值的默认方式。在后台，`UInt16` 有一个接受 `UInt8` 值的构造器，因此该构造器用于从现有的 `UInt8` 生成一个新的 `UInt16`。但在这里不能使用*任意*类型，而必须是 `UInt16` 提供了构造器的类型。扩展现有类型以提供接受新类型（包括你自己的类型定义）的构造器，将在 <doc:Extensions> 中介绍。"
 
 #: LanguageGuide/TheBasics.md:961
 msgid "### Integer and Floating-Point Conversion"
@@ -1043,13 +1043,13 @@ msgid ""
 "The string `\"123\"` can be converted into the numeric value `123`,\n"
 "but the string `\"hello, world\"` doesn't have a corresponding numeric value.\n"
 "The example below uses the initializer to try to convert a `String` into an `Int`:"
-msgstr "举一个可能缺失值的例子，Swift 的 `Int` 类型有一个初始化器，它会尝试将 `String` 值转换为 `Int` 值。但是，只有某些字符串可以转换成整数。字符串 `\"123\"` 可以转换成数值 `123`，但字符串 `\"hello, world\"` 却没有对应的数值。下面的示例使用初始化器尝试将 `String` 转换为 `Int`："
+msgstr "举一个可能缺失值的例子，Swift 的 `Int` 类型有一个构造器，它会尝试将 `String` 值转换为 `Int` 值。但是，只有某些字符串可以转换成整数。字符串 `\"123\"` 可以转换成数值 `123`，但字符串 `\"hello, world\"` 却没有对应的数值。下面的示例使用构造器尝试将 `String` 转换为 `Int`："
 
 #: LanguageGuide/TheBasics.md:1358
 msgid ""
 "Because the initializer in the code above might fail,\n"
 "it returns an *optional* `Int`, rather than an `Int`."
-msgstr "因为上面代码中的初始化器可能会失败，所以它返回的是*可选* `Int`，而不是 `Int`。"
+msgstr "因为上面代码中的构造器可能会失败，所以它返回的是*可选* `Int`，而不是 `Int`。"
 
 #: LanguageGuide/TheBasics.md:1361
 msgid ""

@@ -958,7 +958,7 @@ msgid ""
 msgstr ""
 "1. 你的代码调用 `update(with:)` 方法，该方法先更新了 `measurements` 数组。\n"
 "2. 在你的代码能够更新 `max` 之前，其他地方的代码读取了最大温度值和温度数据列表。\n"
-"3. 然后，你的代码才更新了 `max` 数据，完成了整个更新流程。 "
+"3. 然后，你的代码才更新了 `max` 数据，完成了整个更新流程。"
 
 #: LanguageGuide/Concurrency.md:1286
 msgid ""

@@ -26,7 +26,7 @@ msgid ""
 "to provide an actual implementation of those requirements.\n"
 "Any type that satisfies the requirements of a protocol is said to\n"
 "*conform* to that protocol."
-msgstr "**协议（Protocol）** 定义了满足特定任务或功能所需的方法、属性和其他要求的蓝图。类、结构体或枚举可以 **采用（adopt）** 该协议，并提供协议要求的具体实现。任何满足协议要求的类型都被称为 **遵循（conform）** 该协议。"
+msgstr "*协议（Protocol）* 定义了满足特定任务或功能所需的方法、属性和其他要求的蓝图。类、结构体或枚举可以 *采用（adopt）* 该协议，并提供协议要求的具体实现。任何满足协议要求的类型都被称为 *遵循（conform）* 该协议。"
 
 #: LanguageGuide/Protocols.md:13
 msgid ""
@@ -79,7 +79,7 @@ msgid ""
 "it only specifies the required property name and type.\n"
 "The protocol also specifies whether each property must be gettable\n"
 "or gettable *and* settable."
-msgstr "协议可以要求遵循协议的类型提供特定名称和类型的实例属性或类型属性。协议不指定属性是存储属性还是计算属性，它只指定属性的名称和类型。此外，协议还指定属性是可读的还是可**读写**的。"
+msgstr "协议可以要求遵循协议的类型提供特定名称和类型的实例属性或类型属性。协议不指定属性是存储属性还是计算属性，它只指定属性的名称和类型。此外，协议还指定属性是可读的还是可*读写*的。"
 
 #: LanguageGuide/Protocols.md:107
 msgid ""
@@ -210,7 +210,7 @@ msgid ""
 "the `RandomNumberGenerator` protocol.\n"
 "This class implements a pseudorandom number generator algorithm known as\n"
 "a *linear congruential generator*:"
-msgstr "这里有一个采用并遵循 `RandomNumberGenerator` 协议的类。该类实现了一个叫做 **线性同余生成器（linear congruential generator）** 的伪随机数算法。"
+msgstr "这里有一个采用并遵循 `RandomNumberGenerator` 协议的类。该类实现了一个叫做 *线性同余生成器（linear congruential generator）* 的伪随机数算法。"
 
 #: LanguageGuide/Protocols.md:377
 msgid "## Mutating Method Requirements"
@@ -224,7 +224,7 @@ msgid ""
 "to indicate that the method is allowed to modify the instance it belongs to\n"
 "and any properties of that instance.\n"
 "This process is described in <doc:Methods#Modifying-Value-Types-from-Within-Instance-Methods>."
-msgstr "有时需要在方法中改变（或 **变值（mutate）** ）方法所属的实例。例如，在值类型（即结构体和枚举）的实例方法中，将 `mutating` 关键字作为方法的前缀，写在 `func` 关键字之前，表示可以在该方法中修改它所属的实例以及实例的任意属性的值。这一过程在 <doc:Methods#从实例方法内部修改值类型> 章节中有详细描述。"
+msgstr "有时需要在方法中改变（或 *变值（mutate）* ）方法所属的实例。例如，在值类型（即结构体和枚举）的实例方法中，将 `mutating` 关键字作为方法的前缀，写在 `func` 关键字之前，表示可以在该方法中修改它所属的实例以及实例的任意属性的值。这一过程在 <doc:Methods#从实例方法内部修改值类型> 章节中有详细描述。"
 
 #: LanguageGuide/Protocols.md:386
 msgid ""
@@ -463,7 +463,7 @@ msgid ""
 "that are required by the protocol.\n"
 "Accessing any other APIs on the underlying type\n"
 "requires casting at runtime."
-msgstr "代码使用装箱（boxed）的协议类型时，可以与任何在运行时选择的、符合该协议的类型一起工作。为了支持这种运行时的灵活性，Swift 在必要时会添加一个间接层 —— 称为 **箱子（box）**，这会带来性能开销。由于这种灵活性，Swift 在编译时无法知道底层类型，这意味着你只能访问协议所要求的成员。要访问底层类型的任何其他 API，都需要在运行时进行类型转换。"
+msgstr "代码使用装箱（boxed）的协议类型时，可以与任何在运行时选择的、符合该协议的类型一起工作。为了支持这种运行时的灵活性，Swift 在必要时会添加一个间接层 —— 称为 *箱子（box）*，这会带来性能开销。由于这种灵活性，Swift 在编译时无法知道底层类型，这意味着你只能访问协议所要求的成员。要访问底层类型的任何其他 API，都需要在运行时进行类型转换。"
 
 #: LanguageGuide/Protocols.md:852
 msgid ""
@@ -489,7 +489,7 @@ msgid ""
 "Delegation can be used to respond to a particular action,\n"
 "or to retrieve data from an external source without needing to know\n"
 "the underlying type of that source."
-msgstr "**代理（Delegate）** 是一种设计模式，它允许类或结构体将一些需要它们负责的功能代理给其他类型的实例。代理模式的实现很简单：定义协议来封装那些需要被代理的功能，这样就能确保遵循协议的类型能提供这些功能。代理模式可以用来响应特定的动作，或者接收外部数据源提供的数据，而无需关心外部数据源的类型。"
+msgstr "*代理（Delegate）* 是一种设计模式，它允许类或结构体将一些需要它们负责的功能代理给其他类型的实例。代理模式的实现很简单：定义协议来封装那些需要被代理的功能，这样就能确保遵循协议的类型能提供这些功能。代理模式可以用来响应特定的动作，或者接收外部数据源提供的数据，而无需关心外部数据源的类型。"
 
 #: LanguageGuide/Protocols.md:883
 msgid ""
@@ -556,7 +556,7 @@ msgid ""
 "If the `delegate` property is non-nil,\n"
 "the delegate methods are called,\n"
 "and are passed the `DiceGame` instance as a parameter."
-msgstr "因为 `delegate` 属性是 **可选的** `DiceGame.Delegate`，所以 `play(rounds:)` 方法在每次调用代理方法时都使用可选链，如 <doc:OptionalChaining> 中所述。如果 `delegate` 属性为 nil，这些代理调用将被忽略。如果 `delegate` 属性不为 nil，则会调用代理方法，并将 `DiceGame` 实例作为参数传递。"
+msgstr "因为 `delegate` 属性是 *可选的* `DiceGame.Delegate`，所以 `play(rounds:)` 方法在每次调用代理方法时都使用可选链，如 <doc:OptionalChaining> 中所述。如果 `delegate` 属性为 nil，这些代理调用将被忽略。如果 `delegate` 属性不为 nil，则会调用代理方法，并将 `DiceGame` 实例作为参数传递。"
 
 #: LanguageGuide/Protocols.md:968
 msgid ""
@@ -865,7 +865,7 @@ msgid ""
 "and can add further requirements on top of the requirements it inherits.\n"
 "The syntax for protocol inheritance is similar to the syntax for class inheritance,\n"
 "but with the option to list multiple inherited protocols, separated by commas:"
-msgstr "协议能够 **继承（inherit）** 一个或多个其他协议，可以在继承的协议的基础上增加新的要求。协议的继承语法与类的继承相似，多个被继承的协议间用逗号分隔："
+msgstr "协议能够 *继承（inherit）* 一个或多个其他协议，可以在继承的协议的基础上增加新的要求。协议的继承语法与类的继承相似，多个被继承的协议间用逗号分隔："
 
 #: LanguageGuide/Protocols.md:1596
 msgid ""
@@ -882,7 +882,7 @@ msgid ""
 "*plus* the additional requirements enforced by `PrettyTextRepresentable`.\n"
 "In this example, `PrettyTextRepresentable` adds a single requirement\n"
 "to provide a gettable property called `prettyTextualDescription` that returns a `String`."
-msgstr "例子中定义了一个新的协议 `PrettyTextRepresentable`，它继承自 `TextRepresentable` 协议。任何遵循 `PrettyTextRepresentable` 协议的类型，除了必须满足 `TextRepresentable` 协议的要求，**还要** 额外满足 `PrettyTextRepresentable` 协议的要求。在这个例子中，`PrettyTextRepresentable` 协议额外要求遵循协议的类型提供一个返回值为 `String` 类型的 `prettyTextualDescription` 属性。"
+msgstr "例子中定义了一个新的协议 `PrettyTextRepresentable`，它继承自 `TextRepresentable` 协议。任何遵循 `PrettyTextRepresentable` 协议的类型，除了必须满足 `TextRepresentable` 协议的要求，*还要* 额外满足 `PrettyTextRepresentable` 协议的要求。在这个例子中，`PrettyTextRepresentable` 协议额外要求遵循协议的类型提供一个返回值为 `String` 类型的 `prettyTextualDescription` 属性。"
 
 #: LanguageGuide/Protocols.md:1623
 msgid "The `SnakesAndLadders` class can be extended to adopt and conform to `PrettyTextRepresentable`:"
@@ -980,7 +980,7 @@ msgid ""
 "defined a temporary local protocol that has the combined requirements\n"
 "of all protocols in the composition.\n"
 "Protocol compositions don't define any new protocol types."
-msgstr "要求一个类型同时遵循多个协议是很有用的。你可以使用 **协议组合** 来组合多个协议到一个要求里。协议组合的行为就和你定义的临时局部协议一样，拥有组合中所有协议的需求。协议组合不定义任何新的协议类型。"
+msgstr "要求一个类型同时遵循多个协议是很有用的。你可以使用 *协议组合* 来组合多个协议到一个要求里。协议组合的行为就和你定义的临时局部协议一样，拥有组合中所有协议的需求。协议组合不定义任何新的协议类型。"
 
 #: LanguageGuide/Protocols.md:1837
 msgid ""
@@ -1096,7 +1096,7 @@ msgid ""
 "as a computed property, based on a stored `radius` property.\n"
 "The `Country` class implements the `area` requirement directly as a stored property.\n"
 "Both classes correctly conform to the `HasArea` protocol."
-msgstr "`Circle` 类把 `area` 属性实现为基于存储型属性 `radius` 的计算型属性。`Country` 类则把 `area` 属性实现为存储型属性。这两个类都正确地遵循了 `HasArea` 协议。"
+msgstr "`Circle` 类把 `area` 属性实现为基于存储属性 `radius` 的计算属性。`Country` 类则把 `area` 属性实现为存储属性。这两个类都正确地遵循了 `HasArea` 协议。"
 
 #: LanguageGuide/Protocols.md:2051
 msgid "Here's a class called `Animal`, which doesn't conform to the `HasArea` protocol:"
@@ -1159,7 +1159,7 @@ msgid ""
 "must be marked with the `@objc` attribute.\n"
 "Note that `@objc` protocols can be adopted only by classes,\n"
 "not by structures or enumerations."
-msgstr "协议可以定义 **可选要求（optional requirements）**，遵循协议的类型可以选择是否实现这些要求。在协议中使用 `optional` 关键字作为前缀来定义可选要求。可选要求用在你需要和 Objective-C 打交道的代码中。协议和可选要求都必须带上 `@objc` 属性。注意被标记为 `@objc` 的协议只能被类遵循，不能被结构体和枚举遵循。"
+msgstr "协议可以定义 *可选要求（optional requirements）*，遵循协议的类型可以选择是否实现这些要求。在协议中使用 `optional` 关键字作为前缀来定义可选要求。可选要求用在你需要和 Objective-C 打交道的代码中。协议和可选要求都必须带上 `@objc` 属性。注意被标记为 `@objc` 的协议只能被类遵循，不能被结构体和枚举遵循。"
 
 #: LanguageGuide/Protocols.md:2189
 msgid ""
@@ -1245,7 +1245,7 @@ msgid ""
 "only if `increment(forCount:)` exists ---\n"
 "that is, if it isn't `nil`.\n"
 "This is why `increment(forCount:)` is also written with a question mark after its name."
-msgstr "这里使用了 **两** 层可选链式调用。首先，由于 `dataSource` 可能为 `nil`，因此在 `dataSource` 后边加上了 `?`，以此表明只在 `dataSource` 非空时才去调用 `increment(forCount:)` 方法。其次，即使 `dataSource` **确实**存在 ，也无法保证其是否实现了 `increment(forCount:)` 方法，因为这个方法是可选的。在这里，`increment(forCount:)` 可能没有被实现的可能性，也通过可选链被处理了。只有当 `increment(forCount:)` 存在时——也就是说，如果它不是 `nil` ——才会调用 `increment(forCount:)`。这就是为什么 `increment(forCount:)` 也在名称后面写有一个问号。"
+msgstr "这里使用了 *两* 层可选链式调用。首先，由于 `dataSource` 可能为 `nil`，因此在 `dataSource` 后边加上了 `?`，以此表明只在 `dataSource` 非空时才去调用 `increment(forCount:)` 方法。其次，即使 `dataSource` *确实*存在 ，也无法保证其是否实现了 `increment(forCount:)` 方法，因为这个方法是可选的。在这里，`increment(forCount:)` 可能没有被实现的可能性，也通过可选链被处理了。只有当 `increment(forCount:)` 存在时——也就是说，如果它不是 `nil` ——才会调用 `increment(forCount:)`。这就是为什么 `increment(forCount:)` 也在名称后面写有一个问号。"
 
 #: LanguageGuide/Protocols.md:2299
 msgid ""
@@ -1258,7 +1258,7 @@ msgid ""
 "the result is still wrapped in a single optional.\n"
 "For more information about using multiple optional chaining operations,\n"
 "see <doc:OptionalChaining#Linking-Multiple-Levels-of-Chaining>."
-msgstr "调用 `increment(forCount:)` 方法在上述两种情形下都有可能失败，所以返回值为 `Int?` **可选** 类型，即使在 `CounterDataSource` 协议中，`increment(forCount:)` 的返回值类型是非可选 `Int`。另外，即使这里使用了两层可选链式调用，最后的返回结果依旧是单层的可选类型。关于使用多层可选链式调用的更多信息，参见 <doc:OptionalChaining#连接多层可选链式调用>。"
+msgstr "调用 `increment(forCount:)` 方法在上述两种情形下都有可能失败，所以返回值为 `Int?` *可选* 类型，即使在 `CounterDataSource` 协议中，`increment(forCount:)` 的返回值类型是非可选 `Int`。另外，即使这里使用了两层可选链式调用，最后的返回结果依旧是单层的可选类型。关于使用多层可选链式调用的更多信息，参见 <doc:OptionalChaining#连接多层可选链式调用>。"
 
 #: LanguageGuide/Protocols.md:2309
 msgid ""
@@ -1282,7 +1282,7 @@ msgid ""
 "so its value is an optional `Int` value,\n"
 "even though `fixedIncrement` is defined as a non-optional `Int` property\n"
 "as part of the `CounterDataSource` protocol definition."
-msgstr "如果 **没有** 从 `increment(forCount:)` 方法获取到值，可能由于 `dataSource` 为 `nil`，或者它并没有实现 `increment(forCount:)` 方法，那么 `increment()` 方法将试图从数据源的 `fixedIncrement` 属性中获取增量。`fixedIncrement` 是一个可选属性，因此属性值是一个可选 `Int` 值，即使该属性在 `CounterDataSource` 协议中的类型是非可选的 `Int`。"
+msgstr "如果 *没有* 从 `increment(forCount:)` 方法获取到值，可能由于 `dataSource` 为 `nil`，或者它并没有实现 `increment(forCount:)` 方法，那么 `increment()` 方法将试图从数据源的 `fixedIncrement` 属性中获取增量。`fixedIncrement` 是一个可选属性，因此属性值是一个可选 `Int` 值，即使该属性在 `CounterDataSource` 协议中的类型是非可选的 `Int`。"
 
 #: LanguageGuide/Protocols.md:2327
 msgid ""

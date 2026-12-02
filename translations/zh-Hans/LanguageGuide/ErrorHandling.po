@@ -24,7 +24,7 @@ msgid ""
 "Swift provides first-class support for\n"
 "throwing, catching, propagating, and manipulating\n"
 "recoverable errors at runtime."
-msgstr "**错误处理(Error handling)** 是对程序中的错误条件做出响应并从中恢复的过程。Swift 为在运行时抛出、捕获、传递和处理可恢复错误提供了一等支持。"
+msgstr "*错误处理(Error handling)* 是对程序中的错误条件做出响应并从中恢复的过程。Swift 为在运行时抛出、捕获、传递和处理可恢复错误提供了一等支持。"
 
 #: LanguageGuide/ErrorHandling.md:11
 msgid ""
@@ -155,7 +155,7 @@ msgid ""
 "A function marked with `throws` is called a *throwing function*.\n"
 "If the function specifies a return type,\n"
 "you write the `throws` keyword before the return arrow (`->`)."
-msgstr "为了表示函数、方法或构造器可以抛出错误，你可以在函数声明中的参数后写入 `throws` 关键字。标有 `throws` 的函数称为 **throwing函数**。如果该函数指定了返回类型，则应在返回箭头（`->`）之前写入 `throws` 关键字。"
+msgstr "为了表示函数、方法或构造器可以抛出错误，你可以在函数声明中的参数后写入 `throws` 关键字。标有 `throws` 的函数称为 *throwing函数*。如果该函数指定了返回类型，则应在返回箭头（`->`）之前写入 `throws` 关键字。"
 
 #: LanguageGuide/ErrorHandling.md:184
 msgid ""
@@ -288,7 +288,7 @@ msgid ""
 "If the error propagates to the top-level scope\n"
 "without being handled,\n"
 "you'll get a runtime error."
-msgstr "`catch` 子句不必处理 `do` 子句中的代码可能抛出的所有错误。如果没有 `catch` 子句处理错误，则错误会传播到周围的作用域。但是，传播的错误必须由 **某个** 周围作用域处理。在非throwing函数中， `do`-`catch` 语句必须处理错误。在throwing函数中，必须由 `do`-`catch` 语句或调用者处理错误。如果错误传递到了顶层作用域却依然没有被处理，则会出现运行时错误。"
+msgstr "`catch` 子句不必处理 `do` 子句中的代码可能抛出的所有错误。如果没有 `catch` 子句处理错误，则错误会传播到周围的作用域。但是，传播的错误必须由 *某个* 周围作用域处理。在非throwing函数中， `do`-`catch` 语句必须处理错误。在throwing函数中，必须由 `do`-`catch` 语句或调用者处理错误。如果错误传递到了顶层作用域却依然没有被处理，则会出现运行时错误。"
 
 #: LanguageGuide/ErrorHandling.md:492
 msgid ""
@@ -462,7 +462,7 @@ msgid ""
 "because you write the error type after `throws` in the declaration.\n"
 "For example,\n"
 "the function below throws `StatisticsError` values as its errors."
-msgstr "要指定函数只抛出 `StatisticsError` 值作为其错误，你可以在声明函数时写入 `throws(StatisticsError)` 而不是 `throws` 。这种语法也被称为 **指定类型抛错(typed throws)**，因为你在声明中的 `throws` 后面指定了错误类型。例如，下面的函数抛出 `StatisticsError` 值作为其错误。"
+msgstr "要指定函数只抛出 `StatisticsError` 值作为其错误，你可以在声明函数时写入 `throws(StatisticsError)` 而不是 `throws` 。这种语法也被称为 *指定类型抛错(typed throws)*，因为你在声明中的 `throws` 后面指定了错误类型。例如，下面的函数抛出 `StatisticsError` 值作为其错误。"
 
 #: LanguageGuide/ErrorHandling.md:783
 msgid ""

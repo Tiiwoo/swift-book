@@ -25,7 +25,7 @@ msgid ""
 "separate methods for setting and retrieval.\n"
 "For example, you access elements in an `Array` instance as `someArray[index]`\n"
 "and elements in a `Dictionary` instance as `someDictionary[key]`."
-msgstr "**下标**可以定义在类、结构体和枚举中，是访问集合、列表或序列中元素的快捷方式。可以使用下标的索引设置和获取值，而不需要再调用对应的存取方法。举例来说，用下标访问一个 `Array` 实例中的元素可以写作 `someArray[index]`，访问 `Dictionary` 实例中的元素可以写作 `someDictionary[key]`。"
+msgstr "*下标*可以定义在类、结构体和枚举中，是访问集合、列表或序列中元素的快捷方式。可以使用下标的索引设置和获取值，而不需要再调用对应的存取方法。举例来说，用下标访问一个 `Array` 实例中的元素可以写作 `someArray[index]`，访问 `Dictionary` 实例中的元素可以写作 `someDictionary[key]`。"
 
 #: LanguageGuide/Subscripts.md:12
 msgid ""
@@ -52,7 +52,7 @@ msgid ""
 "Unlike instance methods, subscripts can be read-write or read-only.\n"
 "This behavior is communicated by a getter and setter\n"
 "in the same way as for computed properties:"
-msgstr "下标允许你通过在实例名称后面的方括号中传入一个或者多个索引值来对实例进行查询。它的语法类似于实例方法语法和计算型属性语法。定义下标使用 `subscript` 关键字，与定义实例方法类似，都是指定一个或多个输入参数和一个返回类型。与实例方法不同的是，下标可以设定为读写或只读。这种行为由 getter 和 setter 实现，类似计算型属性："
+msgstr "下标允许你通过在实例名称后面的方括号中传入一个或者多个索引值来对实例进行查询。它的语法类似于实例方法语法和计算属性语法。定义下标使用 `subscript` 关键字，与定义实例方法类似，都是指定一个或多个输入参数和一个返回类型。与实例方法不同的是，下标可以设定为读写或只读。这种行为由 getter 和 setter 实现，类似计算属性："
 
 #: LanguageGuide/Subscripts.md:65
 msgid ""
@@ -68,7 +68,7 @@ msgid ""
 "As with read-only computed properties,\n"
 "you can simplify the declaration of a read-only subscript\n"
 "by removing the `get` keyword and its braces:"
-msgstr "如同只读计算型属性，对于只读下标的声明，你可以通过省略 `get` 关键字和对应的大括号组来进行简写:"
+msgstr "如同只读计算属性，对于只读下标的声明，你可以通过省略 `get` 关键字和对应的大括号组来进行简写:"
 
 #: LanguageGuide/Subscripts.md:94
 msgid ""
@@ -178,7 +178,7 @@ msgid ""
 "the types of the value or values that are contained within the subscript brackets\n"
 "at the point that the subscript is used.\n"
 "This definition of multiple subscripts is known as *subscript overloading*."
-msgstr "一个类或结构体可以根据自身需要提供多个下标实现，使用下标时将通过入参的数量和类型进行区分，自动匹配合适的下标。它通常被称为 **下标重载**。"
+msgstr "一个类或结构体可以根据自身需要提供多个下标实现，使用下标时将通过入参的数量和类型进行区分，自动匹配合适的下标。它通常被称为 *下标重载*。"
 
 #: LanguageGuide/Subscripts.md:221
 msgid ""
@@ -261,4 +261,4 @@ msgid ""
 "Classes can use the `class` keyword instead,\n"
 "to allow subclasses to override the superclass’s implementation of that subscript.\n"
 "The example below shows how you define and call a type subscript:"
-msgstr "正如上节所述，实例下标是在特定类型的一个实例上调用的下标。你也可以定义一种在这个类型自身上调用的下标。这种下标被称作 **类型下标**。你可以通过在 `subscript` 关键字之前写下 `static` 关键字的方式来表示一个类型下标。类型可以使用 `class` 关键字来代替 `static`，它允许子类重写父类中对那个下标的实现。下面的例子展示了如何定义和调用一个类型下标:"
+msgstr "正如上节所述，实例下标是在特定类型的一个实例上调用的下标。你也可以定义一种在这个类型自身上调用的下标。这种下标被称作 *类型下标*。你可以通过在 `subscript` 关键字之前写下 `static` 关键字的方式来表示一个类型下标。类型可以使用 `class` 关键字来代替 `static`，它允许子类重写父类中对那个下标的实现。下面的例子展示了如何定义和调用一个类型下标:"

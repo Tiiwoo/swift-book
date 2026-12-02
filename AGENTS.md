@@ -12,7 +12,7 @@
 ## 常见任务
 
 - **翻译新内容 / 复核**：先读 `translations/TRANSLATING.md` 和 `translations/glossary.md`，
-  然后按其中的 todo → apply → check 流程操作。提交前 `check` 必须报告 0 个问题。
+  然后按其中的 todo → apply → check 流程操作。提交前 `check` 必须报告 0 个问题（它会检查英文残留、坏链接、术语和强调样式；fuzzy 条目不计入）。
 - **同步上游**：见 `translations/README.md` 的“与上游同步”。
 - **构建与部署**：见 `site/README.md`。
 

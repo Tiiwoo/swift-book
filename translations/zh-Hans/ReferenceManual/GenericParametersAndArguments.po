@@ -25,7 +25,7 @@ msgid ""
 "can work with. These type parameters act as placeholders that\n"
 "are replaced by actual concrete type arguments when an instance of a generic type is\n"
 "created or a generic function or initializer is called."
-msgstr "本节描述泛型类型、泛型函数和泛型构造器的形参和实参。在声明泛型类型、函数或构造器时，需要指定泛型可处理的类型形参。这些类型形参相当于占位符，当实例化泛型类型或调用泛型函数、初始化器时，会被具体的类型实参替换。"
+msgstr "本节描述泛型类型、泛型函数和泛型构造器的形参和实参。在声明泛型类型、函数或构造器时，需要指定泛型可处理的类型形参。这些类型形参相当于占位符，当实例化泛型类型或调用泛型函数、构造器时，会被具体的类型实参替换。"
 
 #: ReferenceManual/GenericParametersAndArguments.md:12
 msgid "For an overview of generics in Swift, see <doc:Generics>."

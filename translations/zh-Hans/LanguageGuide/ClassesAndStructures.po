@@ -75,7 +75,7 @@ msgid ""
 "- Conform to protocols to provide standard functionality of a certain kind"
 msgstr ""
 "- 定义属性来存储值\n"
-"- 定义方法来提供功能  \n"
+"- 定义方法来提供功能\n"
 "- 定义下标来使用下标语法访问其值\n"
 "- 定义构造器来设置初始状态\n"
 "- 被扩展以增加默认实现之外的功能\n"
@@ -139,7 +139,7 @@ msgstr ""
 
 #: LanguageGuide/ClassesAndStructures.md:64
 msgid "### Definition Syntax"
-msgstr "### 定义语法  "
+msgstr "### 定义语法"
 
 #: LanguageGuide/ClassesAndStructures.md:66
 msgid ""
@@ -276,7 +276,7 @@ msgid ""
 "`someResolution.width` refers to the `width` property of `someResolution`,\n"
 "and returns its default initial value of `0`."
 msgstr ""
-"在这个例子中，`someResolution.width` 指的是 \n"
+"在这个例子中，`someResolution.width` 指的是\n"
 "`someResolution` 的 `width` 属性，\n"
 "并返回其默认初始值 `0`。"
 
@@ -290,7 +290,7 @@ msgstr ""
 
 #: LanguageGuide/ClassesAndStructures.md:233
 msgid "You can also use dot syntax to assign a new value to a variable property:"
-msgstr "你还可以使用点语法为可变属性赋值："
+msgstr "你还可以使用点语法为变量属性赋值："
 
 #: LanguageGuide/ClassesAndStructures.md:251
 msgid "### Memberwise Initializers for Structure Types"
@@ -380,7 +380,7 @@ msgid ""
 "(1920 pixels wide by 1080 pixels high)."
 msgstr ""
 "这个例子声明了一个名为 `hd` 的常量，\n"
-"并将其设置为一个使用全高清视频宽度和高度 \n"
+"并将其设置为一个使用全高清视频宽度和高度\n"
 "(1920 像素宽、1080 像素高) 初始化的 `Resolution` 实例。"
 
 #: LanguageGuide/ClassesAndStructures.md:341
@@ -432,7 +432,7 @@ msgstr ""
 "当 `hd` 赋值给 `cinema` 时，\n"
 "存储在 `hd` 中的*值*被复制到了新的 `cinema` 实例中。\n"
 "最终结果是拥有完全相同值的两个独立的实例。\n"
-"然而，由于它们是独立的实例，将 `cinema` 的宽度设置为 `2048` \n"
+"然而，由于它们是独立的实例，将 `cinema` 的宽度设置为 `2048`\n"
 "并不会影响存储在 `hd` 中的宽度，如下图所示："
 
 #: LanguageGuide/ClassesAndStructures.md:410
@@ -448,7 +448,7 @@ msgid ""
 msgstr ""
 "当 `currentDirection` 赋值给 `rememberedDirection`，\n"
 "它实际上是拷贝了这个值。\n"
-"赋值过程结束后再修改 `currentDirection` 的值并不影响 \n"
+"赋值过程结束后再修改 `currentDirection` 的值并不影响\n"
 "`rememberedDirection`所储存的原始值的拷贝。"
 
 #: LanguageGuide/ClassesAndStructures.md:459
@@ -578,7 +578,7 @@ msgid ""
 "- Identical to (`===`)\n"
 "- Not identical to (`!==`)"
 msgstr ""
-"- 恒等 (`===`) \n"
+"- 恒等 (`===`)\n"
 "- 不恒等 (`!==`)"
 
 #: LanguageGuide/ClassesAndStructures.md:622

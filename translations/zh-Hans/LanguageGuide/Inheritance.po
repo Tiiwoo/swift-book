@@ -357,7 +357,7 @@ msgid ""
 "> you can simply observe any value changes from within the custom setter."
 msgstr ""
 "> 注意: 你无法为继承的常量存储属性或继承的只读计算属性添加属性观察器。这些属性的值无法被修改，所以在重写时提供 `willSet` 或 `didSet` 实现是不合适的。\n"
-"> \n"
+">\n"
 "> 另请注意，你不能为同一属性提供重写的 setter 和重写的属性观察器。如果你想观察属性值的变化，并且你已经为该属性提供了自定义 setter，你可以简单地在自定义 setter 中观察任何值的变化。"
 
 #: LanguageGuide/Inheritance.md:446

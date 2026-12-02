@@ -335,7 +335,7 @@ msgid ""
 "  however, you can't use it when declaring deinitializers.\n"
 "  Swift must be able to call a class's deinitializers from any context,\n"
 "  both synchronous and asynchronous."
-msgstr "  你可以在大多数声明中使用 `noasync` 参数；但是，你不能在声明反初始化器时使用它。Swift 必须能够从任何上下文（同步和异步）调用类的反初始化器。"
+msgstr "  你可以在大多数声明中使用 `noasync` 参数；但是，你不能在声明析构器时使用它。Swift 必须能够从任何上下文（同步和异步）调用类的析构器。"
 
 #: ReferenceManual/Attributes.md:298
 msgid ""

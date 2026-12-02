@@ -111,7 +111,7 @@ msgid ""
 "and prints a message to indicate that initialization is underway.\n"
 "The `Person` class also has a deinitializer\n"
 "that prints a message when an instance of the class is deallocated."
-msgstr "`Person` 类有一个初始化器，用于设置实例的 `name` 属性并打印一条消息，表示初始化正在进行。`Person` 类还有一个析构器，当类的实例被释放时打印一条消息。"
+msgstr "`Person` 类有一个构造器，用于设置实例的 `name` 属性并打印一条消息，表示初始化正在进行。`Person` 类还有一个析构器，当类的实例被释放时打印一条消息。"
 
 #: LanguageGuide/AutomaticReferenceCounting.md:97
 msgid ""
@@ -134,7 +134,7 @@ msgid ""
 "Note that the message `\"John Appleseed is being initialized\"` is printed\n"
 "at the point that you call the `Person` class's initializer.\n"
 "This confirms that initialization has taken place."
-msgstr "注意，当你调用 `Person` 类的初始化器时，会打印消息 `\"John Appleseed is being initialized\"`。这确认了初始化已经发生。"
+msgstr "注意，当你调用 `Person` 类的构造器时，会打印消息 `\"John Appleseed is being initialized\"`。这确认了初始化已经发生。"
 
 #: LanguageGuide/AutomaticReferenceCounting.md:141
 msgid ""
@@ -489,7 +489,7 @@ msgid ""
 "to a custom `CreditCard` initializer.\n"
 "This ensures that a `CreditCard` instance always has\n"
 "a `customer` instance associated with it when the `CreditCard` instance is created."
-msgstr "此外，只能通过将 `number` 值和 `customer` 实例传递给自定义 `CreditCard` 初始化器来创建新的 `CreditCard` 实例。这确保了当 `CreditCard` 实例被创建时，它总是有一个与之关联的 `customer` 实例。"
+msgstr "此外，只能通过将 `number` 值和 `customer` 实例传递给自定义 `CreditCard` 构造器来创建新的 `CreditCard` 实例。这确保了当 `CreditCard` 实例被创建时，它总是有一个与之关联的 `customer` 实例。"
 
 #: LanguageGuide/AutomaticReferenceCounting.md:639
 msgid ""
@@ -721,7 +721,7 @@ msgid ""
 "To set up the interdependency between the two classes,\n"
 "the initializer for `City` takes a `Country` instance,\n"
 "and stores this instance in its `country` property."
-msgstr "为了建立两个类之间的相互依赖关系，`City` 的初始化器接受一个 `Country` 实例，并将这个实例存储在其 `country` 属性中。"
+msgstr "为了建立两个类之间的相互依赖关系，`City` 的构造器接受一个 `Country` 实例，并将这个实例存储在其 `country` 属性中。"
 
 #: LanguageGuide/AutomaticReferenceCounting.md:1033
 msgid ""
@@ -729,7 +729,7 @@ msgid ""
 "However, the initializer for `Country` can't pass `self` to the `City` initializer\n"
 "until a new `Country` instance is fully initialized,\n"
 "as described in <doc:Initialization#Two-Phase-Initialization>."
-msgstr "`City` 的初始化器是在 `Country` 的初始化器内部调用的。然而，`Country` 的初始化器在新的 `Country` 实例完全初始化之前，不能将 `self` 传递给 `City` 初始化器，如<doc:Initialization#两段式构造过程>中所述。"
+msgstr "`City` 的构造器是在 `Country` 的构造器内部调用的。然而，`Country` 的构造器在新的 `Country` 实例完全初始化之前，不能将 `self` 传递给 `City` 构造器，如<doc:Initialization#两段式构造过程>中所述。"
 
 #: LanguageGuide/AutomaticReferenceCounting.md:1038
 msgid ""
@@ -753,7 +753,7 @@ msgid ""
 "The `Country` initializer can therefore pass `self` as one of the parameters for\n"
 "the `City` initializer when the `Country` initializer is setting\n"
 "its own `capitalCity` property."
-msgstr "因为 `capitalCity` 有一个默认的 `nil` 值，一旦 `Country` 实例在其初始化器中设置了 `name` 属性，新的 `Country` 实例就被认为是完全初始化的。这意味着 `Country` 初始化器可以在 `name` 属性被设置后，立即开始引用和传递隐式的 `self` 属性。因此，当 `Country` 初始化器设置自己的 `capitalCity` 属性时，`Country` 初始化器可以将 `self` 作为参数之一传递给 `City` 初始化器。"
+msgstr "因为 `capitalCity` 有一个默认的 `nil` 值，一旦 `Country` 实例在其构造器中设置了 `name` 属性，新的 `Country` 实例就被认为是完全初始化的。这意味着 `Country` 构造器可以在 `name` 属性被设置后，立即开始引用和传递隐式的 `self` 属性。因此，当 `Country` 构造器设置自己的 `capitalCity` 属性时，`Country` 构造器可以将 `self` 作为参数之一传递给 `City` 构造器。"
 
 #: LanguageGuide/AutomaticReferenceCounting.md:1056
 msgid ""
@@ -770,7 +770,7 @@ msgid ""
 "The `capitalCity` property can be used and accessed like a non-optional value\n"
 "once initialization is complete,\n"
 "while still avoiding a strong reference cycle."
-msgstr "在上面的例子中，使用隐式解包可选类型意味着满足了所有两阶段类初始化器的要求。一旦初始化完成，`capitalCity` 属性就可以像非可选值一样使用和访问，同时仍然避免了强引用循环。"
+msgstr "在上面的例子中，使用隐式解包可选类型意味着满足了所有两阶段类构造器的要求。一旦初始化完成，`capitalCity` 属性就可以像非可选值一样使用和访问，同时仍然避免了强引用循环。"
 
 #: LanguageGuide/AutomaticReferenceCounting.md:1083
 msgid "## Strong Reference Cycles for Closures"
@@ -888,7 +888,7 @@ msgid ""
 "to initialize a new element.\n"
 "The class also defines a deinitializer,\n"
 "which prints a message to show when an `HTMLElement` instance is deallocated."
-msgstr "`HTMLElement` 类提供了一个单一的初始化器，它接受一个 `name` 参数和一个可选的 `text` 参数来初始化一个新元素。该类还定义了一个析构器，用于在 `HTMLElement` 实例被释放时打印一条消息。"
+msgstr "`HTMLElement` 类提供了一个单一的构造器，它接受一个 `name` 参数和一个可选的 `text` 参数来初始化一个新元素。该类还定义了一个析构器，用于在 `HTMLElement` 实例被释放时打印一条消息。"
 
 #: LanguageGuide/AutomaticReferenceCounting.md:1239
 msgid "Here's how you use the `HTMLElement` class to create and print a new instance:"

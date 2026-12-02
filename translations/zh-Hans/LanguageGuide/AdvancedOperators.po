@@ -67,7 +67,7 @@ msgid ""
 "such as graphics programming and device driver creation.\n"
 "Bitwise operators can also be useful when you work with raw data from external sources,\n"
 "such as encoding and decoding data for communication over a custom protocol."
-msgstr "**位运算符** 使你能够操作数据结构内的单个原始数据位。它们经常用于底层编程，如图形编程和设备驱动程序创建。当你处理来自外部源的原始数据时，位运算符也可能很有用，例如为通过自定义协议进行通信而编码和解码数据。"
+msgstr "*位运算符* 使你能够操作数据结构内的单个原始数据位。它们经常用于底层编程，如图形编程和设备驱动程序创建。当你处理来自外部源的原始数据时，位运算符也可能很有用，例如为通过自定义协议进行通信而编码和解码数据。"
 
 #: LanguageGuide/AdvancedOperators.md:40
 msgid "Swift supports all of the bitwise operators found in C, as described below."
@@ -79,7 +79,7 @@ msgstr "### 按位取反运算符"
 
 #: LanguageGuide/AdvancedOperators.md:44
 msgid "The *bitwise NOT operator* (`~`) inverts all bits in a number:"
-msgstr "**按位取反运算符** （ `~` ）对一个数字中的所有位进行取反："
+msgstr "*按位取反运算符* （ `~` ）对一个数字中的所有位进行取反："
 
 #: LanguageGuide/AdvancedOperators.md:48
 msgid ""
@@ -117,7 +117,7 @@ msgid ""
 "The *bitwise AND operator* (`&`) combines the bits of two numbers.\n"
 "It returns a new number whose bits are set to `1`\n"
 "only if the bits were equal to `1` in *both* input numbers:"
-msgstr "**按位与运算符** (`&` ）组合两个数字的位。它返回一个新数字，只有在两个输入数字中相应的位都等于 1 时，新数字的相应位才设置为 1:"
+msgstr "*按位与运算符* (`&` ）组合两个数字的位。它返回一个新数字，只有在两个输入数字中相应的位都等于 1 时，新数字的相应位才设置为 1:"
 
 #: LanguageGuide/AdvancedOperators.md:92
 msgid ""
@@ -137,7 +137,7 @@ msgid ""
 "The *bitwise OR operator* (`|`) compares the bits of two numbers.\n"
 "The operator returns a new number whose bits are set to `1`\n"
 "if the bits are equal to `1` in *either* input number:"
-msgstr "**按位或运算符** （ `|` ）比较两个数字的位。如果 **任一** 输入数字中的位等于 `1` ，则运算符返回一个新数字，其相应位设置为 `1` ："
+msgstr "*按位或运算符* （ `|` ）比较两个数字的位。如果 *任一* 输入数字中的位等于 `1` ，则运算符返回一个新数字，其相应位设置为 `1` ："
 
 #: LanguageGuide/AdvancedOperators.md:125
 msgid ""
@@ -158,7 +158,7 @@ msgid ""
 "The operator returns a new number whose bits are set to `1`\n"
 "where the input bits are different\n"
 "and are set to `0` where the input bits are the same:"
-msgstr "**按位异或运算符** ，或 \"异或运算符\" （ `^` ），比较两个数字的位。运算符返回一个新数字，在输入位不同的地方，新数字的相应位设置为 `1` ，在输入位相同的地方，新数字的相应位设置为 `0` :"
+msgstr "*按位异或运算符* ，或 \"异或运算符\" （ `^` ），比较两个数字的位。运算符返回一个新数字，在输入位不同的地方，新数字的相应位设置为 `1` ，在输入位相同的地方，新数字的相应位设置为 `0` :"
 
 #: LanguageGuide/AdvancedOperators.md:157
 msgid ""
@@ -180,7 +180,7 @@ msgid ""
 "and *bitwise right shift operator* (`>>`)\n"
 "move all bits in a number to the left or the right by a certain number of places,\n"
 "according to the rules defined below."
-msgstr "**按位左移运算符** (`<<` ）和 **按位右移运算符** (`>>` ）根据下面定义的规则，将数字中的所有位向左或向右移动特定数量的位置。"
+msgstr "*按位左移运算符* (`<<` ）和 *按位右移运算符* (`>>` ）根据下面定义的规则，将数字中的所有位向左或向右移动特定数量的位置。"
 
 #: LanguageGuide/AdvancedOperators.md:188
 msgid ""
@@ -211,7 +211,7 @@ msgstr ""
 
 #: LanguageGuide/AdvancedOperators.md:206
 msgid "This approach is known as a *logical shift*."
-msgstr "这种方法被称为 **逻辑移位**。"
+msgstr "这种方法被称为 *逻辑移位*。"
 
 #: LanguageGuide/AdvancedOperators.md:208
 msgid ""
@@ -303,7 +303,7 @@ msgid ""
 "Positive numbers are stored in exactly the same way as for unsigned integers,\n"
 "counting upwards from `0`.\n"
 "Here's how the bits inside an `Int8` look for the number `4`:"
-msgstr "剩余的位（称为 **值位** ）存储实际值。正数的存储方式与无符号整数完全相同，从 0 开始向上计数。以下是 `Int8` 中数字 4 的位的样子："
+msgstr "剩余的位（称为 *值位* ）存储实际值。正数的存储方式与无符号整数完全相同，从 0 开始向上计数。以下是 `Int8` 中数字 4 的位的样子："
 
 #: LanguageGuide/AdvancedOperators.md:329
 msgid ""
@@ -336,7 +336,7 @@ msgid ""
 "This encoding for negative numbers is known as a *two's complement* representation.\n"
 "It may seem an unusual way to represent negative numbers,\n"
 "but it has several advantages."
-msgstr "这种编码负数的方法被称为 **二进制补码** 表示。虽然这看起来是一种不寻常的表示负数的方式，但它有几个优点。"
+msgstr "这种编码负数的方法被称为 *二进制补码* 表示。虽然这看起来是一种不寻常的表示负数的方式，但它有几个优点。"
 
 #: LanguageGuide/AdvancedOperators.md:352
 msgid ""
@@ -357,13 +357,13 @@ msgid ""
 "apply the same rules as for unsigned integers,\n"
 "but fill any empty bits on the left with the *sign bit*,\n"
 "rather than with a zero."
-msgstr "其次，二进制补码表示还允许你像正数一样将负数的位向左和向右移动，并且每向左移动一位仍然会使其加倍，每向右移动一位则会将其减半。为了实现这一点，在对有符号整数进行右移时使用了一个额外的规则：当你将有符号整数向右移动时，应用与无符号整数相同的规则，但用 **符号位** 填充左侧的任何空位，而不是用零填充。"
+msgstr "其次，二进制补码表示还允许你像正数一样将负数的位向左和向右移动，并且每向左移动一位仍然会使其加倍，每向右移动一位则会将其减半。为了实现这一点，在对有符号整数进行右移时使用了一个额外的规则：当你将有符号整数向右移动时，应用与无符号整数相同的规则，但用 *符号位* 填充左侧的任何空位，而不是用零填充。"
 
 #: LanguageGuide/AdvancedOperators.md:371
 msgid ""
 "This action ensures that signed integers have the same sign after they're shifted to the right,\n"
 "and is known as an *arithmetic shift*."
-msgstr "这个操作确保了有符号整数在向右移动后保持相同的符号，这被称为 **算术移位**。"
+msgstr "这个操作确保了有符号整数在向右移动后保持相同的符号，这被称为 *算术移位*。"
 
 #: LanguageGuide/AdvancedOperators.md:374
 msgid ""
@@ -407,7 +407,7 @@ msgid ""
 "Swift provides three arithmetic *overflow operators* that opt in to\n"
 "the overflow behavior for integer calculations.\n"
 "These operators all begin with an ampersand (`&`):"
-msgstr "然而，当你特别希望溢出条件截断可用位数时，你可以选择这种行为而不会触发错误。Swift 提供了三个算术 **溢出运算符**,可以选择整数计算的溢出行为。这些运算符都以 & 符号开头："
+msgstr "然而，当你特别希望溢出条件截断可用位数时，你可以选择这种行为而不会触发错误。Swift 提供了三个算术 *溢出运算符*,可以选择整数计算的溢出行为。这些运算符都以 & 符号开头："
 
 #: LanguageGuide/AdvancedOperators.md:421
 msgid ""
@@ -497,7 +497,7 @@ msgstr "## 优先级和结合性"
 msgid ""
 "Operator *precedence* gives some operators higher priority than others;\n"
 "these operators are applied first."
-msgstr "运算符 **优先级** 给予某些运算符比其他运算符更高的优先级;这些运算符会首先被应用。"
+msgstr "运算符 *优先级* 给予某些运算符比其他运算符更高的优先级;这些运算符会首先被应用。"
 
 #: LanguageGuide/AdvancedOperators.md:541
 msgid ""
@@ -506,7 +506,7 @@ msgid ""
 "either grouped from the left, or grouped from the right.\n"
 "Think of it as meaning “they associate with the expression to their left,”\n"
 "or “they associate with the expression to their right.”"
-msgstr "运算符 **结合性** 定义了具有相同优先级的运算符如何组合在一起 --- 要么从左边组合，要么从右边组合。可以将其理解为\"它们与左边的表达式相关联\",或\"它们与右边的表达式相关联\"。"
+msgstr "运算符 *结合性* 定义了具有相同优先级的运算符如何组合在一起 --- 要么从左边组合，要么从右边组合。可以将其理解为\"它们与左边的表达式相关联\",或\"它们与右边的表达式相关联\"。"
 
 #: LanguageGuide/AdvancedOperators.md:547
 msgid ""
@@ -551,7 +551,7 @@ msgid ""
 "Remainder and multiplication both associate with the expression to their left.\n"
 "Think of this as adding implicit parentheses around these parts of the expression,\n"
 "starting from their left:"
-msgstr "然而，余数和乘法具有 **相同** 的优先级。要确定使用的确切计算顺序，你还需要考虑它们的结合性。余数和乘法都与它们左边的表达式相关联。可以将其理解为在表达式的这些部分周围添加隐式括号，从左边开始："
+msgstr "然而，余数和乘法具有 *相同* 的优先级。要确定使用的确切计算顺序，你还需要考虑它们的结合性。余数和乘法都与它们左边的表达式相关联。可以将其理解为在表达式的这些部分周围添加隐式括号，从左边开始："
 
 #: LanguageGuide/AdvancedOperators.md:615
 msgid "`(3 % 4)` is `3`, so this is equivalent to:"
@@ -589,7 +589,7 @@ msgstr "## 运算符方法"
 msgid ""
 "Classes and structures can provide their own implementations of existing operators.\n"
 "This is known as *overloading* the existing operators."
-msgstr "类和结构体可以为现有运算符提供自定义的实现。这被称为 **重载** 现有运算符。"
+msgstr "类和结构体可以为现有运算符提供自定义的实现。这被称为 *重载* 现有运算符。"
 
 #: LanguageGuide/AdvancedOperators.md:674
 msgid ""
@@ -606,7 +606,7 @@ msgid ""
 "a two-dimensional position vector `(x, y)`,\n"
 "followed by a definition of an *operator method*\n"
 "to add together instances of the `Vector2D` structure:"
-msgstr "该示例定义了一个 `Vector2D` 结构体，用于表示二维位置向量 `(x, y)` ，然后定义了一个 **运算符方法** 来将 `Vector2D` 结构体的实例相加："
+msgstr "该示例定义了一个 `Vector2D` 结构体，用于表示二维位置向量 `(x, y)` ，然后定义了一个 *运算符方法* 来将 `Vector2D` 结构体的实例相加："
 
 #: LanguageGuide/AdvancedOperators.md:713
 msgid ""
@@ -655,7 +655,7 @@ msgid ""
 "Unary operators operate on a single target.\n"
 "They're *prefix* if they precede their target (such as `-a`)\n"
 "and *postfix* operators if they follow their target (such as `b!`)."
-msgstr "上面的例子展示了自定义实现二元中缀运算符。 类和结构体还可以提供标准 **一元运算符** 的实现。 一元运算符操作单个目标。 如果它们在目标之前，则是 **前缀** 运算符（如 `-a` ），如果在目标之后，则是 **后缀** 运算符（如 `b!` ）。"
+msgstr "上面的例子展示了自定义实现二元中缀运算符。 类和结构体还可以提供标准 *一元运算符* 的实现。 一元运算符操作单个目标。 如果它们在目标之前，则是 *前缀* 运算符（如 `-a` ），如果在目标之后，则是 *后缀* 运算符（如 `b!` ）。"
 
 #: LanguageGuide/AdvancedOperators.md:766
 msgid ""
@@ -691,7 +691,7 @@ msgid ""
 "combines addition and assignment into a single operation.\n"
 "You mark a compound assignment operator's left input parameter type as `inout`,\n"
 "because the parameter's value will be modified directly from within the operator method."
-msgstr "**复合赋值运算符** 将赋值（ `=` ）与另一个操作结合在一起。 例如，加法赋值运算符（ `+=` ）将加法和赋值组合成一个操作。 你将复合赋值运算符的左输入参数类型标记为 `inout` ，因为参数的值将直接从运算符方法内部修改。"
+msgstr "*复合赋值运算符* 将赋值（ `=` ）与另一个操作结合在一起。 例如，加法赋值运算符（ `+=` ）将加法和赋值组合成一个操作。 你将复合赋值运算符的左输入参数类型标记为 `inout` ，因为参数的值将直接从运算符方法内部修改。"
 
 #: LanguageGuide/AdvancedOperators.md:830
 msgid ""
@@ -735,7 +735,7 @@ msgid ""
 "an implementation for you.\n"
 "In both cases,\n"
 "you add conformance to the Swift standard library's `Equatable` protocol."
-msgstr "默认情况下，自定义类和结构体没有 **等价运算符** 的实现，这些运算符包括 **相等** 运算符（ `==` ）和 **不相等** 运算符（ `!=` ）。通常你需要实现 `==` 运算符，并使用 Swift 标准库的默认 `!=` 运算符实现，它会对 `==` 运算符的结果进行取反。 有两种方法可以实现 `==` 运算符：你可以自己实现它，或者对于许多类型，你可以要求 Swift 为你合成一个实现。 在这两种情况下，你都需要添加对 Swift 标准库的 `Equatable` 协议的遵循。"
+msgstr "默认情况下，自定义类和结构体没有 *等价运算符* 的实现，这些运算符包括 *相等* 运算符（ `==` ）和 *不相等* 运算符（ `!=` ）。通常你需要实现 `==` 运算符，并使用 Swift 标准库的默认 `!=` 运算符实现，它会对 `==` 运算符的结果进行取反。 有两种方法可以实现 `==` 运算符：你可以自己实现它，或者对于许多类型，你可以要求 Swift 为你合成一个实现。 在这两种情况下，你都需要添加对 Swift 标准库的 `Equatable` 协议的遵循。"
 
 #: LanguageGuide/AdvancedOperators.md:917
 msgid ""
@@ -774,7 +774,7 @@ msgid ""
 "the standard operators provided by Swift.\n"
 "For a list of characters that can be used to define custom operators,\n"
 "see <doc:LexicalStructure#Operators>."
-msgstr "除了 Swift 提供的标准运算符外，你还可以声明和实现自己的 **自定义运算符**。有关可用于定义自定义运算符的字符列表，请参见 <doc:LexicalStructure#运算符>。"
+msgstr "除了 Swift 提供的标准运算符外，你还可以声明和实现自己的 *自定义运算符*。有关可用于定义自定义运算符的字符列表，请参见 <doc:LexicalStructure#运算符>。"
 
 #: LanguageGuide/AdvancedOperators.md:982
 msgid ""
@@ -857,7 +857,7 @@ msgid ""
 "The code that uses the result builder\n"
 "can include ordinary Swift syntax, like `if`  and `for`,\n"
 "to handle conditional or repeated pieces of data."
-msgstr "**结果构建器** 是你定义的一种类型，它为以自然、声明式的方式创建嵌套数据（如列表或树）添加语法。使用结果构建器的代码可以包含普通的 Swift 语法，如 `if` 和 `for` ，以处理条件或重复的数据片段。"
+msgstr "*结果构建器* 是你定义的一种类型，它为以自然、声明式的方式创建嵌套数据（如列表或树）添加语法。使用结果构建器的代码可以包含普通的 Swift 语法，如 `if` 和 `for` ，以处理条件或重复的数据片段。"
 
 #: LanguageGuide/AdvancedOperators.md:1139
 msgid ""
@@ -884,7 +884,7 @@ msgstr "`Drawable` 协议定义了可以被绘制的东西（如线条或形状�
 msgid ""
 "It's possible to make a drawing with these types\n"
 "by calling their initializers:"
-msgstr "通过调用这些类型的初始化器，可以创建一个绘图："
+msgstr "通过调用这些类型的构造器，可以创建一个绘图："
 
 #: LanguageGuide/AdvancedOperators.md:1247
 msgid ""

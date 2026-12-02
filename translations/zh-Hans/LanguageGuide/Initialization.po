@@ -87,14 +87,14 @@ msgid ""
 "to store temperatures expressed in the Fahrenheit scale.\n"
 "The `Fahrenheit` structure has one stored property,\n"
 "`temperature`, which is of type `Double`:"
-msgstr "下面例子中定义了一个用来保存华氏温度的结构体 `Fahrenheit`，它拥有一个 `Double` 类型的存储型属性 `temperature`："
+msgstr "下面例子中定义了一个用来保存华氏温度的结构体 `Fahrenheit`，它拥有一个 `Double` 类型的存储属性 `temperature`："
 
 #: LanguageGuide/Initialization.md:95
 msgid ""
 "The structure defines a single initializer, `init`, with no parameters,\n"
 "which initializes the stored temperature with a value of `32.0`\n"
 "(the freezing point of water in degrees Fahrenheit)."
-msgstr "这个结构体只定义了一个不带形参的构造器 `init`，并在里面将存储型属性 `temperature` 的值初始化为 `32.0`（华氏温度下水的冰点）。"
+msgstr "这个结构体只定义了一个不带形参的构造器 `init`，并在里面将存储属性 `temperature` 的值初始化为 `32.0`（华氏温度下水的冰点）。"
 
 #: LanguageGuide/Initialization.md:99
 msgid "### Default Property Values"
@@ -270,7 +270,7 @@ msgid ""
 "Properties of optional type are automatically initialized with a value of `nil`,\n"
 "indicating that the property is deliberately intended to have “no value yet”\n"
 "during initialization."
-msgstr "如果你自定义的类型有一个逻辑上允许值为空的存储型属性——无论是因为它无法在初始化时赋值，还是因为它在之后某个时机可以赋值为空——都需要将它声明为*可选类型*。可选类型的属性将自动初始化为 `nil`，表示这个属性是特意在构造过程设置为空。"
+msgstr "如果你自定义的类型有一个逻辑上允许值为空的存储属性——无论是因为它无法在初始化时赋值，还是因为它在之后某个时机可以赋值为空——都需要将它声明为*可选类型*。可选类型的属性将自动初始化为 `nil`，表示这个属性是特意在构造过程设置为空。"
 
 #: LanguageGuide/Initialization.md:379
 msgid ""
@@ -400,17 +400,7 @@ msgid ""
 "You can omit either property or both properties,\n"
 "and the initializer uses the default value for anything you omit.\n"
 "For example:"
-msgstr ""
-"When you call a memberwise initializer,\n"
-"you can omit values for any properties\n"
-"that have default values.\n"
-"In the example above,\n"
-"the `Size` structure has a default value\n"
-"for both its `height` and `width` properties.\n"
-"You can omit either property or both properties,\n"
-"and the initializer uses the default value for anything you omit.\n"
-"For example:\n"
-"当你调用逐一成员构造器时，你可以省略任何具有默认值的属性。在上面的示例中，`Size` 结构体的 `height` 和 `width` 属性都有默认值。你可以省略其中一个或两个属性，构造器会使用默认值。例如："
+msgstr "当你调用逐一成员构造器时，你可以省略任何具有默认值的属性。在上面的示例中，`Size` 结构体的 `height` 和 `width` 属性都有默认值。你可以省略其中一个或两个属性，构造器会使用默认值。例如："
 
 #: LanguageGuide/Initialization.md:674
 msgid "## Initializer Delegation for Value Types"
@@ -439,7 +429,7 @@ msgid ""
 "<doc:Initialization#Class-Inheritance-and-Initialization> below."
 msgstr ""
 "构造器代理的实现规则和形式在值类型和类类型中有所不同。值类型（结构体和枚举类型）不支持继承，所以构造器代理的过程相对简单，因为它们只能代理给自己的其它构造器。\n"
-"然而，类不一样，它可以继承自其他类（请参考<doc:Inheritance>）。这意味着类有责任保证其所有继承的存储型属性在构造时也能正确的初始化。这些责任将在后续章节<doc:Initialization#Class-Inheritance-and-Initialization>中介绍。"
+"然而，类不一样，它可以继承自其他类（请参考<doc:Inheritance>）。这意味着类有责任保证其所有继承的存储属性在构造时也能正确的初始化。这些责任将在后续章节<doc:Initialization#Class-Inheritance-and-Initialization>中介绍。"
 
 #: LanguageGuide/Initialization.md:693
 msgid ""
@@ -508,7 +498,7 @@ msgid ""
 "if it didn't have its own custom initializers.\n"
 "This initializer simply assigns the `origin` and `size` argument values to\n"
 "the appropriate stored properties:"
-msgstr "第二个 `Rect` 构造器  `init(origin:size:)` ，在功能上跟结构体在没有自定义构造器时获得的逐一成员构造器是一样的。这个构造器只是简单地将 `origin` 和 `size` 的实参值赋给对应的存储类型:"
+msgstr "第二个 `Rect` 构造器  `init(origin:size:)` ，在功能上跟结构体在没有自定义构造器时获得的逐一成员构造器是一样的。这个构造器只是简单地将 `origin` 和 `size` 的实参值赋给对应的存储属性:"
 
 #: LanguageGuide/Initialization.md:831
 msgid ""
@@ -544,14 +534,14 @@ msgid ""
 "All of a class's stored properties ---\n"
 "including any properties the class inherits from its superclass ---\n"
 "*must* be assigned an initial value during initialization."
-msgstr "类里面的所有存储型属性———包括所有继承自父类的属性——都必须在构造过程中设置初始值。"
+msgstr "类里面的所有存储属性———包括所有继承自父类的属性——都必须在构造过程中设置初始值。"
 
 #: LanguageGuide/Initialization.md:870
 msgid ""
 "Swift defines two kinds of initializers for class types\n"
 "to help ensure all stored properties receive an initial value.\n"
 "These are known as designated initializers and convenience initializers."
-msgstr "Swift 为类类型提供了两种构造器来确保实例中所有存储型属性都能获得初始值，它们被称为指定构造器和便利构造器。"
+msgstr "Swift 为类类型提供了两种构造器来确保实例中所有存储属性都能获得初始值，它们被称为指定构造器和便利构造器。"
 
 #: LanguageGuide/Initialization.md:874
 msgid "### Designated Initializers and Convenience Initializers"
@@ -713,7 +703,7 @@ msgid ""
 "the second phase begins,\n"
 "and each class is given the opportunity to customize its stored properties further\n"
 "before the new instance is considered ready for use."
-msgstr "Swift 中类的构造过程包含两个阶段。第一个阶段，类中的每个存储型属性赋一个初始值。当每个存储型属性的初始值被赋值后，第二阶段开始，它给每个类一次机会，在新实例准备使用之前进一步自定义它们的存储型属性。"
+msgstr "Swift 中类的构造过程包含两个阶段。第一个阶段，类中的每个存储属性赋一个初始值。当每个存储属性的初始值被赋值后，第二阶段开始，它给每个类一次机会，在新实例准备使用之前进一步自定义它们的存储属性。"
 
 #: LanguageGuide/Initialization.md:981
 msgid ""
@@ -759,7 +749,7 @@ msgid ""
 "once the initial state of all of its stored properties is known.\n"
 "In order for this rule to be satisfied, a designated initializer must make sure that\n"
 "all of its own properties are initialized before it hands off up the chain."
-msgstr "如上所述，一个对象的内存只有在其所有存储型属性确定之后才能完全初始化。为了满足这一规则，指定构造器必须保证它所在类的属性在它往上代理之前先完成初始化。"
+msgstr "如上所述，一个对象的内存只有在其所有存储属性确定之后才能完全初始化。为了满足这一规则，指定构造器必须保证它所在类的属性在它往上代理之前先完成初始化。"
 
 #: LanguageGuide/Initialization.md:1008
 msgid ""
@@ -827,10 +817,10 @@ msgid ""
 msgstr ""
 "- 类的某个指定构造器或便利构造器被调用.\n"
 "- 完成类的新实例内存的分配，但此时内存还没有被初始化.\n"
-"- 指定构造器确保其所在类引入的所有存储型属性都已赋初值。存储型属性所属的内存完成初始化。\n"
+"- 指定构造器确保其所在类引入的所有存储属性都已赋初值。存储属性所属的内存完成初始化。\n"
 "- 指定构造器切换到父类的构造器，对其存储属性完成相同的任务。\n"
 "- 这个过程沿着类的继承链一直往上执行，直到到达继承链的最顶部。\n"
-"- 当到达了继承链最顶部，而且继承链的最后一个类已确保所有的存储型属性都已经赋值，这个实例的内存被认为已经完全初始化。此时阶段 1 完成。"
+"- 当到达了继承链最顶部，而且继承链的最后一个类已确保所有的存储属性都已经赋值，这个实例的内存被认为已经完全初始化。此时阶段 1 完成。"
 
 #: LanguageGuide/Initialization.md:1048
 msgid "**Phase 2**"
@@ -976,7 +966,7 @@ msgid ""
 "with a default `Int` value of `0`.\n"
 "The `numberOfWheels` property is used by a computed property called `description`\n"
 "to create a `String` description of the vehicle's characteristics:"
-msgstr "在下面的例子中定义了一个叫 `Vehicle` 的基类。基类中声明了一个存储型属性 `numberOfWheels` ，它是默认值为 `Int` 类型的 `0` 。 `numberOfWheels` 属性用在一个描述车辆特征 `String` 类型为 `description` 的计算型属性中:"
+msgstr "在下面的例子中定义了一个叫 `Vehicle` 的基类。基类中声明了一个存储属性 `numberOfWheels` ，它是默认值为 `Int` 类型的 `0` 。 `numberOfWheels` 属性用在一个描述车辆特征 `String` 类型为 `description` 的计算属性中:"
 
 #: LanguageGuide/Initialization.md:1252
 msgid ""
@@ -986,7 +976,7 @@ msgid ""
 "as described in <doc:Initialization#Default-Initializers>.\n"
 "The default initializer (when available) is always a designated initializer for a class,\n"
 "and can be used to create a new `Vehicle` instance with a `numberOfWheels` of `0`:"
-msgstr "`Vehicle` 类只为存储型属性提供默认值，也没有提供自定义构造器。因此，它会自动获得一个默认构造器，具体内容请参考<doc:Initialization#Default-Initializers>。默认构造器（如果有的话）总是类中的指定构造器，可以用于创建 `numberOfWheels` 为 `0` 的 `Vehicle` 实例:"
+msgstr "`Vehicle` 类只为存储属性提供默认值，也没有提供自定义构造器。因此，它会自动获得一个默认构造器，具体内容请参考<doc:Initialization#Default-Initializers>。默认构造器（如果有的话）总是类中的指定构造器，可以用于创建 `numberOfWheels` 为 `0` 的 `Vehicle` 实例:"
 
 #: LanguageGuide/Initialization.md:1275
 msgid "The next example defines a subclass of `Vehicle` called `Bicycle`:"
@@ -1014,7 +1004,7 @@ msgid ""
 "If you create an instance of `Bicycle`,\n"
 "you can call its inherited `description` computed property\n"
 "to see how its `numberOfWheels` property has been updated:"
-msgstr "如果你创建一个 `Bicycle` 实例, 你可以调用继承的 `description` 计算型属性去查看属性 `numberOfWheels` 是否有改变:"
+msgstr "如果你创建一个 `Bicycle` 实例, 你可以调用继承的 `description` 计算属性去查看属性 `numberOfWheels` 是否有改变:"
 
 #: LanguageGuide/Initialization.md:1330
 msgid ""
@@ -1074,7 +1064,7 @@ msgid ""
 "  If your subclass doesn't define any designated initializers,\n"
 "  it automatically inherits all of its superclass designated initializers."
 msgstr ""
-"- term *规则 1**:\n"
+"- term **规则 1**:\n"
 "  如果子类没有定义任何指定构造器，它将自动继承父类所有的指定构造器。"
 
 #: LanguageGuide/Initialization.md:1449
@@ -1110,7 +1100,7 @@ msgid ""
 "This example defines a hierarchy of three classes called\n"
 "`Food`, `RecipeIngredient`, and `ShoppingListItem`,\n"
 "and demonstrates how their initializers interact."
-msgstr "接下来的例子将在实践中展示指定构造器、便利构造器以及构造器的自动继承。这个例子定义了包含三个类 `Food`, `RecipeIngredient`, 以及 `ShoppingListItem` 的层级结构，并将演示它们的构造器是如何相互作用的。 "
+msgstr "接下来的例子将在实践中展示指定构造器、便利构造器以及构造器的自动继承。这个例子定义了包含三个类 `Food`, `RecipeIngredient`, 以及 `ShoppingListItem` 的层级结构，并将演示它们的构造器是如何相互作用的。"
 
 #: LanguageGuide/Initialization.md:1480
 msgid ""
@@ -1141,7 +1131,7 @@ msgid ""
 "The `Food` class doesn't have a superclass,\n"
 "and so the `init(name: String)` initializer doesn't need to call `super.init()`\n"
 "to complete its initialization."
-msgstr "`Food` 类中的构造器 `init(name: String)` 被定义为一个 *指定* 构造器，因为它能确保 `Food` 实例的所有存储型属性都被初始化。 `Food` 类没有父类，所以 `init(name: String)` 构造器不需要调用 `super.init()` 来完成构造过程。"
+msgstr "`Food` 类中的构造器 `init(name: String)` 被定义为一个 *指定* 构造器，因为它能确保 `Food` 实例的所有存储属性都被初始化。 `Food` 类没有父类，所以 `init(name: String)` 构造器不需要调用 `super.init()` 来完成构造过程。"
 
 #: LanguageGuide/Initialization.md:1545
 msgid ""
@@ -1240,7 +1230,7 @@ msgid ""
 "with a default value of `false`.\n"
 "`ShoppingListItem` also adds a computed `description` property,\n"
 "which provides a textual description of a `ShoppingListItem` instance:"
-msgstr "购物单中的每一项总是从未购买状态开始的。为了呈现这一事实， `ShoppingListItem` 引入了一个 Boolean（布尔类型）的属性 `purchased` ，它的默认值是 `false` 。 `ShoppingListItem` 还添加了一个计算型属性 `description` ， 它提供了关于 `ShoppingListItem` 实例的一些文字描述:"
+msgstr "购物单中的每一项总是从未购买状态开始的。为了呈现这一事实， `ShoppingListItem` 引入了一个 Boolean（布尔类型）的属性 `purchased` ，它的默认值是 `false` 。 `ShoppingListItem` 还添加了一个计算属性 `description` ， 它提供了关于 `ShoppingListItem` 实例的一些文字描述:"
 
 #: LanguageGuide/Initialization.md:1702
 msgid ""
@@ -1342,7 +1332,7 @@ msgid ""
 "This initializer checks if the `species` value passed to the initializer is an empty string.\n"
 "If an empty string is found, an initialization failure is triggered.\n"
 "Otherwise, the `species` property's value is set, and initialization succeeds:"
-msgstr "下面示例中，定义一个名为 `Animal` 的结构体，其中有一个名为 `species` 的 `String` 类型的常量属性。同时该结构体还定义了一个接受一个名为 `species` 的 `String` 类型形参的可失败构造器。这个可失败构造器检查传入的 `species` 值是否为一个空字符串。如果为空字符串，则构造失败。否则， `species` 属性被赋值，构造成功。  "
+msgstr "下面示例中，定义一个名为 `Animal` 的结构体，其中有一个名为 `species` 的 `String` 类型的常量属性。同时该结构体还定义了一个接受一个名为 `species` 的 `String` 类型形参的可失败构造器。这个可失败构造器检查传入的 `species` 值是否为一个空字符串。如果为空字符串，则构造失败。否则， `species` 属性被赋值，构造成功。"
 
 #: LanguageGuide/Initialization.md:1904
 msgid ""
@@ -1450,7 +1440,7 @@ msgid ""
 "The `CartItem` class models an item in an online shopping cart.\n"
 "`CartItem` introduces a stored constant property called `quantity`\n"
 "and ensures that this property always has a value of at least `1`:"
-msgstr "下面这个示例中定义了一个 `Product` 的子类 `CartItem` 。 `CartItem` 类建立了一个在线购物车中的物品的模型，它有一个名为 `quantity` 的常量存储型属性，并确保给属性的值至少为 `1` :"
+msgstr "下面这个示例中定义了一个 `Product` 的子类 `CartItem` 。 `CartItem` 类建立了一个在线购物车中的物品的模型，它有一个名为 `quantity` 的常量存储属性，并确保给属性的值至少为 `1` :"
 
 #: LanguageGuide/Initialization.md:2219
 msgid ""
@@ -1619,7 +1609,7 @@ msgid ""
 "Whenever a new instance of the type that the property belongs to is initialized,\n"
 "the closure or function is called,\n"
 "and its return value is assigned as the property's default value."
-msgstr "如果某个存储型属性的默认值需要一些自定义或设置，你可以使用闭包或全局函数为其提供定制的默认值。每当某个属性所在类型的新实例被构造时，对应的闭包或函数会被调用，而它们的返回值会当做默认值赋值给这个属性。"
+msgstr "如果某个存储属性的默认值需要一些自定义或设置，你可以使用闭包或全局函数为其提供定制的默认值。每当某个属性所在类型的新实例被构造时，对应的闭包或函数会被调用，而它们的返回值会当做默认值赋值给这个属性。"
 
 #: LanguageGuide/Initialization.md:2809
 msgid ""
@@ -1672,11 +1662,11 @@ msgid ""
 "and a value of `false` represents a white square.\n"
 "The first item in the array represents the top left square on the board\n"
 "and the last item in the array represents the bottom right square on the board."
-msgstr "为了呈现这副游戏棋盘， `Chessboard` 结构体定义了一个属性 `boardColors` ，它是一个包含64个 `Bool` 值的数组。数组中值为 `true` 表示为一个黑格，值为 `false` 表示为一个白格。数组中第一个元素代表棋盘上左上角的格子，最后一个元素代表棋盘上右下角的格子。 ."
+msgstr "为了呈现这副游戏棋盘， `Chessboard` 结构体定义了一个属性 `boardColors` ，它是一个包含64个 `Bool` 值的数组。数组中值为 `true` 表示为一个黑格，值为 `false` 表示为一个白格。数组中第一个元素代表棋盘上左上角的格子，最后一个元素代表棋盘上右下角的格子。"
 
 #: LanguageGuide/Initialization.md:2880
 msgid "The `boardColors` array is initialized with a closure to set up its color values:"
-msgstr "`boardColors` 数组是同一个闭包初始化并设置颜色值的： array is initialized with a closure to set up its color values:"
+msgstr "`boardColors` 数组是用同一个闭包初始化并设置颜色值的："
 
 #: LanguageGuide/Initialization.md:2926
 msgid ""

@@ -1704,7 +1704,7 @@ msgid ""
 "> and <doc:Protocols#Protocol-Composition>."
 msgstr ""
 "> 注意:\n"
-"> 你还可以使用协议组合类型聚合多个协议的合规性要求，参见 <doc:Types#协议组合类型> 和 <doc:Protocols#协议组合>。"
+"> 你还可以使用协议组合类型聚合多个协议的要求，参见 <doc:Types#协议组合类型> 和 <doc:Protocols#协议组合>。"
 
 #: ReferenceManual/Declarations.md:2346
 msgid ""

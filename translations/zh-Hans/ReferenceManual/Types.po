@@ -300,7 +300,7 @@ msgid ""
 "1. Functions that throw a specific error, marked `throws(MyError)`\n"
 "1. Functions that don't throw, marked `throws(Never)`"
 msgstr ""
-"1. 抛出任何错误的函数，标记为`throws(any Error)` \n"
+"1. 抛出任何错误的函数，标记为`throws(any Error)`\n"
 "2. 抛出特定错误的函数，标记为`throws(MyError)`\n"
 "3. 不抛出错误的函数，标记为`throws(Never)`"
 
@@ -925,7 +925,7 @@ msgstr ""
 
 #: ReferenceManual/Types.md:1197
 msgid "## Self Type"
-msgstr "## Self 类型  "
+msgstr "## Self 类型"
 
 #: ReferenceManual/Types.md:1199
 msgid ""

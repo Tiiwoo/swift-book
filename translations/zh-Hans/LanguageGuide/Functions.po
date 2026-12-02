@@ -22,7 +22,7 @@ msgid ""
 "*Functions* are self-contained chunks of code that perform a specific task.\n"
 "You give a function a name that identifies what it does,\n"
 "and this name is used to “call” the function to perform its task when needed."
-msgstr "**函数(Functions)** 是执行特定任务的独立代码块。你可以通过给函数命名来标识某个函数的功能，这个名字可以被用来在需要的时候“调用”这个函数来完成它的任务。"
+msgstr "*函数(Functions)* 是执行特定任务的独立代码块。你可以通过给函数命名来标识某个函数的功能，这个名字可以被用来在需要的时候“调用”这个函数来完成它的任务。"
 
 #: LanguageGuide/Functions.md:9
 msgid ""
@@ -69,7 +69,7 @@ msgid ""
 "that match the types of the function's parameters.\n"
 "A function's arguments must always be provided in the same order\n"
 "as the function's parameter list."
-msgstr "每个函数都有一个 **函数名**，它描述了函数执行的任务。要使用函数，你需要使用函数名“调用”该函数，并向其传递与函数形参类型相匹配的输入值（称为 **实参**）。函数的实参必须与函数形参表里的顺序一致。"
+msgstr "每个函数都有一个 *函数名*，它描述了函数执行的任务。要使用函数，你需要使用函数名“调用”该函数，并向其传递与函数形参类型相匹配的输入值（称为 *实参*）。函数的实参必须与函数形参表里的顺序一致。"
 
 #: LanguageGuide/Functions.md:42
 msgid ""
@@ -233,7 +233,7 @@ msgid ""
 "> which is written as `()`."
 msgstr ""
 "> 注意:\n"
-"> 严格来说，这个版本的 `greet(person:)` 函数 **确实** 仍然返回一个值，即使没有定义返回值。\n"
+"> 严格来说，这个版本的 `greet(person:)` 函数 *确实* 仍然返回一个值，即使没有定义返回值。\n"
 "> 没有定义返回类型的函数会返回 `Void` 类型的特殊值。\n"
 "> 这是一个空元组，写成 `()`。"
 
@@ -325,7 +325,7 @@ msgid ""
 "You write an optional tuple return type by placing a question mark\n"
 "after the tuple type's closing parenthesis,\n"
 "such as `(Int, Int)?` or `(String, Int, Bool)?`."
-msgstr "如果函数返回的元组类型有可能整个元组都“没有值”，你可以使用 **可选** 元组返回类型反映整个元组可以是 `nil` 的事实。你可以通过在元组类型的结尾括号后放置问号来定义可选的元组返回类型，例如 `(Int, Int)?` 或 `(String, Int, Bool)?`。"
+msgstr "如果函数返回的元组类型有可能整个元组都“没有值”，你可以使用 *可选* 元组返回类型反映整个元组可以是 `nil` 的事实。你可以通过在元组类型的结尾括号后放置问号来定义可选的元组返回类型，例如 `(Int, Int)?` 或 `(String, Int, Bool)?`。"
 
 #: LanguageGuide/Functions.md:423
 msgid ""
@@ -418,7 +418,7 @@ msgid ""
 "The parameter name is used in the implementation of the function.\n"
 "By default, parameters\n"
 "use their parameter name as their argument label."
-msgstr "每个函数参数都有一个 **参数标签（argument label）** 和 **参数名称（parameter name）**。参数标签在调用函数时使用；调用的时候需要将函数的参数标签写在对应的参数前面。参数名称用于函数的实现；默认情况下，函数参数使用参数名称来作为它们的参数标签。"
+msgstr "每个函数参数都有一个 *参数标签（argument label）* 和 *参数名称（parameter name）*。参数标签在调用函数时使用；调用的时候需要将函数的参数标签写在对应的参数前面。参数名称用于函数的实现；默认情况下，函数参数使用参数名称来作为它们的参数标签。"
 
 #: LanguageGuide/Functions.md:604
 msgid ""
@@ -466,7 +466,7 @@ msgstr "如果不需要参数的参数标签，请写一个下划线（`_`）来
 msgid ""
 "If a parameter has an argument label,\n"
 "the argument *must* be labeled when you call the function."
-msgstr "如果参数有参数标签，则在调用函数时 **必须** 使用标签来标示参数。"
+msgstr "如果参数有参数标签，则在调用函数时 *必须* 使用标签来标示参数。"
 
 #: LanguageGuide/Functions.md:697
 msgid "### Default Parameter Values"
@@ -477,7 +477,7 @@ msgid ""
 "You can define a *default value* for any parameter in a function\n"
 "by assigning a value to the parameter after that parameter's type.\n"
 "If a default value is defined, you can omit that parameter when calling the function."
-msgstr "你可以在函数体中通过给参数赋值来为任意一个 **参数定义默认值（Deafult Value）**。如果定义了默认值，你就可以在调用函数时省略该参数。"
+msgstr "你可以在函数体中通过给参数赋值来为任意一个 *参数定义默认值（Deafult Value）*。如果定义了默认值，你就可以在调用函数时省略该参数。"
 
 #: LanguageGuide/Functions.md:725
 msgid ""
@@ -502,7 +502,7 @@ msgid ""
 "a varying number of input values when the function is called.\n"
 "Write variadic parameters by inserting three period characters (`...`)\n"
 "after the parameter's type name."
-msgstr "**可变参数（variadic parameter）** 接受零个或多个指定类型的值。使用可变参数可以指定在调用函数时，参数可以传入不同数量的输入值。通过在参数类型名称后插入三个句点字符（`...`）来编写可变参数。"
+msgstr "*可变参数（variadic parameter）* 接受零个或多个指定类型的值。使用可变参数可以指定在调用函数时，参数可以传入不同数量的输入值。通过在参数类型名称后插入三个句点字符（`...`）来编写可变参数。"
 
 #: LanguageGuide/Functions.md:742
 msgid ""
@@ -517,7 +517,7 @@ msgstr "可变参数的值将在函数体中变为相应类型的数组。例如
 msgid ""
 "The example below calculates the *arithmetic mean*\n"
 "(also known as the *average*) for a list of numbers of any length:"
-msgstr "下面的示例计算任意长度数字列表的 **算术平均数（arithmetic mean）**（也称为 **平均值（average）**）："
+msgstr "下面的示例计算任意长度数字列表的 *算术平均数（arithmetic mean）*（也称为 *平均值（average）*）："
 
 #: LanguageGuide/Functions.md:792
 msgid ""
@@ -543,7 +543,7 @@ msgid ""
 "If you want a function to modify a parameter's value,\n"
 "and you want those changes to persist after the function call has ended,\n"
 "define that parameter as an *in-out parameter* instead."
-msgstr "函数参数默认为常量。在函数体中更改函数参数的值会导致编译时错误。这意味着你不能错误地更改参数的值。如果你希望函数修改参数的值，并希望这些更改在函数调用结束后仍然有效，请将该参数定义为 **in-out parameter（输入输出参数）**。"
+msgstr "函数参数默认为常量。在函数体中更改函数参数的值会导致编译时错误。这意味着你不能错误地更改参数的值。如果你希望函数修改参数的值，并希望这些更改在函数调用结束后仍然有效，请将该参数定义为 *in-out parameter（输入输出参数）*。"
 
 #: LanguageGuide/Functions.md:837
 msgid ""
@@ -555,7 +555,7 @@ msgid ""
 "For a detailed discussion of the behavior of in-out parameters\n"
 "and associated compiler optimizations,\n"
 "see <doc:Declarations#In-Out-Parameters>."
-msgstr "你可以通过在参数类型前添加 `inout` 关键字来编写输入输出参数。输入输出参数有一个值，该值 **传入** 给函数，被函数修改后，然后被 **传出** 函数，以替换原来的值。有关传入传出参数行为及相关编译器优化的详细讨论，请参阅 <doc:Declarations#In-Out-参数>。"
+msgstr "你可以通过在参数类型前添加 `inout` 关键字来编写输入输出参数。输入输出参数有一个值，该值 *传入* 给函数，被函数修改后，然后被 *传出* 函数，以替换原来的值。有关传入传出参数行为及相关编译器优化的详细讨论，请参阅 <doc:Declarations#In-Out-参数>。"
 
 #: LanguageGuide/Functions.md:846
 msgid ""
@@ -627,7 +627,7 @@ msgstr "## 函数类型"
 msgid ""
 "Every function has a specific *function type*,\n"
 "made up of the parameter types and the return type of the function."
-msgstr "每个函数都有一个特定的 **函数类型**，由函数的参数类型和返回类型组成。"
+msgstr "每个函数都有一个特定的 *函数类型*，由函数的参数类型和返回类型组成。"
 
 #: LanguageGuide/Functions.md:931
 msgid "For example:"
@@ -811,7 +811,7 @@ msgid ""
 "have been examples of *global functions*, which are defined at a global scope.\n"
 "You can also define functions inside the bodies of other functions,\n"
 "known as *nested functions*."
-msgstr "到目前为止，你在本章中遇到的所有函数都是 **全局函数（global functions）**，它们定义在全局域中。你还可以在其他函数的主体中定义函数，即 **嵌套函数（nested functions）**。"
+msgstr "到目前为止，你在本章中遇到的所有函数都是 *全局函数（global functions）*，它们定义在全局域中。你还可以在其他函数的主体中定义函数，即 *嵌套函数（nested functions）*。"
 
 #: LanguageGuide/Functions.md:1251
 msgid ""
