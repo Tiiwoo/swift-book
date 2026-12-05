@@ -15,7 +15,7 @@ msgstr "# The Swift Programming Language (6.4) 中文版"
 
 #: The-Swift-Programming-Language.md:3
 msgid "Write safe, fast, expressive code with a modern, general-purpose language."
-msgstr "使用一门现代的通用编程语言，编写安全、快速、富有表现力的代码。"
+msgstr "使用一门现代的通用编程语言，编写安全、快速且富有表现力的代码。"
 
 #: The-Swift-Programming-Language.md:15
 msgid "## Topics"
